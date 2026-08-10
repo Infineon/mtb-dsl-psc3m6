@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--****************************************************************************
+* \file hppass_dac-1.0.cypersonality
+* \version 1.0
+*
+* \brief
+* HPPASS DAC Buffer personality description file.
+*
+********************************************************************************
+* \copyright
+* (c) 2024-2026, Infineon Technologies AG, or an affiliate of Infineon
+* Technologies AG.
+*
+* SPDX-License-Identifier: Apache-2.0
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*     http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*****************************************************************************-->
+
+<PersonalityTemplate id="hppass_dac" name="DAC Buffer" version="1.0" xmlns="http://cypress.com/xsd/cyhwpersonality_v12">
+  <FittingRules>
+    <MappingRules>
+      <IpBlock name="mxs40mcpass" version="3" />
+      <Resource name="pass\.dac"/>
+    </MappingRules>
+  </FittingRules>
+  <ExposedMembers>
+
+  </ExposedMembers>
+  <Parameters>
+    <!-- Internal Parameters -->
+    <ParamBool id="debug" name="Debug Mode" group="Internal" default="false" visible="false" editable="false" desc="Enable debug mode" />
+    <ParamRange id="dac_inst" name="DAC instance" group="Internal" default="`${getInstNumber(&quot;dac&quot;)}`" min="0" max="1" resolution="1" visible="true" editable="false" desc="DAC instance number (0-1)" />
+
+    <!-- General Configuration -->
+    <ParamBool id="enableDac" name="Enable DAC" group="General" default="true" visible="true" editable="true" desc="Enable DAC Buffer" />
+
+    <!-- Trigger Configuration -->
+    <ParamChoice id="startTriggerSelect" name="Start Trigger" group="Triggers" default="CY_HPPASS_DAC_TRIG_DISABLED" visible="true" editable="true" desc="DAC start trigger select (PULSE mode required)">
+      <Entry name="Disabled" value="CY_HPPASS_DAC_TRIG_DISABLED" visible="true" />
+      <Entry name="TR0" value="CY_HPPASS_DAC_TRIG_TR0" visible="true" />
+      <Entry name="TR1" value="CY_HPPASS_DAC_TRIG_TR1" visible="true" />
+      <Entry name="TR2" value="CY_HPPASS_DAC_TRIG_TR2" visible="true" />
+      <Entry name="TR3" value="CY_HPPASS_DAC_TRIG_TR3" visible="true" />
+      <Entry name="TR4" value="CY_HPPASS_DAC_TRIG_TR4" visible="true" />
+      <Entry name="TR5" value="CY_HPPASS_DAC_TRIG_TR5" visible="true" />
+      <Entry name="TR6" value="CY_HPPASS_DAC_TRIG_TR6" visible="true" />
+      <Entry name="TR7" value="CY_HPPASS_DAC_TRIG_TR7" visible="true" />
+      <Entry name="TR8" value="CY_HPPASS_DAC_TRIG_TR8" visible="true" />
+      <Entry name="TR9" value="CY_HPPASS_DAC_TRIG_TR9" visible="true" />
+      <Entry name="TR10" value="CY_HPPASS_DAC_TRIG_TR10" visible="true" />
+      <Entry name="TR11" value="CY_HPPASS_DAC_TRIG_TR11" visible="true" />
+      <Entry name="TR12" value="CY_HPPASS_DAC_TRIG_TR12" visible="true" />
+      <Entry name="TR13" value="CY_HPPASS_DAC_TRIG_TR13" visible="true" />
+      <Entry name="TR14" value="CY_HPPASS_DAC_TRIG_TR14" visible="true" />
+      <Entry name="TR15" value="CY_HPPASS_DAC_TRIG_TR15" visible="true" />
+    </ParamChoice>
+
+    <ParamChoice id="updateTriggerSelect" name="Update Trigger" group="Triggers" default="CY_HPPASS_DAC_TRIG_DISABLED" visible="true" editable="true" desc="DAC update trigger select (max freq &lt;= CSG_CLOCK/2)">
+      <Entry name="Disabled" value="CY_HPPASS_DAC_TRIG_DISABLED" visible="true" />
+      <Entry name="TR0" value="CY_HPPASS_DAC_TRIG_TR0" visible="true" />
+      <Entry name="TR1" value="CY_HPPASS_DAC_TRIG_TR1" visible="true" />
+      <Entry name="TR2" value="CY_HPPASS_DAC_TRIG_TR2" visible="true" />
+      <Entry name="TR3" value="CY_HPPASS_DAC_TRIG_TR3" visible="true" />
+      <Entry name="TR4" value="CY_HPPASS_DAC_TRIG_TR4" visible="true" />
+      <Entry name="TR5" value="CY_HPPASS_DAC_TRIG_TR5" visible="true" />
+      <Entry name="TR6" value="CY_HPPASS_DAC_TRIG_TR6" visible="true" />
+      <Entry name="TR7" value="CY_HPPASS_DAC_TRIG_TR7" visible="true" />
+      <Entry name="TR8" value="CY_HPPASS_DAC_TRIG_TR8" visible="true" />
+      <Entry name="TR9" value="CY_HPPASS_DAC_TRIG_TR9" visible="true" />
+      <Entry name="TR10" value="CY_HPPASS_DAC_TRIG_TR10" visible="true" />
+      <Entry name="TR11" value="CY_HPPASS_DAC_TRIG_TR11" visible="true" />
+      <Entry name="TR12" value="CY_HPPASS_DAC_TRIG_TR12" visible="true" />
+      <Entry name="TR13" value="CY_HPPASS_DAC_TRIG_TR13" visible="true" />
+      <Entry name="TR14" value="CY_HPPASS_DAC_TRIG_TR14" visible="true" />
+      <Entry name="TR15" value="CY_HPPASS_DAC_TRIG_TR15" visible="true" />
+    </ParamChoice>
+
+    <!-- Mode Configuration -->
+    <ParamChoice id="mode" name="DAC Mode" group="Mode" default="CY_HPPASS_DAC_BUF_MODE_BUFFERED" visible="true" editable="true" desc="DAC Buffer mode selection">
+      <Entry name="Buffered" value="CY_HPPASS_DAC_BUF_MODE_BUFFERED" visible="true" />
+      <Entry name="Hysteretic" value="CY_HPPASS_DAC_BUF_MODE_HYSTERETIC" visible="true" />
+      <Entry name="Slope Rising" value="CY_HPPASS_DAC_BUF_MODE_SLOPE_RISING" visible="true" />
+      <Entry name="Slope Falling" value="CY_HPPASS_DAC_BUF_MODE_SLOPE_FALLING" visible="true" />
+      <Entry name="Slope Triangular" value="CY_HPPASS_DAC_BUF_MODE_SLOPE_TRIANGULAR" visible="true" />
+      <Entry name="LUT Forward" value="CY_HPPASS_DAC_BUF_MODE_LUT_FORWARD" visible="true" />
+      <Entry name="LUT Reverse" value="CY_HPPASS_DAC_BUF_MODE_LUT_REVERSE" visible="true" />
+      <Entry name="LUT Forward Reverse" value="CY_HPPASS_DAC_BUF_MODE_LUT_FWD_REV" visible="true" />
+      <Entry name="FIFO" value="CY_HPPASS_DAC_BUF_MODE_FIFO" visible="true" />
+      <Entry name="ADC Loopback" value="CY_HPPASS_DAC_BUF_MODE_ADC_LOOPBACK" visible="true" />
+    </ParamChoice>
+
+    <ParamBool id="continuousMode" name="Continuous Mode" group="Mode" default="false" visible="`${(mode eq CY_HPPASS_DAC_BUF_MODE_SLOPE_RISING) || (mode eq CY_HPPASS_DAC_BUF_MODE_SLOPE_FALLING) || (mode eq CY_HPPASS_DAC_BUF_MODE_SLOPE_TRIANGULAR) || (mode eq CY_HPPASS_DAC_BUF_MODE_LUT_FORWARD) || (mode eq CY_HPPASS_DAC_BUF_MODE_LUT_REVERSE) || (mode eq CY_HPPASS_DAC_BUF_MODE_LUT_FWD_REV)}`" editable="true" desc="Enable continuous mode (Slope/LUT modes only)" />
+
+    <ParamBool id="skipTriggerEnable" name="Skip First Trigger" group="Mode" default="false" visible="true" editable="true" desc="Skip first DAC hardware update trigger after mode enabled" />
+
+    <ParamRange id="stepSize" name="Step Size" group="Mode" default="0" min="0" max="63" resolution="1" visible="`${(mode eq CY_HPPASS_DAC_BUF_MODE_SLOPE_RISING) || (mode eq CY_HPPASS_DAC_BUF_MODE_SLOPE_FALLING) || (mode eq CY_HPPASS_DAC_BUF_MODE_SLOPE_TRIANGULAR) || (mode eq CY_HPPASS_DAC_BUF_MODE_LUT_FORWARD) || (mode eq CY_HPPASS_DAC_BUF_MODE_LUT_REVERSE) || (mode eq CY_HPPASS_DAC_BUF_MODE_LUT_FWD_REV)}`" editable="true" desc="Step size (actual = value + 1, range 1-64)" />
+
+    <!-- Parameter Sync -->
+    <ParamBool id="paramSyncEnable" name="Parameter Sync Enable" group="Parameter Sync" default="false" visible="true" editable="true" desc="Enable parameter synchronization" />
+
+    <ParamBool id="paramSyncReady" name="Parameter Sync Ready" group="Parameter Sync" default="false" visible="`${paramSyncEnable}`" editable="true" desc="Parameter sync ready flag" />
+
+    <!-- DAC Values -->
+    <ParamRange id="valueA" name="Value A" group="DAC Values" default="2048" min="0" max="4095" resolution="1" visible="true" editable="true" desc="DAC Value A (12-bit)" />
+
+    <ParamRange id="valueB" name="Value B" group="DAC Values" default="0" min="0" max="4095" resolution="1" visible="true" editable="true" desc="DAC Value B (12-bit)" />
+
+    <!-- Update Period -->
+    <ParamRange id="updatePeriodInteger" name="Update Period Integer" group="Update Period" default="100" min="0" max="4095" resolution="1" visible="true" editable="true" desc="Integer part (count = 1 + value, range 1-4096)" />
+
+    <ParamRange id="updatePeriodFractional" name="Update Period Fractional" group="Update Period" default="0" min="0" max="31" resolution="1" visible="true" editable="true" desc="Fractional part (range 0-31/32)" />
+
+    <!-- FIFO Configuration -->
+    <ParamChoice id="fifoAccessMode" name="FIFO Access Mode" group="FIFO" default="0" visible="`${mode eq CY_HPPASS_DAC_BUF_MODE_FIFO}`" editable="true" desc="FIFO access mode configuration">
+      <Entry name="Single Word LSB" value="0" visible="true" />
+      <Entry name="Single Word MSB" value="1" visible="true" />
+      <Entry name="Double Word LSB" value="2" visible="true" />
+      <Entry name="Double Word MSB" value="3" visible="true" />
+    </ParamChoice>
+
+    <!-- Analog Control 1 -->
+    <ParamBool id="powerEnable" name="DAC Power Enable" group="Analog Control" default="true" visible="true" editable="true" desc="Enable DAC power" />
+
+    <ParamBool id="comparatorEnable" name="Comparator Enable" group="Debug" default="false" visible="`${debug}`" editable="`${debug}`" desc="Enable comparator - ADFT use only" />
+
+    <ParamChoice id="compDirection" name="Comparator Direction" group="Debug" default="CY_HPPASS_DAC_COMP_DIR_RISING" visible="`${debug &amp;&amp; comparatorEnable}`" editable="`${debug}`" desc="Comparator hysteresis direction - ADFT use only">
+      <Entry name="Rising" value="CY_HPPASS_DAC_COMP_DIR_RISING" visible="true" />
+      <Entry name="Falling" value="CY_HPPASS_DAC_COMP_DIR_FALLING" visible="true" />
+    </ParamChoice>
+
+    <ParamBool id="comparatorHysteresisEnable" name="Comparator Hysteresis" group="Debug" default="false" visible="`${debug &amp;&amp; comparatorEnable}`" editable="`${debug}`" desc="Enable comparator hysteresis - ADFT use only" />
+
+    <ParamBool id="enableGainBoost" name="Gain Boost" group="Analog Control" default="false" visible="true" editable="true" desc="Buffer gain boost enable" />
+
+    <!-- Analog Control 2 -->
+    <ParamChoice id="referenceSelect" name="Reference Select" group="Reference" default="0" visible="true" editable="false" desc="Reference voltage selection. Only VDDA is supported; external VREF is not available for DAC.">
+      <Entry name="VDDA (typ 3.3V)" value="0" visible="true" />
+      <Entry name="VREF (External: Not Supported)" value="1" visible="false" />
+    </ParamChoice>
+
+    <ParamChoice id="bufferOutputSelect" name="Buffer Output Select" group="Buffer" default="0" visible="true" editable="true" desc="Buffer output routing">
+      <Entry name="External Pin Drive" value="0" visible="true" />
+      <Entry name="Internal Pin Drive" value="1" visible="true" />
+    </ParamChoice>
+
+    <ParamChoice id="powerMode" name="Drive Strength" group="Buffer" default="3" visible="true" editable="true" desc="Buffer output drive strength mode (affects power consumption and load capability)">
+      <Entry name="Low (Minimum Current)" value="0" visible="`${bufferOutputSelect eq 1}`" />
+      <Entry name="Medium (Balanced)" value="1" visible="`${bufferOutputSelect eq 1}`" />
+      <Entry name="Ultra (Maximum 10mA)" value="3" visible="true" />
+    </ParamChoice>
+
+    <!-- Charge Pump -->
+    <ParamBool id="chargePumpEnable" name="Charge Pump Enable" group="Analog Control" default="true" visible="true" editable="true" desc="Enable the opamp charge pump for rail-to-rail output. Should be enabled when DAC output needs to swing close to supply rails." />
+
+    <!-- ADC Loopback -->
+    <ParamRange id="adcLoopbackChannel" name="ADC Loopback Channel" group="ADC Loopback" default="0" min="0" max="27" resolution="1" visible="`${mode eq CY_HPPASS_DAC_BUF_MODE_ADC_LOOPBACK}`" editable="true" desc="Selects which SAR ADC channel result feeds the DAC in ADC Loopback mode. Valid range: 0..27." />
+
+  </Parameters>
+  <DRCs>
+
+  </DRCs>
+  <ConfigFirmware>
+    <ConfigInclude value="cy_hppass_dac.h" include="true" />
+
+    <ConfigStruct name="cy_dac_`${dac_inst}`_config" type="cy_stc_hppass_dac_buf_config_t" const="true" public="true" include="true">
+      <Member name="startTriggerSelect" value="`${startTriggerSelect}`" />
+      <Member name="updateTriggerSelect" value="`${updateTriggerSelect}`" />
+      <Member name="mode" value="`${mode}`" />
+      <Member name="continuousMode" value="`${continuousMode}`" />
+      <Member name="skipTriggerEnable" value="`${skipTriggerEnable}`" />
+      <Member name="paramSyncEnable" value="`${paramSyncEnable}`" />
+      <Member name="stepSize" value="`${stepSize}`U" />
+      <Member name="fifoAccessMode" value="`${fifoAccessMode}`U" />
+      <Member name="paramSyncReady" value="`${paramSyncReady}`" />
+      <Member name="valueA" value="`${valueA}`U" />
+      <Member name="valueB" value="`${valueB}`U" />
+      <Member name="updatePeriodInteger" value="`${updatePeriodInteger}`U" />
+      <Member name="updatePeriodFractional" value="`${updatePeriodFractional}`U" />
+      <Member name="powerEnable" value="`${powerEnable}`" />
+      <Member name="comparatorEnable" value="`${comparatorEnable}`" />
+      <Member name="compDirection" value="`${compDirection}`" />
+      <Member name="comparatorHysteresisEnable" value="`${comparatorHysteresisEnable}`" />
+      <Member name="enableGainBoost" value="`${enableGainBoost}`" />
+      <Member name="referenceSelect" value="`${referenceSelect}`" />
+      <Member name="bufferOutputSelect" value="`${bufferOutputSelect}`" />
+      <Member name="powerMode" value="`${powerMode}`U" />
+      <Member name="chargePumpEnable" value="`${chargePumpEnable}`" />
+      <Member name="adcLoopbackChannel" value="`${adcLoopbackChannel}`U" />
+    </ConfigStruct>
+
+    <ConfigFunction signature="void HPPASS_DAC_`${dac_inst}`_Init(void)" body="    /* Initialize DAC `${dac_inst}` */&#xA;    Cy_HPPASS_DAC_Init(`${dac_inst}`, &amp;cy_dac_`${dac_inst}`_config);&#xA;    `${enableDac ? &quot;Cy_HPPASS_DAC_Enable(&quot; . dac_inst . &quot;);&quot; : &quot;/* DAC disabled */&quot;}`" public="true" include="true" />
+
+  </ConfigFirmware>
+</PersonalityTemplate>

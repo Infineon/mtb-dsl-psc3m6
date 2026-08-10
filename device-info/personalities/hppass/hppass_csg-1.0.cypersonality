@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--****************************************************************************
+* \file hppass_csg-1.0.cypersonality
+* \version 1.0
+*
+* \brief
+* HPPASS CSG personality description file.
+*
+********************************************************************************
+* \copyright
+* (c) 2024-2026, Infineon Technologies AG, or an affiliate of Infineon
+* Technologies AG.
+*
+* SPDX-License-Identifier: Apache-2.0
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*     http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*****************************************************************************-->
+
+<PersonalityTemplate id="hppass_csg" name="CSG" version="1.0" xmlns="http://cypress.com/xsd/cyhwpersonality_v12">
+  <FittingRules>
+    <MappingRules>
+      <IpBlock name="mxs40mcpass" version="3" />
+      <Resource name="pass\.csg"/>
+    </MappingRules>
+  </FittingRules>
+
+  <ExposedMembers>
+    <ExposedMember key="cfgName" paramId="cfgName" />
+    <ExposedMember key="clkFreq" paramId="clkFreq" />
+    <ExposedMember key="clkAcc"  paramId="clkAcc" />
+    <ExposedMember key="inFlash"  paramId="inFlash" />
+    <ExposedMember key="instName" paramId="csgInstNameParam" />
+    <ExposedMember key="clkRsc" paramId="clkRsc" />
+    <ExposedMember key="dacOutSelLoc" paramId="dacOutSelLoc" />
+    <ExposedMember key="dacOutSelSlice" paramId="dacOutSelSlice" />
+  </ExposedMembers>
+
+  <Parameters>
+    <ParamDoc id="pdlDoc" name="Configuration Help" group="Overview" default="file:///`${cy_libs_path()}`/docs/html/group__group__hppass__csg.html" linkText="Open HPPASS CSG Documentation" visible="true" desc="Opens the Peripheral Driver Library Documentation" />
+    <ParamBool id="debug" name="debug" group="General" default="false" visible="false" editable="false" desc="" />
+    <ParamString id="cfgName" name="cfgName" group="Internal" default="`${INST_NAME}`_config" visible="`${debug}`" editable="false" desc="" />
+    <ParamSignal port="clock_csg[0]" name="CSG Clock" group="General" visible="true" canBeEmpty="false" desc="The clock input defines CSG clock frequency" />
+    <ParamString id="clkRsc" name="clkRsc" group="Internal" default="`${getOrDefault(getBlockFromSignal(&quot;clock_csg[0]&quot;), &quot;&quot;)}`" visible="`${debug}`" editable="false" desc="" />
+    <ParamBool id="clkUsed" name="clkUsed" group="Internal" default="`${(clkRsc ne &quot;&quot;) ? isBlockUsed(clkRsc) : false}`" visible="`${debug}`" editable="false" desc="" />
+    <ParamBool id="clkError" name="clkError" group="Internal" default="`${clkUsed ? getExposedMember(clkRsc, &quot;error&quot;) : true}`" visible="`${debug}`" editable="false" desc="" />
+    <ParamRange id="clkFreq" name="clkFreq" group="Internal" default="`${!clkError ? getExposedMember(clkRsc, &quot;frequency&quot;) : 0}`" min="0" max="1000000000" resolution="1" visible="`${debug}`" editable="false" desc="" />
+    <ParamString id="clkAcc" name="clkAcc"  group="Internal" default="`${!clkError ? getExposedMember(clkRsc, &quot;accuracy&quot;) : 0}`" visible="`${debug}`" editable="false" desc="" />
+    <ParamString id="clkFreqStr" name="CSG Clock Frequency" group="General" default="`${formatFrequency(clkFreq, clkAcc)}`" visible="true" editable="false" desc="CSG clock source frequency" />
+    <ParamChoice id="dacOutSelLoc" name="DAC Output" group="General" default="0" visible="true" editable="true" desc="DAC output selection for SAR conversion ">
+        <Entry name="Disabled"     value="0"  visible="true" />
+        <Entry name="Slice 0 DAC"  value="1"  visible="true" />
+        <Entry name="Slice 1 DAC"  value="2"  visible="true" />
+        <Entry name="Slice 2 DAC"  value="3"  visible="true" />
+        <Entry name="Slice 3 DAC"  value="4"  visible="true" />
+        <Entry name="Slice 4 DAC"  value="5"  visible="true" />
+        <Entry name="Slice 5 DAC"  value="6"  visible="true" />
+        <Entry name="Slice 6 DAC"  value="7"  visible="true" />
+        <Entry name="Slice 7 DAC"  value="8"  visible="true" />
+        <Entry name="Slice 8 DAC"  value="9"  visible="true" />
+    </ParamChoice>
+    <ParamString id="dacOutSel" name="dacOutSel" group="General" default="CY_HPPASS_DAC_OUT_`${(dacOutSelLoc &gt; 0) ? (dacOutSelLoc - 1) : &quot;DISABLED&quot;}`" visible="`${debug}`" editable="false" desc="" />
+    <ParamRange id="dacOutSelSlice" name="dacOutSelSlice" group="Internal" default="`${dacOutSelLoc - 1}`" min="-1" max="8" resolution="1" visible="`${debug}`" editable="false" desc="" />
+    <ParamString id="dacOutSelSliceRsc" name="dacOutSelSliceRsc" group="Internal" default="pass[0].csg[0].slice[`${dacOutSelSlice}`]" visible="`${debug}`" editable="false" desc="CSG Clock Resource" />
+
+    <ParamBool id="inFlash" name="Store Config in Flash" group="Advanced" default="true" visible="true" editable="true" desc="Controls whether the configuration structure is stored in flash (const, true) or SRAM (not const, false)." />
+
+    <Repeat count="9">
+      <ParamString id="sliceRsc$idx" name="sliceRsc$idx" group="Internal" default="pass[0].csg[0].slice[$idx]" visible="`${debug}`" editable="false" desc="" />
+      <ParamBool id="sliceUsed$idx" name="sliceUsed$idx" group="Internal" default="`${isBlockUsed(sliceRsc$idx)}`" visible="`${debug}`" editable="false" desc="" />
+    </Repeat>
+
+    <ParamRange id="slicesUsed" name="slicesUsed" group="Internal" default="`${(sliceUsed0 ? 1 : 0) +
+                                                                               (sliceUsed1 ? 1 : 0) +
+                                                                               (sliceUsed2 ? 1 : 0) +
+                                                                               (sliceUsed3 ? 1 : 0) +
+                                                                               (sliceUsed4 ? 1 : 0) +
+                                                                               (sliceUsed5 ? 1 : 0) +
+                                                                               (sliceUsed6 ? 1 : 0) +
+                                                                               (sliceUsed7 ? 1 : 0) +
+                                                                               (sliceUsed8 ? 1 : 0)}`" min="0" max="9" resolution="1" visible="`${debug}`" editable="false" desc="" />
+
+    <ParamString id="hppassRsc" name="hppassRsc" group="Internal" default="pass[0]" visible="`${debug}`" editable="false" desc="" />
+    <ParamBool id="hppassUsed" name="hppassUsed" group="Internal" default="`${isBlockUsed(hppassRsc)}`" visible="`${debug}`" editable="false" desc="" />
+
+    <!-- V3-only: Group Power Enable -->
+    <ParamBool id="grpPwrEn0" name="Group 0 Power Enable" group="Group Power" default="false" visible="true" editable="true" desc="Enable power for CSG Group 0 (Slices 0-2)" />
+    <ParamBool id="grpPwrEn1" name="Group 1 Power Enable" group="Group Power" default="false" visible="true" editable="true" desc="Enable power for CSG Group 1 (Slices 3-5)" />
+    <ParamBool id="grpPwrEn2" name="Group 2 Power Enable" group="Group Power" default="false" visible="true" editable="true" desc="Enable power for CSG Group 2 (Slices 6-8)" />
+    <ParamRange id="grpPwrEn" name="grpPwrEn" group="Internal" default="`${(grpPwrEn0 ? 1 : 0) | (grpPwrEn1 ? 2 : 0) | (grpPwrEn2 ? 4 : 0)}`" min="0" max="7" resolution="1" visible="`${debug}`" editable="false" desc="" />
+
+    <!-- V3-only: VDAC Output Blanking -->
+    <ParamRange id="vdacOutBlankCnt" name="VDAC Output Blank Count" group="General" default="0" min="0" max="31" resolution="1" visible="true" editable="true" desc="VDAC output blanking count in clock cycles (0 = disabled)" />
+
+    <!-- V3-only: Group Configuration (3 groups, slices 0-2, 3-5, 6-8) -->
+    <Repeat count="3">
+      <ParamRange id="grpRisingEdgeBlank$idx" name="Rising Edge Delay Blank" group="Group $idx Config" default="0" min="0" max="255" resolution="1" visible="true" editable="true" desc="Rising edge delay blank count for Group $idx" />
+      <ParamRange id="grpFallingEdgeBlank$idx" name="Falling Edge Delay Blank" group="Group $idx Config" default="0" min="0" max="255" resolution="1" visible="true" editable="true" desc="Falling edge delay blank count for Group $idx" />
+      <ParamRange id="grpCmpGlitchPeriod$idx" name="Comparator De-glitch Period" group="Group $idx Config" default="0" min="0" max="255" resolution="1" visible="true" editable="true" desc="Comparator de-glitch period for Group $idx (0 = disabled)" />
+      <ParamChoice id="grpClkDivider$idx" name="Clock Divider" group="Group $idx Config" default="CY_HPPASS_CSG_CLK_DIV_1" visible="true" editable="true" desc="Clock divider for Group $idx">
+        <Entry name="Divide by 1"    value="CY_HPPASS_CSG_CLK_DIV_1"    visible="true" />
+        <Entry name="Divide by 2"    value="CY_HPPASS_CSG_CLK_DIV_2"    visible="true" />
+        <Entry name="Divide by 4"    value="CY_HPPASS_CSG_CLK_DIV_4"    visible="true" />
+        <Entry name="Divide by 8"    value="CY_HPPASS_CSG_CLK_DIV_8"    visible="true" />
+        <Entry name="Divide by 16"   value="CY_HPPASS_CSG_CLK_DIV_16"   visible="true" />
+        <Entry name="Divide by 32"   value="CY_HPPASS_CSG_CLK_DIV_32"   visible="true" />
+        <Entry name="Divide by 64"   value="CY_HPPASS_CSG_CLK_DIV_64"   visible="true" />
+        <Entry name="Divide by 128"  value="CY_HPPASS_CSG_CLK_DIV_128"  visible="true" />
+        <Entry name="Divide by 256"  value="CY_HPPASS_CSG_CLK_DIV_256"  visible="true" />
+        <Entry name="Divide by 512"  value="CY_HPPASS_CSG_CLK_DIV_512"  visible="true" />
+        <Entry name="Divide by 1024" value="CY_HPPASS_CSG_CLK_DIV_1024" visible="true" />
+        <Entry name="Divide by 2048" value="CY_HPPASS_CSG_CLK_DIV_2048" visible="true" />
+      </ParamChoice>
+      <ParamBool id="grpHystEn$idx" name="Hysteresis Enable" group="Group $idx Config" default="false" visible="true" editable="true" desc="Enable hysteresis for Group $idx" />
+      <ParamChoice id="grpHystSel$idx" name="Hysteresis Magnitude" group="Group $idx Config" default="CY_HPPASS_CSG_HYST_0MV" visible="`${grpHystEn$idx}`" editable="`${grpHystEn$idx}`" desc="Hysteresis magnitude selection for Group $idx">
+        <Entry name="0 mV"  value="CY_HPPASS_CSG_HYST_0MV"  visible="true" />
+        <Entry name="12 mV" value="CY_HPPASS_CSG_HYST_12MV" visible="true" />
+        <Entry name="24 mV" value="CY_HPPASS_CSG_HYST_24MV" visible="true" />
+        <Entry name="36 mV" value="CY_HPPASS_CSG_HYST_36MV" visible="true" />
+        <Entry name="48 mV" value="CY_HPPASS_CSG_HYST_48MV" visible="true" />
+        <Entry name="60 mV" value="CY_HPPASS_CSG_HYST_60MV" visible="true" />
+        <Entry name="72 mV" value="CY_HPPASS_CSG_HYST_72MV" visible="true" />
+        <Entry name="84 mV" value="CY_HPPASS_CSG_HYST_84MV" visible="true" />
+      </ParamChoice>
+    </Repeat>
+
+    <!-- V3-only: Output Remap Configuration (3 groups) -->
+    <Repeat count="3">
+      <ParamChoice id="remapCfgSelect$idx" name="Remap Config Select" group="Group $idx Remap" default="CY_HPPASS_COMP_REMAP_CFG_DISABLED" visible="true" editable="true" desc="Selects one of 8 output remap configurations for Group $idx. Each configuration defines a permutation of the 3 comparator outputs within the group.">
+        <Entry name="Disabled"        value="CY_HPPASS_COMP_REMAP_CFG_DISABLED" visible="true" />
+        <Entry name="Configuration 0"  value="CY_HPPASS_COMP_REMAP_CFG_0"        visible="true" />
+        <Entry name="Configuration 1"  value="CY_HPPASS_COMP_REMAP_CFG_1"        visible="true" />
+        <Entry name="Configuration 2"  value="CY_HPPASS_COMP_REMAP_CFG_2"        visible="true" />
+        <Entry name="Configuration 3"  value="CY_HPPASS_COMP_REMAP_CFG_3"        visible="true" />
+        <Entry name="Configuration 4"  value="CY_HPPASS_COMP_REMAP_CFG_4"        visible="true" />
+        <Entry name="Configuration 5"  value="CY_HPPASS_COMP_REMAP_CFG_5"        visible="true" />
+        <Entry name="Configuration 6"  value="CY_HPPASS_COMP_REMAP_CFG_6"        visible="true" />
+        <Entry name="Configuration 7"  value="CY_HPPASS_COMP_REMAP_CFG_7"        visible="true" />
+      </ParamChoice>
+      <ParamChoice id="remapEdgeMode$idx" name="Remap Edge Mode" group="Group $idx Remap" default="CY_HPPASS_COMP_REMAP_EDGE_DISABLED" visible="true" editable="true" desc="Comparator remap edge mode for interrupt generation in Group $idx">
+        <Entry name="Disabled"     value="CY_HPPASS_COMP_REMAP_EDGE_DISABLED" visible="true" />
+        <Entry name="Rising Edge"  value="CY_HPPASS_COMP_REMAP_EDGE_RISING"   visible="true" />
+        <Entry name="Falling Edge" value="CY_HPPASS_COMP_REMAP_EDGE_FALLING"  visible="true" />
+        <Entry name="Both Edges"   value="CY_HPPASS_COMP_REMAP_EDGE_BOTH"     visible="true" />
+      </ParamChoice>
+    </Repeat>
+
+    <!-- V3-only: AROUTE Mux Select (per slice) -->
+    <Repeat count="9">
+      <ParamChoice id="arouteMuxSel$idx" name="Slice $idx AROUTE Mux" group="AROUTE Mux" default="CY_HPPASS_CSG_AROUTE_NONE" visible="`${sliceUsed$idx}`" editable="`${sliceUsed$idx}`" desc="AROUTE analog mux input selection for Slice $idx (1-hot encoded 4:1 mux). Actual pin mapping per slice is defined in the device SAS.">
+        <Entry name="None (disconnected)" value="CY_HPPASS_CSG_AROUTE_NONE"  visible="true" />
+        <Entry name="Analog Input A"      value="CY_HPPASS_CSG_AROUTE_AIN_A" visible="true" />
+        <Entry name="Analog Input B"      value="CY_HPPASS_CSG_AROUTE_AIN_B" visible="true" />
+        <Entry name="Analog Input C"      value="CY_HPPASS_CSG_AROUTE_AIN_C" visible="true" />
+        <Entry name="Analog Input D"      value="CY_HPPASS_CSG_AROUTE_AIN_D" visible="true" />
+      </ParamChoice>
+    </Repeat>
+    <ParamString id="csgInstNameParam" name="Instance Name" group="Internal" default="`${INST_NAME}`" visible="false" editable="false" desc="" />
+  </Parameters>
+
+  <DRCs>
+    <DRC type="ERROR" text="The HPPASS should be enabled and configured" condition="`${!hppassUsed}`" >
+      <FixIt action="ENABLE_BLOCK" target="`${hppassRsc}`" value="hppass-1.0" valid="true" />
+    </DRC>
+    <DRC type="ERROR" text="At least one CSG Slice should be enabled and configured" condition="`${slicesUsed &lt; 1}`" >
+      <FixIt action="ENABLE_BLOCK" target="`${sliceRsc0}`" value="hppass_csg_slice-1.0" valid="true" />
+      <FixIt action="ENABLE_BLOCK" target="`${sliceRsc1}`" value="hppass_csg_slice-1.0" valid="true" />
+      <FixIt action="ENABLE_BLOCK" target="`${sliceRsc2}`" value="hppass_csg_slice-1.0" valid="true" />
+      <FixIt action="ENABLE_BLOCK" target="`${sliceRsc3}`" value="hppass_csg_slice-1.0" valid="true" />
+      <FixIt action="ENABLE_BLOCK" target="`${sliceRsc4}`" value="hppass_csg_slice-1.0" valid="true" />
+      <FixIt action="ENABLE_BLOCK" target="`${sliceRsc5}`" value="hppass_csg_slice-1.0" valid="true" />
+      <FixIt action="ENABLE_BLOCK" target="`${sliceRsc6}`" value="hppass_csg_slice-1.0" valid="true" />
+      <FixIt action="ENABLE_BLOCK" target="`${sliceRsc7}`" value="hppass_csg_slice-1.0" valid="true" />
+      <FixIt action="ENABLE_BLOCK" target="`${sliceRsc8}`" value="hppass_csg_slice-1.0" valid="true" />
+    </DRC>
+    <DRC type="ERROR" text="The CSG Slice `${dacOutSelSlice}` should be enabled and configured" condition="`${(dacOutSelLoc ne 0) &amp;&amp; !isBlockUsed(dacOutSelSliceRsc)}`" >
+      <FixIt action="ENABLE_BLOCK" target="`${dacOutSelSliceRsc}`" value="hppass_csg_slice-1.0" valid="true" />
+    </DRC>
+    <DRC type="ERROR" text="The CSG clock frequency should be in the range is 10...120MHz" condition="`${!clkError ? ((clkFreq &lt; 10000000) || (clkFreq &gt; 120000000)) : false}`"/>
+    <DRC type="WARNING" text="Group 0 remap is enabled but not all slices (0-2) in the group are enabled" condition="`${(remapCfgSelect0 ne &quot;CY_HPPASS_COMP_REMAP_CFG_DISABLED&quot;) &amp;&amp; !(sliceUsed0 &amp;&amp; sliceUsed1 &amp;&amp; sliceUsed2)}`" />
+    <DRC type="WARNING" text="Group 1 remap is enabled but not all slices (3-5) in the group are enabled" condition="`${(remapCfgSelect1 ne &quot;CY_HPPASS_COMP_REMAP_CFG_DISABLED&quot;) &amp;&amp; !(sliceUsed3 &amp;&amp; sliceUsed4 &amp;&amp; sliceUsed5)}`" />
+    <DRC type="WARNING" text="Group 2 remap is enabled but not all slices (6-8) in the group are enabled" condition="`${(remapCfgSelect2 ne &quot;CY_HPPASS_COMP_REMAP_CFG_DISABLED&quot;) &amp;&amp; !(sliceUsed6 &amp;&amp; sliceUsed7 &amp;&amp; sliceUsed8)}`" />
+  </DRCs>
+
+  <ConfigFirmware>
+    <ConfigInclude value="cy_sysclk.h" include="`${!clkError}`" />
+    <ConfigStruct name="lut_$idx{0}_config" type="cy_stc_hppass_lut_t" const="false" public="true" include="true" repeatCount="3" >
+      <Member name="waveform" value="NULL" />
+      <Member name="sampleNum" value="0U" />
+    </ConfigStruct>
+
+    <!-- V3-only: Group configuration structures -->
+    <ConfigStruct name="grp_$idx{0}_config" type="cy_stc_hppass_csg_grp_t" const="`${inFlash}`" public="true" include="true" repeatCount="3" >
+      <Member name="risingEdgeDelayBlank" value="`${getParamValue(&quot;grpRisingEdgeBlank&quot; . $idx)}`U" />
+      <Member name="fallingEdgeDelayBlank" value="`${getParamValue(&quot;grpFallingEdgeBlank&quot; . $idx)}`U" />
+      <Member name="cmpGlitchPeriod" value="`${getParamValue(&quot;grpCmpGlitchPeriod&quot; . $idx)}`U" />
+      <Member name="clockDivider" value="`${getParamValue(&quot;grpClkDivider&quot; . $idx)}`" />
+      <Member name="hysteresisEn" value="`${getParamValue(&quot;grpHystEn&quot; . $idx)}`" />
+      <Member name="hysteresisSel" value="`${getParamValue(&quot;grpHystSel&quot; . $idx)}`" />
+    </ConfigStruct>
+
+    <!-- V3-only: Remap configuration structures -->
+    <ConfigStruct name="remap_$idx{0}_config" type="cy_stc_hppass_csg_remap_t" const="`${inFlash}`" public="true" include="true" repeatCount="3" >
+      <Member name="remapCfgSelect" value="`${getParamValue(&quot;remapCfgSelect&quot; . $idx)}`" />
+      <Member name="edgeMode" value="`${getParamValue(&quot;remapEdgeMode&quot; . $idx)}`" />
+    </ConfigStruct>
+
+    <ConfigStruct name="`${cfgName}`" type="cy_stc_hppass_csg_t" const="`${inFlash}`" public="true" include="true">
+      <ConfigArray name="slice" type="nested" const="false" public="true" include="true" >
+        <ArrayElement value="`${sliceUsed$idx{0} ? &quot;&amp;&quot; . getExposedMember(sliceRsc$idx{0}, &quot;cfgName&quot;) : &quot;NULL&quot;}`" count="9" />
+      </ConfigArray>
+      <Member name="dacOut" value="`${dacOutSel}`" />
+      <ConfigArray name="lut" type="nested" const="false" public="true" include="true" >
+        <ArrayElement value="&amp;lut_$idx{0}_config" count="3" />
+      </ConfigArray>
+      <ConfigArray name="grpCfg" type="nested" const="false" public="true" include="true" >
+        <ArrayElement value="&amp;grp_$idx{0}_config" count="3" />
+      </ConfigArray>
+      <ConfigArray name="remapCfg" type="nested" const="false" public="true" include="true" >
+        <ArrayElement value="&amp;remap_$idx{0}_config" count="3" />
+      </ConfigArray>
+      <ConfigArray name="arouteMuxSel" type="nested" const="false" public="true" include="true" >
+        <ArrayElement value="`${getParamValue(&quot;arouteMuxSel&quot; . $idx{0})}`" count="9" />
+      </ConfigArray>
+      <Member name="grpPwrEn" value="`${grpPwrEn}`U" />
+      <Member name="vdacOutBlankCnt" value="`${vdacOutBlankCnt}`U" />
+    </ConfigStruct>
+    <ConfigInstruction purpose="INITIALIZE" value="Cy_SysClk_PeriPclkAssignDivider(PCLK_PASS_CLOCK_CSG, `${getExposedMember(clkRsc, &quot;clockSel&quot;)}`);" include="`${!clkError}`"  />
+  </ConfigFirmware>
+</PersonalityTemplate>

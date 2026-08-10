@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--****************************************************************************
+* \file hppass_afe-1.0.cypersonality
+* \version 1.0
+*
+* \brief
+* HPPASS AFE (Analog Front End) personality description file.
+*
+********************************************************************************
+* \copyright
+* (c) 2024-2026, Infineon Technologies AG, or an affiliate of Infineon
+* Technologies AG.
+*
+* SPDX-License-Identifier: Apache-2.0
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*     http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*****************************************************************************-->
+
+<PersonalityTemplate id="hppass_afe" name="AFE" version="1.0" xmlns="http://cypress.com/xsd/cyhwpersonality_v12">
+  <FittingRules>
+    <MappingRules>
+    <IpBlock name="mxs40mcpass" version="3" />
+    <Resource name="pass\.afe"/>
+    </MappingRules>
+  </FittingRules>
+  <ExposedMembers>
+
+  </ExposedMembers>
+  <Parameters>
+    <!-- Internal Parameters -->
+    <ParamRange id="afe_inst" name="AFE instance" group="Internal" default="`${getInstNumber(&quot;afe&quot;)}`" min="0" max="3" resolution="1" visible="true" editable="false" desc="AFE instance number (0-3)" />
+
+    <!-- Positive input pin names per AFE instance -->
+    <ParamString id="posPin0Name" name="" group="Internal" default="`${(afe_inst == 0) ? &quot;AN_A5&quot; : (afe_inst == 1) ? &quot;AN_B5&quot; : (afe_inst == 2) ? &quot;AN_A4&quot; : &quot;AN_B4&quot;}`" visible="false" editable="false" desc="" />
+    <ParamString id="posPin1Name" name="" group="Internal" default="`${(afe_inst == 0) ? &quot;AN_A2&quot; : (afe_inst == 1) ? &quot;AN_B2&quot; : (afe_inst == 2) ? &quot;AN_A0&quot; : &quot;AN_B0&quot;}`" visible="false" editable="false" desc="" />
+    <ParamString id="posPin2Name" name="" group="Internal" default="`${(afe_inst == 0) ? &quot;P7.5&quot; : (afe_inst == 1) ? &quot;P8.2&quot; : (afe_inst == 2) ? &quot;P7.4&quot; : &quot;P8.0&quot;}`" visible="false" editable="false" desc="" />
+    <ParamString id="posPin3Name" name="" group="Internal" default="`${(afe_inst == 0) ? &quot;P7.7&quot; : (afe_inst == 1) ? &quot;P8.5&quot; : (afe_inst == 2) ? &quot;P7.6&quot; : &quot;P8.4&quot;}`" visible="false" editable="false" desc="" />
+
+    <!-- Negative input pin names per AFE instance -->
+    <ParamString id="negPin0Name" name="" group="Internal" default="`${(afe_inst == 0) ? &quot;AN_A7&quot; : (afe_inst == 1) ? &quot;AN_B7&quot; : (afe_inst == 2) ? &quot;AN_A6&quot; : &quot;AN_B6&quot;}`" visible="false" editable="false" desc="" />
+    <ParamString id="negPin1Name" name="" group="Internal" default="`${(afe_inst == 0) ? &quot;AN_A3&quot; : (afe_inst == 1) ? &quot;AN_B3&quot; : (afe_inst == 2) ? &quot;AN_A1&quot; : &quot;AN_B1&quot;}`" visible="false" editable="false" desc="" />
+    <ParamString id="negPin2Name" name="" group="Internal" default="`${(afe_inst == 0) ? &quot;P7.4&quot; : (afe_inst == 1) ? &quot;P8.0&quot; : (afe_inst == 2) ? &quot;P7.5&quot; : &quot;P8.2&quot;}`" visible="false" editable="false" desc="" />
+    <ParamString id="negPin3Name" name="" group="Internal" default="`${(afe_inst == 0) ? &quot;P7.6&quot; : (afe_inst == 1) ? &quot;P8.4&quot; : (afe_inst == 2) ? &quot;P7.7&quot; : &quot;P8.5&quot;}`" visible="false" editable="false" desc="" />
+
+    <!-- General Configuration -->
+    <ParamBool id="enableAfe" name="Enable AFE" group="General" default="true" visible="true" editable="true" desc="Enable AFE OPAMP and Charge Pump" />
+
+    <ParamChoice id="configControl" name="Configuration Control" group="General" default="CY_HPPASS_AFE_SELECT0_STRUCT_0" visible="true" editable="true" desc="Select which configuration structure(s) to use">
+      <Entry name="Config Struct 0" value="CY_HPPASS_AFE_SELECT0_STRUCT_0" visible="true" />
+      <Entry name="Config Struct 1" value="CY_HPPASS_AFE_SELECT1_STRUCT_1" visible="true" />
+      <Entry name="Config Struct 2" value="CY_HPPASS_AFE_SELECT2_STRUCT_2" visible="true" />
+      <Entry name="Config Struct 3" value="CY_HPPASS_AFE_SELECT3_STRUCT_3" visible="true" />
+      <Entry name="Trigger Based: Config 0 or 1" value="CY_HPPASS_AFE_SELECT01_TRIG_01" visible="true" />
+      <Entry name="Trigger Based: Config 2 or 3" value="CY_HPPASS_AFE_SELECT23_TRIG_23" visible="true" />
+    </ParamChoice>
+
+    <ParamRange id="triggerSelect" name="Trigger Select" group="General" default="0" min="0" max="16" resolution="1" visible="`${(configControl eq CY_HPPASS_AFE_SELECT01_TRIG_01) || (configControl eq CY_HPPASS_AFE_SELECT23_TRIG_23)}`" editable="true" desc="Trigger selection (0 = disabled, 1-16 = trigger number)" />
+
+    <!-- Configuration Struct 0 -->
+    <ParamChoice id="config0_outputMode" name="Output Mode" group="Config 0" default="CY_HPPASS_AFE_EXT_SEIN_SEOUT" visible="true" editable="true" desc="AFE output mode configuration">
+      <Entry name="External SE In/Out" value="CY_HPPASS_AFE_EXT_SEIN_SEOUT" visible="true" />
+      <Entry name="Internal SE In/Out UGB" value="CY_HPPASS_AFE_INT_SEIN_SEOUT_UGB" visible="true" />
+      <Entry name="Internal Diff In/Out PGA" value="CY_HPPASS_AFE_INT_DIFIN_DIFOUT_PGA" visible="true" />
+      <Entry name="Internal SE In/Out PGA" value="CY_HPPASS_AFE_INT_SEIN_SEOUT_PGA" visible="true" />
+      <Entry name="Internal Diff In/SE Out PGA" value="CY_HPPASS_AFE_INT_DIFIN_SEOUT_PGA" visible="true" />
+    </ParamChoice>
+
+    <ParamChoice id="config0_gain" name="Gain" group="Config 0" default="CY_HPPASS_AFE_GAIN_1" visible="`${(config0_outputMode eq CY_HPPASS_AFE_INT_DIFIN_DIFOUT_PGA) || (config0_outputMode eq CY_HPPASS_AFE_INT_SEIN_SEOUT_PGA) || (config0_outputMode eq CY_HPPASS_AFE_INT_DIFIN_SEOUT_PGA)}`" editable="true" desc="AFE gain selection. Effective gain depends on output mode: Differential/Inverting SE shows Nx, Noninverting SE shows (N+1)x.">
+      <Entry name="`${(config0_outputMode eq CY_HPPASS_AFE_INT_SEIN_SEOUT_PGA) ? &quot;2x (Noninverting SE)&quot; : &quot;1x&quot;}`" value="CY_HPPASS_AFE_GAIN_1" visible="true" />
+      <Entry name="`${(config0_outputMode eq CY_HPPASS_AFE_INT_SEIN_SEOUT_PGA) ? &quot;3x (Noninverting SE)&quot; : &quot;2x&quot;}`" value="CY_HPPASS_AFE_GAIN_2" visible="true" />
+      <Entry name="`${(config0_outputMode eq CY_HPPASS_AFE_INT_SEIN_SEOUT_PGA) ? &quot;5x (Noninverting SE)&quot; : &quot;4x&quot;}`" value="CY_HPPASS_AFE_GAIN_4" visible="true" />
+      <Entry name="`${(config0_outputMode eq CY_HPPASS_AFE_INT_SEIN_SEOUT_PGA) ? &quot;9x (Noninverting SE)&quot; : &quot;8x&quot;}`" value="CY_HPPASS_AFE_GAIN_8" visible="true" />
+      <Entry name="`${(config0_outputMode eq CY_HPPASS_AFE_INT_SEIN_SEOUT_PGA) ? &quot;17x (Noninverting SE)&quot; : &quot;16x&quot;}`" value="CY_HPPASS_AFE_GAIN_16" visible="true" />
+      <Entry name="`${(config0_outputMode eq CY_HPPASS_AFE_INT_SEIN_SEOUT_PGA) ? &quot;33x (Noninverting SE)&quot; : &quot;32x&quot;}`" value="CY_HPPASS_AFE_GAIN_32" visible="true" />
+      <Entry name="`${(config0_outputMode eq CY_HPPASS_AFE_INT_SEIN_SEOUT_PGA) ? &quot;65x (Noninverting SE)&quot; : &quot;64x&quot;}`" value="CY_HPPASS_AFE_GAIN_64" visible="true" />
+    </ParamChoice>
+
+    <ParamChoice id="config0_posInput" name="Positive Input" group="Config 0" default="CY_HPPASS_AFE_INPUT_SRC_PIN_0" visible="true" editable="true" desc="Positive input source selection">
+      <Entry name="`${posPin0Name}` (PIN 0)" value="CY_HPPASS_AFE_INPUT_SRC_PIN_0" visible="true" />
+      <Entry name="`${posPin1Name}` (PIN 1)" value="CY_HPPASS_AFE_INPUT_SRC_PIN_1" visible="true" />
+      <Entry name="`${posPin2Name}` (PIN 2)" value="CY_HPPASS_AFE_INPUT_SRC_PIN_2" visible="true" />
+      <Entry name="`${posPin3Name}` (PIN 3)" value="CY_HPPASS_AFE_INPUT_SRC_PIN_3" visible="true" />
+      <Entry name="DAC" value="CY_HPPASS_AFE_INPUT_SRC_DAC" visible="true" />
+      <Entry name="AREF" value="CY_HPPASS_AFE_INPUT_SRC_AREF" visible="true" />
+      <Entry name="GND" value="CY_HPPASS_AFE_INPUT_SRC_GND" visible="true" />
+    </ParamChoice>
+
+    <ParamChoice id="config0_negInput" name="Negative Input" group="Config 0" default="CY_HPPASS_AFE_INPUT_SRC_GND" visible="`${(config0_outputMode eq CY_HPPASS_AFE_EXT_SEIN_SEOUT) || (config0_outputMode eq CY_HPPASS_AFE_INT_DIFIN_DIFOUT_PGA) || (config0_outputMode eq CY_HPPASS_AFE_INT_DIFIN_SEOUT_PGA)}`" editable="true" desc="Negative input source selection">
+      <Entry name="`${negPin0Name}` (PIN 0)" value="CY_HPPASS_AFE_INPUT_SRC_PIN_0" visible="true" />
+      <Entry name="`${negPin1Name}` (PIN 1)" value="CY_HPPASS_AFE_INPUT_SRC_PIN_1" visible="true" />
+      <Entry name="`${negPin2Name}` (PIN 2)" value="CY_HPPASS_AFE_INPUT_SRC_PIN_2" visible="true" />
+      <Entry name="`${negPin3Name}` (PIN 3)" value="CY_HPPASS_AFE_INPUT_SRC_PIN_3" visible="true" />
+      <Entry name="DAC" value="CY_HPPASS_AFE_INPUT_SRC_DAC" visible="true" />
+      <Entry name="AREF" value="CY_HPPASS_AFE_INPUT_SRC_AREF" visible="true" />
+      <Entry name="GND" value="CY_HPPASS_AFE_INPUT_SRC_GND" visible="true" />
+    </ParamChoice>
+
+    <!-- Configuration Struct 1 -->
+    <ParamChoice id="config1_outputMode" name="Output Mode" group="Config 1" default="CY_HPPASS_AFE_EXT_SEIN_SEOUT" visible="true" editable="true" desc="AFE output mode configuration">
+      <Entry name="External SE In/Out" value="CY_HPPASS_AFE_EXT_SEIN_SEOUT" visible="true" />
+      <Entry name="Internal SE In/Out UGB" value="CY_HPPASS_AFE_INT_SEIN_SEOUT_UGB" visible="true" />
+      <Entry name="Internal Diff In/Out PGA" value="CY_HPPASS_AFE_INT_DIFIN_DIFOUT_PGA" visible="true" />
+      <Entry name="Internal SE In/Out PGA" value="CY_HPPASS_AFE_INT_SEIN_SEOUT_PGA" visible="true" />
+      <Entry name="Internal Diff In/SE Out PGA" value="CY_HPPASS_AFE_INT_DIFIN_SEOUT_PGA" visible="true" />
+    </ParamChoice>
+
+    <ParamChoice id="config1_gain" name="Gain" group="Config 1" default="CY_HPPASS_AFE_GAIN_1" visible="`${(config1_outputMode eq CY_HPPASS_AFE_INT_DIFIN_DIFOUT_PGA) || (config1_outputMode eq CY_HPPASS_AFE_INT_SEIN_SEOUT_PGA) || (config1_outputMode eq CY_HPPASS_AFE_INT_DIFIN_SEOUT_PGA)}`" editable="true" desc="AFE gain selection. Effective gain depends on output mode: Differential/Inverting SE shows Nx, Noninverting SE shows (N+1)x.">
+      <Entry name="`${(config1_outputMode eq CY_HPPASS_AFE_INT_SEIN_SEOUT_PGA) ? &quot;2x (Noninverting SE)&quot; : &quot;1x&quot;}`" value="CY_HPPASS_AFE_GAIN_1" visible="true" />
+      <Entry name="`${(config1_outputMode eq CY_HPPASS_AFE_INT_SEIN_SEOUT_PGA) ? &quot;3x (Noninverting SE)&quot; : &quot;2x&quot;}`" value="CY_HPPASS_AFE_GAIN_2" visible="true" />
+      <Entry name="`${(config1_outputMode eq CY_HPPASS_AFE_INT_SEIN_SEOUT_PGA) ? &quot;5x (Noninverting SE)&quot; : &quot;4x&quot;}`" value="CY_HPPASS_AFE_GAIN_4" visible="true" />
+      <Entry name="`${(config1_outputMode eq CY_HPPASS_AFE_INT_SEIN_SEOUT_PGA) ? &quot;9x (Noninverting SE)&quot; : &quot;8x&quot;}`" value="CY_HPPASS_AFE_GAIN_8" visible="true" />
+      <Entry name="`${(config1_outputMode eq CY_HPPASS_AFE_INT_SEIN_SEOUT_PGA) ? &quot;17x (Noninverting SE)&quot; : &quot;16x&quot;}`" value="CY_HPPASS_AFE_GAIN_16" visible="true" />
+      <Entry name="`${(config1_outputMode eq CY_HPPASS_AFE_INT_SEIN_SEOUT_PGA) ? &quot;33x (Noninverting SE)&quot; : &quot;32x&quot;}`" value="CY_HPPASS_AFE_GAIN_32" visible="true" />
+      <Entry name="`${(config1_outputMode eq CY_HPPASS_AFE_INT_SEIN_SEOUT_PGA) ? &quot;65x (Noninverting SE)&quot; : &quot;64x&quot;}`" value="CY_HPPASS_AFE_GAIN_64" visible="true" />
+    </ParamChoice>
+
+    <ParamChoice id="config1_posInput" name="Positive Input" group="Config 1" default="CY_HPPASS_AFE_INPUT_SRC_PIN_0" visible="true" editable="true" desc="Positive input source selection">
+      <Entry name="`${posPin0Name}` (PIN 0)" value="CY_HPPASS_AFE_INPUT_SRC_PIN_0" visible="true" />
+      <Entry name="`${posPin1Name}` (PIN 1)" value="CY_HPPASS_AFE_INPUT_SRC_PIN_1" visible="true" />
+      <Entry name="`${posPin2Name}` (PIN 2)" value="CY_HPPASS_AFE_INPUT_SRC_PIN_2" visible="true" />
+      <Entry name="`${posPin3Name}` (PIN 3)" value="CY_HPPASS_AFE_INPUT_SRC_PIN_3" visible="true" />
+      <Entry name="DAC" value="CY_HPPASS_AFE_INPUT_SRC_DAC" visible="true" />
+      <Entry name="AREF" value="CY_HPPASS_AFE_INPUT_SRC_AREF" visible="true" />
+      <Entry name="GND" value="CY_HPPASS_AFE_INPUT_SRC_GND" visible="true" />
+    </ParamChoice>
+
+    <ParamChoice id="config1_negInput" name="Negative Input" group="Config 1" default="CY_HPPASS_AFE_INPUT_SRC_GND" visible="`${(config1_outputMode eq CY_HPPASS_AFE_EXT_SEIN_SEOUT) || (config1_outputMode eq CY_HPPASS_AFE_INT_DIFIN_DIFOUT_PGA) || (config1_outputMode eq CY_HPPASS_AFE_INT_DIFIN_SEOUT_PGA)}`" editable="true" desc="Negative input source selection">
+      <Entry name="`${negPin0Name}` (PIN 0)" value="CY_HPPASS_AFE_INPUT_SRC_PIN_0" visible="true" />
+      <Entry name="`${negPin1Name}` (PIN 1)" value="CY_HPPASS_AFE_INPUT_SRC_PIN_1" visible="true" />
+      <Entry name="`${negPin2Name}` (PIN 2)" value="CY_HPPASS_AFE_INPUT_SRC_PIN_2" visible="true" />
+      <Entry name="`${negPin3Name}` (PIN 3)" value="CY_HPPASS_AFE_INPUT_SRC_PIN_3" visible="true" />
+      <Entry name="DAC" value="CY_HPPASS_AFE_INPUT_SRC_DAC" visible="true" />
+      <Entry name="AREF" value="CY_HPPASS_AFE_INPUT_SRC_AREF" visible="true" />
+      <Entry name="GND" value="CY_HPPASS_AFE_INPUT_SRC_GND" visible="true" />
+    </ParamChoice>
+
+    <!-- Configuration Struct 2 -->
+    <ParamChoice id="config2_outputMode" name="Output Mode" group="Config 2" default="CY_HPPASS_AFE_EXT_SEIN_SEOUT" visible="true" editable="true" desc="AFE output mode configuration">
+      <Entry name="External SE In/Out" value="CY_HPPASS_AFE_EXT_SEIN_SEOUT" visible="true" />
+      <Entry name="Internal SE In/Out UGB" value="CY_HPPASS_AFE_INT_SEIN_SEOUT_UGB" visible="true" />
+      <Entry name="Internal Diff In/Out PGA" value="CY_HPPASS_AFE_INT_DIFIN_DIFOUT_PGA" visible="true" />
+      <Entry name="Internal SE In/Out PGA" value="CY_HPPASS_AFE_INT_SEIN_SEOUT_PGA" visible="true" />
+      <Entry name="Internal Diff In/SE Out PGA" value="CY_HPPASS_AFE_INT_DIFIN_SEOUT_PGA" visible="true" />
+    </ParamChoice>
+
+    <ParamChoice id="config2_gain" name="Gain" group="Config 2" default="CY_HPPASS_AFE_GAIN_1" visible="`${(config2_outputMode eq CY_HPPASS_AFE_INT_DIFIN_DIFOUT_PGA) || (config2_outputMode eq CY_HPPASS_AFE_INT_SEIN_SEOUT_PGA) || (config2_outputMode eq CY_HPPASS_AFE_INT_DIFIN_SEOUT_PGA)}`" editable="true" desc="AFE gain selection. Effective gain depends on output mode: Differential/Inverting SE shows Nx, Noninverting SE shows (N+1)x.">
+      <Entry name="`${(config2_outputMode eq CY_HPPASS_AFE_INT_SEIN_SEOUT_PGA) ? &quot;2x (Noninverting SE)&quot; : &quot;1x&quot;}`" value="CY_HPPASS_AFE_GAIN_1" visible="true" />
+      <Entry name="`${(config2_outputMode eq CY_HPPASS_AFE_INT_SEIN_SEOUT_PGA) ? &quot;3x (Noninverting SE)&quot; : &quot;2x&quot;}`" value="CY_HPPASS_AFE_GAIN_2" visible="true" />
+      <Entry name="`${(config2_outputMode eq CY_HPPASS_AFE_INT_SEIN_SEOUT_PGA) ? &quot;5x (Noninverting SE)&quot; : &quot;4x&quot;}`" value="CY_HPPASS_AFE_GAIN_4" visible="true" />
+      <Entry name="`${(config2_outputMode eq CY_HPPASS_AFE_INT_SEIN_SEOUT_PGA) ? &quot;9x (Noninverting SE)&quot; : &quot;8x&quot;}`" value="CY_HPPASS_AFE_GAIN_8" visible="true" />
+      <Entry name="`${(config2_outputMode eq CY_HPPASS_AFE_INT_SEIN_SEOUT_PGA) ? &quot;17x (Noninverting SE)&quot; : &quot;16x&quot;}`" value="CY_HPPASS_AFE_GAIN_16" visible="true" />
+      <Entry name="`${(config2_outputMode eq CY_HPPASS_AFE_INT_SEIN_SEOUT_PGA) ? &quot;33x (Noninverting SE)&quot; : &quot;32x&quot;}`" value="CY_HPPASS_AFE_GAIN_32" visible="true" />
+      <Entry name="`${(config2_outputMode eq CY_HPPASS_AFE_INT_SEIN_SEOUT_PGA) ? &quot;65x (Noninverting SE)&quot; : &quot;64x&quot;}`" value="CY_HPPASS_AFE_GAIN_64" visible="true" />
+    </ParamChoice>
+
+    <ParamChoice id="config2_posInput" name="Positive Input" group="Config 2" default="CY_HPPASS_AFE_INPUT_SRC_PIN_0" visible="true" editable="true" desc="Positive input source selection">
+      <Entry name="`${posPin0Name}` (PIN 0)" value="CY_HPPASS_AFE_INPUT_SRC_PIN_0" visible="true" />
+      <Entry name="`${posPin1Name}` (PIN 1)" value="CY_HPPASS_AFE_INPUT_SRC_PIN_1" visible="true" />
+      <Entry name="`${posPin2Name}` (PIN 2)" value="CY_HPPASS_AFE_INPUT_SRC_PIN_2" visible="true" />
+      <Entry name="`${posPin3Name}` (PIN 3)" value="CY_HPPASS_AFE_INPUT_SRC_PIN_3" visible="true" />
+      <Entry name="DAC" value="CY_HPPASS_AFE_INPUT_SRC_DAC" visible="true" />
+      <Entry name="AREF" value="CY_HPPASS_AFE_INPUT_SRC_AREF" visible="true" />
+      <Entry name="GND" value="CY_HPPASS_AFE_INPUT_SRC_GND" visible="true" />
+    </ParamChoice>
+
+    <ParamChoice id="config2_negInput" name="Negative Input" group="Config 2" default="CY_HPPASS_AFE_INPUT_SRC_GND" visible="`${(config2_outputMode eq CY_HPPASS_AFE_EXT_SEIN_SEOUT) || (config2_outputMode eq CY_HPPASS_AFE_INT_DIFIN_DIFOUT_PGA) || (config2_outputMode eq CY_HPPASS_AFE_INT_DIFIN_SEOUT_PGA)}`" editable="true" desc="Negative input source selection">
+      <Entry name="`${negPin0Name}` (PIN 0)" value="CY_HPPASS_AFE_INPUT_SRC_PIN_0" visible="true" />
+      <Entry name="`${negPin1Name}` (PIN 1)" value="CY_HPPASS_AFE_INPUT_SRC_PIN_1" visible="true" />
+      <Entry name="`${negPin2Name}` (PIN 2)" value="CY_HPPASS_AFE_INPUT_SRC_PIN_2" visible="true" />
+      <Entry name="`${negPin3Name}` (PIN 3)" value="CY_HPPASS_AFE_INPUT_SRC_PIN_3" visible="true" />
+      <Entry name="DAC" value="CY_HPPASS_AFE_INPUT_SRC_DAC" visible="true" />
+      <Entry name="AREF" value="CY_HPPASS_AFE_INPUT_SRC_AREF" visible="true" />
+      <Entry name="GND" value="CY_HPPASS_AFE_INPUT_SRC_GND" visible="true" />
+    </ParamChoice>
+
+    <!-- Configuration Struct 3 -->
+    <ParamChoice id="config3_outputMode" name="Output Mode" group="Config 3" default="CY_HPPASS_AFE_EXT_SEIN_SEOUT" visible="true" editable="true" desc="AFE output mode configuration">
+      <Entry name="External SE In/Out" value="CY_HPPASS_AFE_EXT_SEIN_SEOUT" visible="true" />
+      <Entry name="Internal SE In/Out UGB" value="CY_HPPASS_AFE_INT_SEIN_SEOUT_UGB" visible="true" />
+      <Entry name="Internal Diff In/Out PGA" value="CY_HPPASS_AFE_INT_DIFIN_DIFOUT_PGA" visible="true" />
+      <Entry name="Internal SE In/Out PGA" value="CY_HPPASS_AFE_INT_SEIN_SEOUT_PGA" visible="true" />
+      <Entry name="Internal Diff In/SE Out PGA" value="CY_HPPASS_AFE_INT_DIFIN_SEOUT_PGA" visible="true" />
+    </ParamChoice>
+
+    <ParamChoice id="config3_gain" name="Gain" group="Config 3" default="CY_HPPASS_AFE_GAIN_1" visible="`${(config3_outputMode eq CY_HPPASS_AFE_INT_DIFIN_DIFOUT_PGA) || (config3_outputMode eq CY_HPPASS_AFE_INT_SEIN_SEOUT_PGA) || (config3_outputMode eq CY_HPPASS_AFE_INT_DIFIN_SEOUT_PGA)}`" editable="true" desc="AFE gain selection. Effective gain depends on output mode: Differential/Inverting SE shows Nx, Noninverting SE shows (N+1)x.">
+      <Entry name="`${(config3_outputMode eq CY_HPPASS_AFE_INT_SEIN_SEOUT_PGA) ? &quot;2x (Noninverting SE)&quot; : &quot;1x&quot;}`" value="CY_HPPASS_AFE_GAIN_1" visible="true" />
+      <Entry name="`${(config3_outputMode eq CY_HPPASS_AFE_INT_SEIN_SEOUT_PGA) ? &quot;3x (Noninverting SE)&quot; : &quot;2x&quot;}`" value="CY_HPPASS_AFE_GAIN_2" visible="true" />
+      <Entry name="`${(config3_outputMode eq CY_HPPASS_AFE_INT_SEIN_SEOUT_PGA) ? &quot;5x (Noninverting SE)&quot; : &quot;4x&quot;}`" value="CY_HPPASS_AFE_GAIN_4" visible="true" />
+      <Entry name="`${(config3_outputMode eq CY_HPPASS_AFE_INT_SEIN_SEOUT_PGA) ? &quot;9x (Noninverting SE)&quot; : &quot;8x&quot;}`" value="CY_HPPASS_AFE_GAIN_8" visible="true" />
+      <Entry name="`${(config3_outputMode eq CY_HPPASS_AFE_INT_SEIN_SEOUT_PGA) ? &quot;17x (Noninverting SE)&quot; : &quot;16x&quot;}`" value="CY_HPPASS_AFE_GAIN_16" visible="true" />
+      <Entry name="`${(config3_outputMode eq CY_HPPASS_AFE_INT_SEIN_SEOUT_PGA) ? &quot;33x (Noninverting SE)&quot; : &quot;32x&quot;}`" value="CY_HPPASS_AFE_GAIN_32" visible="true" />
+      <Entry name="`${(config3_outputMode eq CY_HPPASS_AFE_INT_SEIN_SEOUT_PGA) ? &quot;65x (Noninverting SE)&quot; : &quot;64x&quot;}`" value="CY_HPPASS_AFE_GAIN_64" visible="true" />
+    </ParamChoice>
+
+    <ParamChoice id="config3_posInput" name="Positive Input" group="Config 3" default="CY_HPPASS_AFE_INPUT_SRC_PIN_0" visible="true" editable="true" desc="Positive input source selection">
+      <Entry name="`${posPin0Name}` (PIN 0)" value="CY_HPPASS_AFE_INPUT_SRC_PIN_0" visible="true" />
+      <Entry name="`${posPin1Name}` (PIN 1)" value="CY_HPPASS_AFE_INPUT_SRC_PIN_1" visible="true" />
+      <Entry name="`${posPin2Name}` (PIN 2)" value="CY_HPPASS_AFE_INPUT_SRC_PIN_2" visible="true" />
+      <Entry name="`${posPin3Name}` (PIN 3)" value="CY_HPPASS_AFE_INPUT_SRC_PIN_3" visible="true" />
+      <Entry name="DAC" value="CY_HPPASS_AFE_INPUT_SRC_DAC" visible="true" />
+      <Entry name="AREF" value="CY_HPPASS_AFE_INPUT_SRC_AREF" visible="true" />
+      <Entry name="GND" value="CY_HPPASS_AFE_INPUT_SRC_GND" visible="true" />
+    </ParamChoice>
+
+    <ParamChoice id="config3_negInput" name="Negative Input" group="Config 3" default="CY_HPPASS_AFE_INPUT_SRC_GND" visible="`${(config3_outputMode eq CY_HPPASS_AFE_EXT_SEIN_SEOUT) || (config3_outputMode eq CY_HPPASS_AFE_INT_DIFIN_DIFOUT_PGA) || (config3_outputMode eq CY_HPPASS_AFE_INT_DIFIN_SEOUT_PGA)}`" editable="true" desc="Negative input source selection">
+      <Entry name="`${negPin0Name}` (PIN 0)" value="CY_HPPASS_AFE_INPUT_SRC_PIN_0" visible="true" />
+      <Entry name="`${negPin1Name}` (PIN 1)" value="CY_HPPASS_AFE_INPUT_SRC_PIN_1" visible="true" />
+      <Entry name="`${negPin2Name}` (PIN 2)" value="CY_HPPASS_AFE_INPUT_SRC_PIN_2" visible="true" />
+      <Entry name="`${negPin3Name}` (PIN 3)" value="CY_HPPASS_AFE_INPUT_SRC_PIN_3" visible="true" />
+      <Entry name="DAC" value="CY_HPPASS_AFE_INPUT_SRC_DAC" visible="true" />
+      <Entry name="AREF" value="CY_HPPASS_AFE_INPUT_SRC_AREF" visible="true" />
+      <Entry name="GND" value="CY_HPPASS_AFE_INPUT_SRC_GND" visible="true" />
+    </ParamChoice>
+
+  </Parameters>
+  <DRCs>
+
+  </DRCs>
+  <ConfigFirmware>
+    <ConfigInclude value="cy_hppass_afe.h" include="true" />
+
+    <ConfigStruct name="cy_afe_`${afe_inst}`_config" type="cy_stc_hppass_afe_t" const="true" public="true" include="true">
+      <ConfigArray name="afe_gain_config" type="cy_stc_hppass_afe_config_t" const="false" public="true" include="true">
+        <!-- Config 0 -->
+        <ConfigStruct type="cy_stc_hppass_afe_config_t" const="false" public="true" include="true">
+          <Member name="afe_gain" value="`${config0_gain}`" />
+          <Member name="pIn" value="`${config0_posInput}`" />
+          <Member name="nIn" value="`${config0_negInput}`" />
+          <Member name="output_mode" value="`${config0_outputMode}`" />
+        </ConfigStruct>
+        <!-- Config 1 -->
+        <ConfigStruct type="cy_stc_hppass_afe_config_t" const="false" public="true" include="true">
+          <Member name="afe_gain" value="`${config1_gain}`" />
+          <Member name="pIn" value="`${config1_posInput}`" />
+          <Member name="nIn" value="`${config1_negInput}`" />
+          <Member name="output_mode" value="`${config1_outputMode}`" />
+        </ConfigStruct>
+        <!-- Config 2 -->
+        <ConfigStruct type="cy_stc_hppass_afe_config_t" const="false" public="true" include="true">
+          <Member name="afe_gain" value="`${config2_gain}`" />
+          <Member name="pIn" value="`${config2_posInput}`" />
+          <Member name="nIn" value="`${config2_negInput}`" />
+          <Member name="output_mode" value="`${config2_outputMode}`" />
+        </ConfigStruct>
+        <!-- Config 3 -->
+        <ConfigStruct type="cy_stc_hppass_afe_config_t" const="false" public="true" include="true">
+          <Member name="afe_gain" value="`${config3_gain}`" />
+          <Member name="pIn" value="`${config3_posInput}`" />
+          <Member name="nIn" value="`${config3_negInput}`" />
+          <Member name="output_mode" value="`${config3_outputMode}`" />
+        </ConfigStruct>
+      </ConfigArray>
+      <Member name="config_ctl" value="`${configControl}`" />
+      <Member name="trigger_select" value="`${triggerSelect}`" />
+    </ConfigStruct>
+
+    <ConfigFunction signature="void HPPASS_AFE_`${afe_inst}`_Init(void)" body="    /* Initialize AFE `${afe_inst}` */&#xA;    Cy_HPPASS_AFE_Init(`${afe_inst}`, &amp;cy_afe_`${afe_inst}`_config);&#xA;    `${enableAfe ? &quot;Cy_HPPASS_AFE_Enable(&quot; . afe_inst . &quot;);&quot; : &quot;/* AFE disabled */&quot;}`" public="true" include="true" />
+
+  </ConfigFirmware>
+</PersonalityTemplate>
