@@ -66,7 +66,7 @@
                      default='`${secure_locations_ss_pp_$idx ? getInstanceFromBlock("vres[0].protection[0].domain[0]") : domain_unprotected}`'
                      visible='`${isSupported &amp;&amp; !isCustom &amp;&amp; valid_$idx}`'
                      editable='`${valid_$idx}`' blockType='vres\.protection\.domain' canBeEmpty='false' multiSelect='false' displayMemberKey='displayName'>
-        <GotoLocation gotoLocationId='`${associated_$idx{parent}}`' reciprocalLinkDisplay='Peripheral PPC' />
+        <GotoLocation gotoLocationId='`${associated_$idx{parent}}`' reciprocalLinkDisplay='Peripheral PPC - Security Setting: `${getOrDefault(getExposedMember(getBlockFromInstance(parent_$idx{parent}), "displayName"), "Unassigned")}`' />
       </ParamPersonality>
     </Repeat>
 
@@ -102,7 +102,7 @@
                         group='`${splitJoin(reg$idx_location_display, "//", "/")}`'
                         visible='`${(isSupported &amp;&amp; reg$idx_valid) &amp;&amp; !(((reg$idx_pcMask &amp; 1) ne 0) || ((reg$idx_enum_name eq "PROT_PERI1_PPC1_PPC_PPC_SECURE") || (reg$idx_enum_name eq "PROT_PERI1_PPC1_PPC_PPC_NONSECURE")))}`'
                         editable='`${isSupported &amp;&amp; isCustom &amp;&amp; reg$idx_valid}`' blockType='vres\.protection\.domain' canBeEmpty='false' multiSelect='false' displayMemberKey='displayName'>
-        <GotoLocation gotoLocationId='`${reg$idx{reg}_associated}`' reciprocalLinkDisplay='Peripheral PPC' />
+        <GotoLocation gotoLocationId='`${reg$idx{reg}_associated}`' reciprocalLinkDisplay='Peripheral PPC - Security Setting: `${getOrDefault(getExposedMember(getBlockFromInstance(reg$idx{reg}), "displayName"), "Unassigned")}`' />
       </ParamPersonality>
     </Repeat>
 

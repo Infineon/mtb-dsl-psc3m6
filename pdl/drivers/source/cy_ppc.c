@@ -120,7 +120,7 @@ __STATIC_INLINE void prog_attribute(PPC_Type* base, const cy_stc_ppc_attribute_t
 *******************************************************************************/
 cy_en_ppc_status_t Cy_Ppc_ConfigAttrib(PPC_Type* base, const cy_en_prot_region_t region, const cy_stc_ppc_attribute_t* attribute)
 {
-    if (!(PPC_IS_VALID(base, region)))
+    if (!(PPC_IS_VALID(base, (uint32_t)region)))
     {
         return CY_PPC_BAD_PARAM;
     }
@@ -159,7 +159,7 @@ cy_en_ppc_status_t Cy_Ppc_ConfigAttrib(PPC_Type* base, const cy_en_prot_region_t
 *******************************************************************************/
 cy_en_ppc_status_t Cy_Ppc_SetPcMask(PPC_Type* base, const cy_en_prot_region_t region, uint32_t pcMask)
 {
-    if (!(PPC_IS_VALID(base, region)))
+    if (!(PPC_IS_VALID(base, (uint32_t)region)))
     {
         return CY_PPC_BAD_PARAM;
     }

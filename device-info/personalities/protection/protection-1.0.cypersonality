@@ -158,11 +158,11 @@
       </ConfigStruct>
       <ConfigStruct name='empty' type='nested' const='true' public='true' include='`${hasBlock("smif[0].mpc[0]") &amp;&amp; (splitCount(getMpcRegionStarts("smif[0].mpc[0]")) &gt; 0)}`' >
         <Member name='ranges' value='`${getExposedMember("smif[0].mpc[0]", "block_name") . "_srf_protection_range_s"}`' />
-        <Member name='size' value='`${splitCount(getMpcRegionStarts("smif[0].mpc[0]")) * 2}`U' />
+        <Member name='size' value='`${splitCount(getMpcRegionStarts("smif[0].mpc[0]")) * ((getExposedMember("smif[0].mpc[0]", "RegisterDefineUnified") ne getExposedMember("smif[0].mpc[0]", "RegisterDefine")) ? 2 : 1)}`U' />
       </ConfigStruct>
       <ConfigStruct name='empty' type='nested' const='true' public='true' include='`${hasBlock("smif[1].mpc[0]") &amp;&amp; (splitCount(getMpcRegionStarts("smif[1].mpc[0]")) &gt; 0)}`' >
         <Member name='ranges' value='`${getExposedMember("smif[1].mpc[0]", "block_name") . "_srf_protection_range_s"}`' />
-        <Member name='size' value='`${splitCount(getMpcRegionStarts("smif[1].mpc[0]")) * 2}`U' />
+        <Member name='size' value='`${splitCount(getMpcRegionStarts("smif[1].mpc[0]")) * ((getExposedMember("smif[1].mpc[0]", "RegisterDefineUnified") ne getExposedMember("smif[1].mpc[0]", "RegisterDefine")) ? 2 : 1)}`U' />
       </ConfigStruct>
       <ConfigStruct name='empty' type='nested' const='true' public='true' include='`${hasBlock("socmem[0].mpc[0]") &amp;&amp; (splitCount(getMpcRegionStarts("socmem[0].mpc[0]")) &gt; 0)}`' >
         <Member name='ranges' value='`${getExposedMember("socmem[0].mpc[0]", "block_name") . "_srf_protection_range_s"}`' />

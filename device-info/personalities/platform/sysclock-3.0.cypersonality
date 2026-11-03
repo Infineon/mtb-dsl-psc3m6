@@ -1079,7 +1079,7 @@
     <ConfigInstruction value="" include="true"  />
 
     <ConfigInstruction value="#ifdef CY_CFG_SYSCLK_CLKPWR_ENABLED" include="true"  />
-    <ConfigInstruction value="    Cy_SysClk_ClkPwrInit();" include="true"  />
+    <ConfigInstruction value="    Cy_SysClk_ClkPwrInit();" include="true" guard="(!defined COMPONENT_PPCA_DEVICE)"  />
     <ConfigInstruction value="#endif" include="true"  />
     <ConfigInstruction value="" include="true"  />
 

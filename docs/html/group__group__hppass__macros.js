@@ -1,5 +1,6 @@
 var group__group__hppass__macros =
 [
+    [ "Group_hppass_capabilities", "group__group__hppass__capabilities.html", "group__group__hppass__capabilities" ],
     [ "Interrupt Masks", "group__group__hppass__interrupts.html", "group__group__hppass__interrupts" ],
     [ "Trigger Indexes", "group__group__hppass__triggers__indexes.html", "group__group__hppass__triggers__indexes" ],
     [ "Trigger Masks", "group__group__hppass__triggers__masks.html", "group__group__hppass__triggers__masks" ],
@@ -12,6 +13,5 @@ var group__group__hppass__macros =
     [ "CY_HPPASS_ID", "group__group__hppass__macros.html#gadb38007fbfae71be65ac560a690d0038", null ],
     [ "CY_HPPASS_STARTUP_CFG_NUM", "group__group__hppass__macros.html#ga49883186b60d7be10be2d25b13fd1b55", null ],
     [ "CY_HPPASS_AC_STT_SIZE", "group__group__hppass__macros.html#ga9980dbbf4b8a470ead759833a2598279", null ],
-    [ "CY_HPPASS_CSG_NUM", "group__group__hppass__macros.html#gac0202494b02e047fc7b5ded51b72b81d", null ],
     [ "CY_HPPASS_SAR_MUX_NUM", "group__group__hppass__macros.html#ga84078bbc58368ae5f42f4daf39c5243d", null ]
 ];

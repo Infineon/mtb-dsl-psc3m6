@@ -1,5 +1,6 @@
 var NAVTREEINDEX6 =
 {
+"group__group__hal__impl__hw__types.html#unionmtb__hal__comp__configurator__t_8____unnamed5____":[2,0,3,5,11],
 "group__group__hal__impl__hw__types.html#unionmtb__hal__comp__configurator__t_8____unnamed7____":[2,0,3,5,12],
 "group__group__hal__impl__hw__types.html#unionmtb__hal__comp__t_8____unnamed1____":[2,0,3,5,9],
 "group__group__hal__impl__hw__types.html#unionmtb__hal__dma__configurator__t_8____unnamed11_____8____unnamed13____":[2,0,3,5,16],
@@ -248,6 +249,5 @@ var NAVTREEINDEX6 =
 "group__group__hal__spi.html#ga624acbf39d283dee474cc25efacbe7b4":[2,0,1,10,1],
 "group__group__hal__spi.html#ga75d319c0e3880d7e635a8225b5d6af5b":[2,0,1,10,17],
 "group__group__hal__spi.html#ga8ea4bcdd12cb51967fd838f1e8df92ff":[2,0,1,10,6],
-"group__group__hal__spi.html#ga9dcb0faceb70ca33a722ba35815a33f8":[2,0,1,10,14],
-"group__group__hal__spi.html#gabf7d1b275787ea669058a25d5bea783e":[2,0,1,10,11]
+"group__group__hal__spi.html#ga9dcb0faceb70ca33a722ba35815a33f8":[2,0,1,10,14]
 };

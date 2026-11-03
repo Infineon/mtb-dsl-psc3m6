@@ -167,13 +167,13 @@ Since the 'block ready' status is combined SAR and CSG, this particular SAR func
 <div class="line">    .trigMsk = 0U,                 <span class="comment">/* Triggers disabled */</span></div>
 <div class="line">    .level = {15, 0, 0, 0}        <span class="comment">/* Set level threshhold to 15 */</span></div>
 <div class="line">};</div>
-<div class="ttc" id="agroup__group__hppass__sar__data__structures_html_a16eb78c719c3a28ef6871250e7e828a1"><div class="ttname"><a href="group__group__hppass__sar__data__structures.html#a16eb78c719c3a28ef6871250e7e828a1">cy_stc_hppass_fifo_t::mode</a></div><div class="ttdeci">cy_en_hppass_fifo_mode_t mode</div><div class="ttdoc">Split mode.</div><div class="ttdef"><b>Definition:</b> cy_hppass_sar.h:1010</div></div>
-<div class="ttc" id="agroup__group__hppass__sar__data__structures_html_structcy__stc__hppass__fifo__t"><div class="ttname"><a href="group__group__hppass__sar__data__structures.html#structcy__stc__hppass__fifo__t">cy_stc_hppass_fifo_t</a></div><div class="ttdoc">The FIFO buffer Configuration structure.</div><div class="ttdef"><b>Definition:</b> cy_hppass_sar.h:1009</div></div>
-<div class="ttc" id="agroup__group__hppass__sar__enums_html_ggaaa01426f79c40add9ab61395600d0b79a45ff7fcd7cb869e80e66fe038759bf25"><div class="ttname"><a href="group__group__hppass__sar__enums.html#ggaaa01426f79c40add9ab61395600d0b79a45ff7fcd7cb869e80e66fe038759bf25">CY_HPPASS_FIFO_1_32</a></div><div class="ttdeci">@ CY_HPPASS_FIFO_1_32</div><div class="ttdoc">The FIFO block is configured as a single 32-entry FIFO buffer (FIFO_0)</div><div class="ttdef"><b>Definition:</b> cy_hppass_sar.h:832</div></div>
+<div class="ttc" id="agroup__group__hppass__sar__data__structures_html_a16eb78c719c3a28ef6871250e7e828a1"><div class="ttname"><a href="group__group__hppass__sar__data__structures.html#a16eb78c719c3a28ef6871250e7e828a1">cy_stc_hppass_fifo_t::mode</a></div><div class="ttdeci">cy_en_hppass_fifo_mode_t mode</div><div class="ttdoc">Split mode.</div><div class="ttdef"><b>Definition:</b> cy_hppass_sar.h:1016</div></div>
+<div class="ttc" id="agroup__group__hppass__sar__data__structures_html_structcy__stc__hppass__fifo__t"><div class="ttname"><a href="group__group__hppass__sar__data__structures.html#structcy__stc__hppass__fifo__t">cy_stc_hppass_fifo_t</a></div><div class="ttdoc">The FIFO buffer Configuration structure.</div><div class="ttdef"><b>Definition:</b> cy_hppass_sar.h:1015</div></div>
+<div class="ttc" id="agroup__group__hppass__sar__enums_html_ggaaa01426f79c40add9ab61395600d0b79a45ff7fcd7cb869e80e66fe038759bf25"><div class="ttname"><a href="group__group__hppass__sar__enums.html#ggaaa01426f79c40add9ab61395600d0b79a45ff7fcd7cb869e80e66fe038759bf25">CY_HPPASS_FIFO_1_32</a></div><div class="ttdeci">@ CY_HPPASS_FIFO_1_32</div><div class="ttdoc">The FIFO block is configured as a single 32-entry FIFO buffer (FIFO_0)</div><div class="ttdef"><b>Definition:</b> cy_hppass_sar.h:838</div></div>
 </div><!-- fragment --> <div class="fragment"><div class="line">    <span class="comment">/* Scenario: Update FIFO configuration */</span></div>
 <div class="line">    status = <a class="code hl_function" href="group__group__hppass__sar__fifo.html#ga814a01c42625c5755e99ba3d93980cbe">Cy_HPPASS_FIFO_Config</a>(&amp;fifoCfg);</div>
 <div class="line">    <span class="comment">/* Process returned status */</span></div>
-<div class="ttc" id="agroup__group__hppass__sar__fifo_html_ga814a01c42625c5755e99ba3d93980cbe"><div class="ttname"><a href="group__group__hppass__sar__fifo.html#ga814a01c42625c5755e99ba3d93980cbe">Cy_HPPASS_FIFO_Config</a></div><div class="ttdeci">__STATIC_INLINE cy_en_hppass_status_t Cy_HPPASS_FIFO_Config(const cy_stc_hppass_fifo_t *fifoCfg)</div><div class="ttdoc">Initializes the FIFO buffer.</div><div class="ttdef"><b>Definition:</b> cy_hppass_sar.h:2473</div></div>
+<div class="ttc" id="agroup__group__hppass__sar__fifo_html_ga814a01c42625c5755e99ba3d93980cbe"><div class="ttname"><a href="group__group__hppass__sar__fifo.html#ga814a01c42625c5755e99ba3d93980cbe">Cy_HPPASS_FIFO_Config</a></div><div class="ttdeci">__STATIC_INLINE cy_en_hppass_status_t Cy_HPPASS_FIFO_Config(const cy_stc_hppass_fifo_t *fifoCfg)</div><div class="ttdoc">Initializes the FIFO buffer.</div><div class="ttdef"><b>Definition:</b> cy_hppass_sar.h:2483</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -205,7 +205,7 @@ Since the 'block ready' status is combined SAR and CSG, this particular SAR func
 <div class="fragment"><div class="line">    <span class="comment">/* Scenario: Get the number of accumulated data words in FIFO#0 */</span></div>
 <div class="line">    uint8_t sampleCount = <a class="code hl_function" href="group__group__hppass__sar__fifo.html#gacb0574d1466efd24f8ff6008f5693e64">Cy_HPPASS_FIFO_GetSampleCount</a>(0U);</div>
 <div class="line">    <span class="comment">/* Process returned sampleCount */</span></div>
-<div class="ttc" id="agroup__group__hppass__sar__fifo_html_gacb0574d1466efd24f8ff6008f5693e64"><div class="ttname"><a href="group__group__hppass__sar__fifo.html#gacb0574d1466efd24f8ff6008f5693e64">Cy_HPPASS_FIFO_GetSampleCount</a></div><div class="ttdeci">__STATIC_INLINE uint8_t Cy_HPPASS_FIFO_GetSampleCount(uint8_t fifoIdx)</div><div class="ttdoc">Returns the number of accumulated data words.</div><div class="ttdef"><b>Definition:</b> cy_hppass_sar.h:2522</div></div>
+<div class="ttc" id="agroup__group__hppass__sar__fifo_html_gacb0574d1466efd24f8ff6008f5693e64"><div class="ttname"><a href="group__group__hppass__sar__fifo.html#gacb0574d1466efd24f8ff6008f5693e64">Cy_HPPASS_FIFO_GetSampleCount</a></div><div class="ttdeci">__STATIC_INLINE uint8_t Cy_HPPASS_FIFO_GetSampleCount(uint8_t fifoIdx)</div><div class="ttdoc">Returns the number of accumulated data words.</div><div class="ttdef"><b>Definition:</b> cy_hppass_sar.h:2532</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -250,7 +250,7 @@ Since the 'block ready' status is combined SAR and CSG, this particular SAR func
 <div class="line">    {</div>
 <div class="line">        data[i] = <a class="code hl_function" href="group__group__hppass__sar__fifo.html#gaf37c890df7eae7506b5f05b9eb780c9a">Cy_HPPASS_FIFO_Read</a>(0U, &amp;chanIdxs[i]);</div>
 <div class="line">    }</div>
-<div class="ttc" id="agroup__group__hppass__sar__fifo_html_gaf37c890df7eae7506b5f05b9eb780c9a"><div class="ttname"><a href="group__group__hppass__sar__fifo.html#gaf37c890df7eae7506b5f05b9eb780c9a">Cy_HPPASS_FIFO_Read</a></div><div class="ttdeci">__STATIC_INLINE int16_t Cy_HPPASS_FIFO_Read(uint8_t fifoIdx, uint8_t *chanIdx)</div><div class="ttdoc">Returns the FIFO data word and the channel index.</div><div class="ttdef"><b>Definition:</b> cy_hppass_sar.h:2563</div></div>
+<div class="ttc" id="agroup__group__hppass__sar__fifo_html_gaf37c890df7eae7506b5f05b9eb780c9a"><div class="ttname"><a href="group__group__hppass__sar__fifo.html#gaf37c890df7eae7506b5f05b9eb780c9a">Cy_HPPASS_FIFO_Read</a></div><div class="ttdeci">__STATIC_INLINE int16_t Cy_HPPASS_FIFO_Read(uint8_t fifoIdx, uint8_t *chanIdx)</div><div class="ttdoc">Returns the FIFO data word and the channel index.</div><div class="ttdef"><b>Definition:</b> cy_hppass_sar.h:2573</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -300,7 +300,7 @@ Since the 'block ready' status is combined SAR and CSG, this particular SAR func
 <div class="fragment"><div class="line">    <span class="comment">/* Scenario: Read all FIFO#0 values and channel indexes */</span></div>
 <div class="line">    sampleCount = <a class="code hl_function" href="group__group__hppass__sar__fifo.html#ga4eacec8b8f6ee8c9eff48f3a7ec57584">Cy_HPPASS_FIFO_ReadAll</a>(0U, data, chanIdxs);</div>
 <div class="line">    <span class="comment">/* Process returned sampleCount */</span></div>
-<div class="ttc" id="agroup__group__hppass__sar__fifo_html_ga4eacec8b8f6ee8c9eff48f3a7ec57584"><div class="ttname"><a href="group__group__hppass__sar__fifo.html#ga4eacec8b8f6ee8c9eff48f3a7ec57584">Cy_HPPASS_FIFO_ReadAll</a></div><div class="ttdeci">uint8_t Cy_HPPASS_FIFO_ReadAll(uint8_t fifoIdx, int16_t *data, uint8_t *chanIdxs)</div><div class="ttdoc">Loads all the FIFO payload into the array.</div><div class="ttdef"><b>Definition:</b> cy_hppass_sar.c:344</div></div>
+<div class="ttc" id="agroup__group__hppass__sar__fifo_html_ga4eacec8b8f6ee8c9eff48f3a7ec57584"><div class="ttname"><a href="group__group__hppass__sar__fifo.html#ga4eacec8b8f6ee8c9eff48f3a7ec57584">Cy_HPPASS_FIFO_ReadAll</a></div><div class="ttdeci">uint8_t Cy_HPPASS_FIFO_ReadAll(uint8_t fifoIdx, int16_t *data, uint8_t *chanIdxs)</div><div class="ttdoc">Loads all the FIFO payload into the array.</div><div class="ttdef"><b>Definition:</b> cy_hppass_sar.c:361</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -326,7 +326,7 @@ Since the 'block ready' status is combined SAR and CSG, this particular SAR func
 <div class="fragment"><div class="line">    <span class="comment">/* Scenario: Read FIFO interrupt status */</span></div>
 <div class="line">    interrupt = <a class="code hl_function" href="group__group__hppass__sar__fifo.html#ga19ef3c56cc8ef1a62236b0799a5ebb40">Cy_HPPASS_FIFO_GetInterruptStatus</a>();</div>
 <div class="line">    <span class="comment">/* Process returned interrupt status of combined requests */</span></div>
-<div class="ttc" id="agroup__group__hppass__sar__fifo_html_ga19ef3c56cc8ef1a62236b0799a5ebb40"><div class="ttname"><a href="group__group__hppass__sar__fifo.html#ga19ef3c56cc8ef1a62236b0799a5ebb40">Cy_HPPASS_FIFO_GetInterruptStatus</a></div><div class="ttdeci">__STATIC_INLINE uint32_t Cy_HPPASS_FIFO_GetInterruptStatus(void)</div><div class="ttdoc">Gets the interrupt register status for the specified FIFO.</div><div class="ttdef"><b>Definition:</b> cy_hppass_sar.h:2635</div></div>
+<div class="ttc" id="agroup__group__hppass__sar__fifo_html_ga19ef3c56cc8ef1a62236b0799a5ebb40"><div class="ttname"><a href="group__group__hppass__sar__fifo.html#ga19ef3c56cc8ef1a62236b0799a5ebb40">Cy_HPPASS_FIFO_GetInterruptStatus</a></div><div class="ttdeci">__STATIC_INLINE uint32_t Cy_HPPASS_FIFO_GetInterruptStatus(void)</div><div class="ttdoc">Gets the interrupt register status for the specified FIFO.</div><div class="ttdef"><b>Definition:</b> cy_hppass_sar.h:2645</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -357,8 +357,8 @@ Since the 'block ready' status is combined SAR and CSG, this particular SAR func
 <dl class="section user"><dt>Function Usage</dt><dd></dd></dl>
 <div class="fragment"><div class="line">    <span class="comment">/* Scenario: Activate FIFO#1 level interrupt */</span></div>
 <div class="line">    <a class="code hl_function" href="group__group__hppass__sar__fifo.html#gab2ede94a7377c9eff50b5a975bf19679">Cy_HPPASS_FIFO_SetInterrupt</a>(<a class="code hl_define" href="group__group__hppass__fifo__level__interrupts.html#ga4267477619718a6dee7f45e7789dda9b">CY_HPPASS_INTR_FIFO_1_LEVEL</a>);</div>
-<div class="ttc" id="agroup__group__hppass__fifo__level__interrupts_html_ga4267477619718a6dee7f45e7789dda9b"><div class="ttname"><a href="group__group__hppass__fifo__level__interrupts.html#ga4267477619718a6dee7f45e7789dda9b">CY_HPPASS_INTR_FIFO_1_LEVEL</a></div><div class="ttdeci">#define CY_HPPASS_INTR_FIFO_1_LEVEL</div><div class="ttdoc">FIFO #1 level interrupt mask.</div><div class="ttdef"><b>Definition:</b> cy_hppass_sar.h:362</div></div>
-<div class="ttc" id="agroup__group__hppass__sar__fifo_html_gab2ede94a7377c9eff50b5a975bf19679"><div class="ttname"><a href="group__group__hppass__sar__fifo.html#gab2ede94a7377c9eff50b5a975bf19679">Cy_HPPASS_FIFO_SetInterrupt</a></div><div class="ttdeci">__STATIC_INLINE void Cy_HPPASS_FIFO_SetInterrupt(uint32_t interrupt)</div><div class="ttdoc">Sets a software interrupt request for the specified FIFO.</div><div class="ttdef"><b>Definition:</b> cy_hppass_sar.h:2662</div></div>
+<div class="ttc" id="agroup__group__hppass__fifo__level__interrupts_html_ga4267477619718a6dee7f45e7789dda9b"><div class="ttname"><a href="group__group__hppass__fifo__level__interrupts.html#ga4267477619718a6dee7f45e7789dda9b">CY_HPPASS_INTR_FIFO_1_LEVEL</a></div><div class="ttdeci">#define CY_HPPASS_INTR_FIFO_1_LEVEL</div><div class="ttdoc">FIFO #1 level interrupt mask.</div><div class="ttdef"><b>Definition:</b> cy_hppass_sar.h:368</div></div>
+<div class="ttc" id="agroup__group__hppass__sar__fifo_html_gab2ede94a7377c9eff50b5a975bf19679"><div class="ttname"><a href="group__group__hppass__sar__fifo.html#gab2ede94a7377c9eff50b5a975bf19679">Cy_HPPASS_FIFO_SetInterrupt</a></div><div class="ttdeci">__STATIC_INLINE void Cy_HPPASS_FIFO_SetInterrupt(uint32_t interrupt)</div><div class="ttdoc">Sets a software interrupt request for the specified FIFO.</div><div class="ttdef"><b>Definition:</b> cy_hppass_sar.h:2672</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -389,8 +389,8 @@ Since the 'block ready' status is combined SAR and CSG, this particular SAR func
 <dl class="section user"><dt>Function Usage</dt><dd></dd></dl>
 <div class="fragment"><div class="line">    <span class="comment">/* Scenario: Clear FIFO level interrupt */</span></div>
 <div class="line">    <a class="code hl_function" href="group__group__hppass__sar__fifo.html#gaea4bacaa1db29fe724bbe6a55b67d1f4">Cy_HPPASS_FIFO_ClearInterrupt</a>(<a class="code hl_define" href="group__group__hppass__fifo__level__interrupts.html#ga00744ed7f65c4ffbb405ed735afe52d3">CY_HPPASS_INTR_FIFO</a>);</div>
-<div class="ttc" id="agroup__group__hppass__fifo__level__interrupts_html_ga00744ed7f65c4ffbb405ed735afe52d3"><div class="ttname"><a href="group__group__hppass__fifo__level__interrupts.html#ga00744ed7f65c4ffbb405ed735afe52d3">CY_HPPASS_INTR_FIFO</a></div><div class="ttdeci">#define CY_HPPASS_INTR_FIFO</div><div class="ttdoc">Combined FIFO level interrupt mask.</div><div class="ttdef"><b>Definition:</b> cy_hppass_sar.h:365</div></div>
-<div class="ttc" id="agroup__group__hppass__sar__fifo_html_gaea4bacaa1db29fe724bbe6a55b67d1f4"><div class="ttname"><a href="group__group__hppass__sar__fifo.html#gaea4bacaa1db29fe724bbe6a55b67d1f4">Cy_HPPASS_FIFO_ClearInterrupt</a></div><div class="ttdeci">__STATIC_INLINE void Cy_HPPASS_FIFO_ClearInterrupt(uint32_t interrupt)</div><div class="ttdoc">Clears the interrupt for the specified FIFO.</div><div class="ttdef"><b>Definition:</b> cy_hppass_sar.h:2691</div></div>
+<div class="ttc" id="agroup__group__hppass__fifo__level__interrupts_html_ga00744ed7f65c4ffbb405ed735afe52d3"><div class="ttname"><a href="group__group__hppass__fifo__level__interrupts.html#ga00744ed7f65c4ffbb405ed735afe52d3">CY_HPPASS_INTR_FIFO</a></div><div class="ttdeci">#define CY_HPPASS_INTR_FIFO</div><div class="ttdoc">Combined FIFO level interrupt mask.</div><div class="ttdef"><b>Definition:</b> cy_hppass_sar.h:371</div></div>
+<div class="ttc" id="agroup__group__hppass__sar__fifo_html_gaea4bacaa1db29fe724bbe6a55b67d1f4"><div class="ttname"><a href="group__group__hppass__sar__fifo.html#gaea4bacaa1db29fe724bbe6a55b67d1f4">Cy_HPPASS_FIFO_ClearInterrupt</a></div><div class="ttdeci">__STATIC_INLINE void Cy_HPPASS_FIFO_ClearInterrupt(uint32_t interrupt)</div><div class="ttdoc">Clears the interrupt for the specified FIFO.</div><div class="ttdef"><b>Definition:</b> cy_hppass_sar.h:2701</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -420,7 +420,7 @@ Since the 'block ready' status is combined SAR and CSG, this particular SAR func
 <dl class="section user"><dt>Function Usage</dt><dd></dd></dl>
 <div class="fragment"><div class="line">    <span class="comment">/* Scenario: Enable the FIFO#1 interrupt */</span></div>
 <div class="line">    <a class="code hl_function" href="group__group__hppass__sar__fifo.html#ga72012349c483c5a88064db46507a9289">Cy_HPPASS_FIFO_SetInterruptMask</a>(<a class="code hl_define" href="group__group__hppass__fifo__level__interrupts.html#ga4267477619718a6dee7f45e7789dda9b">CY_HPPASS_INTR_FIFO_1_LEVEL</a>);</div>
-<div class="ttc" id="agroup__group__hppass__sar__fifo_html_ga72012349c483c5a88064db46507a9289"><div class="ttname"><a href="group__group__hppass__sar__fifo.html#ga72012349c483c5a88064db46507a9289">Cy_HPPASS_FIFO_SetInterruptMask</a></div><div class="ttdeci">__STATIC_INLINE void Cy_HPPASS_FIFO_SetInterruptMask(uint32_t interrupt)</div><div class="ttdoc">Enables the interrupt for the specified FIFO.</div><div class="ttdef"><b>Definition:</b> cy_hppass_sar.h:2720</div></div>
+<div class="ttc" id="agroup__group__hppass__sar__fifo_html_ga72012349c483c5a88064db46507a9289"><div class="ttname"><a href="group__group__hppass__sar__fifo.html#ga72012349c483c5a88064db46507a9289">Cy_HPPASS_FIFO_SetInterruptMask</a></div><div class="ttdeci">__STATIC_INLINE void Cy_HPPASS_FIFO_SetInterruptMask(uint32_t interrupt)</div><div class="ttdoc">Enables the interrupt for the specified FIFO.</div><div class="ttdef"><b>Definition:</b> cy_hppass_sar.h:2730</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -446,7 +446,7 @@ Since the 'block ready' status is combined SAR and CSG, this particular SAR func
 <div class="fragment"><div class="line">    <span class="comment">/* Scenario: Get combined FIFO interrupt mask */</span></div>
 <div class="line">    interrupt = <a class="code hl_function" href="group__group__hppass__sar__fifo.html#gad9dbfe7a82adbf9de2aa0c56ad29d2e1">Cy_HPPASS_FIFO_GetInterruptMask</a>();</div>
 <div class="line">    <span class="comment">/* Process returned mask */</span></div>
-<div class="ttc" id="agroup__group__hppass__sar__fifo_html_gad9dbfe7a82adbf9de2aa0c56ad29d2e1"><div class="ttname"><a href="group__group__hppass__sar__fifo.html#gad9dbfe7a82adbf9de2aa0c56ad29d2e1">Cy_HPPASS_FIFO_GetInterruptMask</a></div><div class="ttdeci">__STATIC_INLINE uint32_t Cy_HPPASS_FIFO_GetInterruptMask(void)</div><div class="ttdoc">Gets the interrupt mask for the specified FIFO.</div><div class="ttdef"><b>Definition:</b> cy_hppass_sar.h:2743</div></div>
+<div class="ttc" id="agroup__group__hppass__sar__fifo_html_gad9dbfe7a82adbf9de2aa0c56ad29d2e1"><div class="ttname"><a href="group__group__hppass__sar__fifo.html#gad9dbfe7a82adbf9de2aa0c56ad29d2e1">Cy_HPPASS_FIFO_GetInterruptMask</a></div><div class="ttdeci">__STATIC_INLINE uint32_t Cy_HPPASS_FIFO_GetInterruptMask(void)</div><div class="ttdoc">Gets the interrupt mask for the specified FIFO.</div><div class="ttdef"><b>Definition:</b> cy_hppass_sar.h:2753</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -472,7 +472,7 @@ Since the 'block ready' status is combined SAR and CSG, this particular SAR func
 <div class="fragment"><div class="line">    <span class="comment">/* Scenario: Get all FIFOs interrupt masked status */</span></div>
 <div class="line">    interrupt = <a class="code hl_function" href="group__group__hppass__sar__fifo.html#gada81fb37fe9ba7fd8001c27c461a9d18">Cy_HPPASS_FIFO_GetInterruptStatusMasked</a>();</div>
 <div class="line">    <span class="comment">/* Process returned status */</span></div>
-<div class="ttc" id="agroup__group__hppass__sar__fifo_html_gada81fb37fe9ba7fd8001c27c461a9d18"><div class="ttname"><a href="group__group__hppass__sar__fifo.html#gada81fb37fe9ba7fd8001c27c461a9d18">Cy_HPPASS_FIFO_GetInterruptStatusMasked</a></div><div class="ttdeci">__STATIC_INLINE uint32_t Cy_HPPASS_FIFO_GetInterruptStatusMasked(void)</div><div class="ttdoc">Gets all FIFOs interrupt masked status.</div><div class="ttdef"><b>Definition:</b> cy_hppass_sar.h:2764</div></div>
+<div class="ttc" id="agroup__group__hppass__sar__fifo_html_gada81fb37fe9ba7fd8001c27c461a9d18"><div class="ttname"><a href="group__group__hppass__sar__fifo.html#gada81fb37fe9ba7fd8001c27c461a9d18">Cy_HPPASS_FIFO_GetInterruptStatusMasked</a></div><div class="ttdeci">__STATIC_INLINE uint32_t Cy_HPPASS_FIFO_GetInterruptStatusMasked(void)</div><div class="ttdoc">Gets all FIFOs interrupt masked status.</div><div class="ttdef"><b>Definition:</b> cy_hppass_sar.h:2774</div></div>
 </div><!-- fragment -->
 </div>
 </div>

@@ -388,7 +388,7 @@ typedef struct
                                                ((driveMode) != CY_GPIO_DM_INVALID))
 #endif /* CY_GPIO_PRT_DRIVEMODE_EXT_SUPPORT, CY_IP_IOCL */
 
-#define CY_GPIO_IS_HSIOM_VALID(hsiom)          (0U == ((hsiom) & (uint32_t)~CY_GPIO_HSIOM_MASK))
+#define CY_GPIO_IS_HSIOM_VALID(hsiom)          (0U == (((uint32_t)(hsiom)) & (uint32_t)~CY_GPIO_HSIOM_MASK))
 
 #define CY_GPIO_IS_INT_EDGE_VALID(intEdge)     ((CY_GPIO_INTR_DISABLE  == (intEdge)) || \
                                                 (CY_GPIO_INTR_RISING   == (intEdge)) || \
@@ -877,7 +877,7 @@ __STATIC_INLINE void Cy_GPIO_SetHSIOM_SecPin(GPIO_PRT_Type* base, uint32_t pinNu
     portNum = ((uint32_t)(base) - CY_GPIO_BASE) / GPIO_PRT_SECTION_SIZE;
     portAddrSecHSIOM = (HSIOM_SECURE_PRT_Type*)(CY_HSIOM_SECURE_BASE + (HSIOM_SECURE_PRT_SECTION_SIZE * portNum));
 
-      tempReg= HSIOM_SEC_PRT_NONSEC_MASK(portAddrSecHSIOM) & ~(CY_GPIO_HSIOM_SEC_MASK << pinNum);
+     tempReg= HSIOM_SEC_PRT_NONSEC_MASK(portAddrSecHSIOM) & ~(CY_GPIO_HSIOM_SEC_MASK << pinNum);
     HSIOM_SEC_PRT_NONSEC_MASK(portAddrSecHSIOM) = tempReg | ((value & CY_GPIO_HSIOM_SEC_MASK) << pinNum);
 #else
     /* Suppress a compiler warning about unused variables */
@@ -978,7 +978,7 @@ __STATIC_INLINE void Cy_GPIO_SetHSIOM_SecPort(GPIO_PRT_Type* base, uint32_t valu
     portNum = ((uint32_t)(base) - CY_GPIO_BASE) / GPIO_PRT_SECTION_SIZE;
     portAddrSecHSIOM = (HSIOM_SECURE_PRT_Type*)(CY_HSIOM_SECURE_BASE + (HSIOM_SECURE_PRT_SECTION_SIZE * portNum));
 
-      HSIOM_SEC_PRT_NONSEC_MASK(portAddrSecHSIOM) = (value & CY_GPIO_PRT_PINS_MASK);
+     HSIOM_SEC_PRT_NONSEC_MASK(portAddrSecHSIOM) = (value & CY_GPIO_PRT_PINS_MASK);
 #else
     /* Suppress a compiler warning about unused variables */
     (void)base;
@@ -1116,6 +1116,7 @@ __STATIC_INLINE en_hsiom_sel_t Cy_GPIO_GetHSIOM(GPIO_PRT_Type* base, uint32_t pi
 
     portNum = ((uint32_t)(base) - CY_GPIO_BASE) / GPIO_PRT_SECTION_SIZE;
     portAddrHSIOM = (HSIOM_PRT_V1_Type*)(CY_HSIOM_BASE + (HSIOM_PRT_SECTION_SIZE * portNum));
+
 
 
     if(pinNum < CY_GPIO_PRT_HALF)
@@ -1730,6 +1731,22 @@ __STATIC_INLINE uint32_t Cy_GPIO_GetSlewRate(GPIO_PRT_Type* base, uint32_t pinNu
     return (GPIO_PRT_SLEW_EXT(base) >> (pinNum << CY_GPIO_CFG_SLEW_EXT_OFFSET)) & CY_GPIO_CFG_SLEW_EXT_MASK;
 #endif /* CY_IP_MXS40IOSS */
 }
+
+
+
+/*******************************************************************************
+* Function Name: Cy_GPIO_MsclpControlEnable
+****************************************************************************//**
+*
+* Enables control of the IO port analog signaling by the MSCV3LP IP block.
+*
+* \param base
+* Pointer to the pin's port register base address
+*
+* \param pinNum
+* Position of the pin bit-field within the port register. Valid range: 0...7.
+*
+*******************************************************************************/
 
 
 /*******************************************************************************
@@ -2620,7 +2637,7 @@ __STATIC_INLINE uint32_t Cy_GPIO_GetInterruptCause3(void)
 __STATIC_INLINE void Cy_GPIO_SetVddModeSel(cy_en_gpio_vdd_mode_t mode)
 {
     CY_ASSERT_L2((mode == CY_GPIO_VDD_3_3V) || (mode == CY_GPIO_VDD_1_8V));
-    GPIO_VDD_MODE_SEL = ((mode == CY_GPIO_VDD_3_3V) ? CY_GPIO_VDD_3_3V : CY_GPIO_VDD_1_8V);
+    GPIO_VDD_MODE_SEL = (uint32_t)((mode == CY_GPIO_VDD_3_3V) ? CY_GPIO_VDD_3_3V : CY_GPIO_VDD_1_8V);
 }
 #endif  /* CY_IP_MXS22IOSS */
 

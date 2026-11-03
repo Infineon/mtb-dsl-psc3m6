@@ -295,6 +295,11 @@ proc process_memory_data {} {
     set jsonPhysEntry "\{ \"name\" : \"$memoryId\", \"size\" : \"$memorySize\", \"start\" : \[ $jsonAddresses \] \}"
     puts $::channelName [format "param:memReportPhysEntry%d=%s" $memIdx $jsonPhysEntry]
 
+    # A memory with no allocated regions would produce a zero-sized relocation entry, which edgeprotecttools rejects.
+    if {![dict exists $usedPysMemIds $memoryId]} {
+      continue
+    }
+
     for {set coreIdx 0} {$coreIdx < $numCores} {incr coreIdx} {
 #     set key_memoryViewMaps [format "memoryViewMaps%d_%d" $memIdx $coreIdx]
 #     set memoryViewMaps [dict get $::param_dict $key_memoryViewMaps]

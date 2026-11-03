@@ -129,11 +129,8 @@ Functions</h2></td></tr>
 <tr class="memitem:ga2c67e1f38a451da2349544693b15249f"><td class="memItemLeft" align="right" valign="top">__STATIC_INLINE <a class="el" href="group__group__hppass__enums.html#ga14c32a49b351302efcaf56b2e5075e00">cy_en_hppass_status_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__group__hppass__afe__functions.html#ga2c67e1f38a451da2349544693b15249f">Cy_HPPASS_AFE_InputConfig</a> (uint8_t afeIdx, uint8_t confIdx, <a class="el" href="group__group__hppass__afe__enums.html#ga2d5babbcec1a605a1857bdab4a8ba867">cy_en_hppass_afe_input_src_t</a> pIn, <a class="el" href="group__group__hppass__afe__enums.html#ga2d5babbcec1a605a1857bdab4a8ba867">cy_en_hppass_afe_input_src_t</a> nIn)</td></tr>
 <tr class="memdesc:ga2c67e1f38a451da2349544693b15249f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets positive input line selection and the negative input line selection.  <br /></td></tr>
 <tr class="separator:ga2c67e1f38a451da2349544693b15249f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ga77e8fc4d81b2a6eb45d6a8e19b1a06b4"><td class="memItemLeft" align="right" valign="top">__STATIC_INLINE <a class="el" href="group__group__hppass__enums.html#ga14c32a49b351302efcaf56b2e5075e00">cy_en_hppass_status_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__group__hppass__afe__functions.html#ga77e8fc4d81b2a6eb45d6a8e19b1a06b4">Cy_HPPASS_AFE_GainConfig</a> (uint8_t afeIdx, uint8_t confIdx, <a class="el" href="group__group__hppass__afe__enums.html#ga21884e9eb969901e65378776f0b5c57e">cy_en_hppass_afe_gain_t</a> gain)</td></tr>
-<tr class="memdesc:ga77e8fc4d81b2a6eb45d6a8e19b1a06b4"><td class="mdescLeft">&#160;</td><td class="mdescRight">sets the gain value  <br /></td></tr>
-<tr class="separator:ga77e8fc4d81b2a6eb45d6a8e19b1a06b4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:gafe9783bc9aa3a95e46741ae602ccf0f3"><td class="memItemLeft" align="right" valign="top">__STATIC_INLINE <a class="el" href="group__group__hppass__enums.html#ga14c32a49b351302efcaf56b2e5075e00">cy_en_hppass_status_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__group__hppass__afe__functions.html#gafe9783bc9aa3a95e46741ae602ccf0f3">Cy_HPPASS_AFE_Init</a> (uint8_t afeIdx, const <a class="el" href="group__group__hppass__afe__data__structures.html#structcy__stc__hppass__afe__t">cy_stc_hppass_afe_t</a> *config)</td></tr>
-<tr class="memdesc:gafe9783bc9aa3a95e46741ae602ccf0f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initializes the AFE instance with the configuration structure provided.  <br /></td></tr>
+<tr class="memdesc:gafe9783bc9aa3a95e46741ae602ccf0f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">sets the gain value  <br /></td></tr>
 <tr class="separator:gafe9783bc9aa3a95e46741ae602ccf0f3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Function Documentation</h2>
@@ -469,50 +466,6 @@ Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="ga77e8fc4d81b2a6eb45d6a8e19b1a06b4" name="ga77e8fc4d81b2a6eb45d6a8e19b1a06b4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga77e8fc4d81b2a6eb45d6a8e19b1a06b4">&#9670;&#160;</a></span>Cy_HPPASS_AFE_GainConfig()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">__STATIC_INLINE <a class="el" href="group__group__hppass__enums.html#ga14c32a49b351302efcaf56b2e5075e00">cy_en_hppass_status_t</a> Cy_HPPASS_AFE_GainConfig </td>
-          <td>(</td>
-          <td class="paramtype">uint8_t&#160;</td>
-          <td class="paramname"><em>afeIdx</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">uint8_t&#160;</td>
-          <td class="paramname"><em>confIdx</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="group__group__hppass__afe__enums.html#ga21884e9eb969901e65378776f0b5c57e">cy_en_hppass_afe_gain_t</a>&#160;</td>
-          <td class="paramname"><em>gain</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>sets the gain value </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">afeIdx</td><td>AFE Index number</td></tr>
-    <tr><td class="paramname">confIdx</td><td>Config struct Index number</td></tr>
-    <tr><td class="paramname">gain</td><td>Gain value. <a class="el" href="group__group__hppass__afe__enums.html#ga21884e9eb969901e65378776f0b5c57e">cy_en_hppass_afe_gain_t</a> </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
 <a id="gafe9783bc9aa3a95e46741ae602ccf0f3" name="gafe9783bc9aa3a95e46741ae602ccf0f3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gafe9783bc9aa3a95e46741ae602ccf0f3">&#9670;&#160;</a></span>Cy_HPPASS_AFE_Init()</h2>
 
@@ -539,9 +492,18 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Initializes the AFE instance with the configuration structure provided. </p>
-<p>Programs all four configuration structures, sets configuration control mode, and configures trigger selection.</p>
-<dl class="section note"><dt>Note</dt><dd>For non-trigger-based config_ctl selections (Config 0-3), this function automatically configures the shared VCM generator based on the initially active configuration's output mode:<ul>
+<p>sets the gain value </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">afeIdx</td><td>AFE Index number</td></tr>
+    <tr><td class="paramname">confIdx</td><td>Config struct Index number</td></tr>
+    <tr><td class="paramname">gain</td><td>Gain value. <a class="el" href="group__group__hppass__afe__enums.html#ga21884e9eb969901e65378776f0b5c57e">cy_en_hppass_afe_gain_t</a></td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>This function is not available on devices without a Programmable Gain Amplifier (<a class="el" href="group__group__hppass__capabilities.html#ga51f4afed9a3a68ccea8297ba2d293f6e">CY_HPPASS_AFE_PGA_PRESENT</a> is 0, e.g. MCPASS v4). Initializes the AFE instance with the configuration structure provided. Programs all four configuration structures, sets configuration control mode, and configures trigger selection.</dd>
+<dd>
+For non-trigger-based config_ctl selections (Config 0-3), this function automatically configures the shared VCM generator based on the initially active configuration's output mode:<ul>
 <li>CY_HPPASS_AFE_INT_DIFIN_DIFOUT_PGA: VCM set to VDDA/2 (if currently off)</li>
 <li>CY_HPPASS_AFE_INT_DIFIN_SEOUT_PGA: VCM set to off</li>
 <li>Other modes: VCM not modified For trigger-based config_ctl (TRIG_01, TRIG_23), VCM is not auto-configured; call <a class="el" href="group__group__hppass__afe__functions.html#ga9276623a685128446340c5f0808dc4ba">Cy_HPPASS_AFE_SetVcm</a> manually. Since VCM is shared across all AFE instances, ensure all active AFE instances use modes compatible with the same VCM setting.</li>

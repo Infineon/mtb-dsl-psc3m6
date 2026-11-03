@@ -659,7 +659,7 @@ typedef enum
 #define CY_CANFD_IS_DAT_TIME_SEG_1_VALID(dtseg1)    ((CY_CANFD_DAT_TIME_SEG_1_MAX) >= (dtseg1))
 #define CY_CANFD_DAT_TIME_SEG_2_MAX                 (15U)
 #define CY_CANFD_IS_DAT_TIME_SEG_2_VALID(dtseg2)    ((CY_CANFD_DAT_TIME_SEG_2_MAX) >= (dtseg2))
-#define CY_CANFD_DAT_SYNC_JUMP_WIDTH_MAX            (15)
+#define CY_CANFD_DAT_SYNC_JUMP_WIDTH_MAX            (15U)
 #define CY_CANFD_IS_DAT_SYNC_JUMP_WIDTH_VALID(dsjw) ((CY_CANFD_DAT_SYNC_JUMP_WIDTH_MAX) >= (dsjw))
 #define CY_CANFD_IS_ILE_MASK_VALID(intmsk)             (0U == ((intmsk) & (uint32_t)~(CANFD_CH_M_TTCAN_ILE_EINT0_Msk |\
                                                                                 CANFD_CH_M_TTCAN_ILE_EINT1_Msk)))

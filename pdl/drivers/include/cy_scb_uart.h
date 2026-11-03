@@ -1790,7 +1790,7 @@ __STATIC_INLINE uint32_t Cy_SCB_UART_GetBaudRateCount(CySCB_Type const *base)
 __STATIC_INLINE bool Cy_SCB_UART_EnableLINMode(CySCB_Type *base)
 {
     /* Enable LIN mode only if the UART is in STANDARD mode */
-    if ((SCB_UART_CTRL(base) & SCB_UART_CTRL_MODE_Msk) == CY_SCB_UART_STANDARD)
+    if ((SCB_UART_CTRL(base) & SCB_UART_CTRL_MODE_Msk) == (uint32_t)CY_SCB_UART_STANDARD)
     {
         SCB_UART_RX_CTRL(base) |= SCB_UART_RX_CTRL_LIN_MODE_Msk;
         return true;

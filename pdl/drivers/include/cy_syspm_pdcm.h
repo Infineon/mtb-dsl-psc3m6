@@ -179,36 +179,36 @@ typedef enum
 */
 typedef enum
 {
-    CY_SYSPM_PD_RESOURCE_DPLL_0                    = ((uint32)1 << 0),  /**< DPLL0 */
-    CY_SYSPM_PD_RESOURCE_DPLL_1                    = ((uint32)1 << 1),  /**< DPLL1 */
-    CY_SYSPM_PD_RESOURCE_DPLL_2                    = ((uint32)1 << 2),  /**< DPLL2 */
-    CY_SYSPM_PD_RESOURCE_DPLL_3                    = ((uint32)1 << 3),  /**< DPLL3 */
-    CY_SYSPM_PD_RESOURCE_DPLL_4                    = ((uint32)1 << 4),  /**< DPLL4 */
-    CY_SYSPM_PD_RESOURCE_DPLL_5                    = ((uint32)1 << 5),  /**< DPLL5 */
-    CY_SYSPM_PD_RESOURCE_DPLL_6                    = ((uint32)1 << 6),  /**< DPLL6 */
-    CY_SYSPM_PD_RESOURCE_DPLL_7                    = ((uint32)1 << 7),  /**< DPLL7 */
-    CY_SYSPM_PD_RESOURCE_DPLL_8                    = ((uint32)1 << 8),  /**< DPLL8 */
-    CY_SYSPM_PD_RESOURCE_DPLL_9                    = ((uint32)1 << 9),  /**< DPLL9 */
-    CY_SYSPM_PD_RESOURCE_DPLL_10                   = ((uint32)1 << 10),  /**< DPLL10 */
-    CY_SYSPM_PD_RESOURCE_DPLL_11                   = ((uint32)1 << 11),  /**< DPLL11 */
-    CY_SYSPM_PD_RESOURCE_DPLL_12                   = ((uint32)1 << 12),  /**< DPLL12 */
-    CY_SYSPM_PD_RESOURCE_DPLL_13                   = ((uint32)1 << 13),  /**< DPLL13 */
-    CY_SYSPM_PD_RESOURCE_DPLL_14                   = ((uint32)1 << 14),  /**< DPLL14 */
-    CY_SYSPM_PD_RESOURCE_DPLL_15                   = ((uint32)1 << 15),  /**< DPLL15 */
-    CY_SYSPM_PD_RESOURCE_ECO                       = ((uint32)1 << 16),  /**< ECO */
-    CY_SYSPM_PD_RESOURCE_IMO                       = ((uint32)1 << 17),  /**< IMO */
-    CY_SYSPM_PD_RESOURCE_IHO                       = ((uint32)1 << 18),  /**< IHO */
-    CY_SYSPM_PD_RESOURCE_IREF                      = ((uint32)1 << 19),  /**< IREF */
-    CY_SYSPM_PD_RESOURCE_VREFBUF                   = ((uint32)1 << 20),  /**< VREFBUF */
-    CY_SYSPM_PD_RESOURCE_BOOTROW                   = ((uint32)1 << 21),  /**< BOOTROW */
-    CY_SYSPM_PD_RESOURCE_OVD                       = ((uint32)1 << 22),  /**< OVD */
-    CY_SYSPM_PD_RESOURCE_ECO_WAIT_FOR_LOCK         = ((uint32)1 << 24),  /**< ECO Wait For Lock */
-    CY_SYSPM_PD_RESOURCE_DPLL_WAIT_FOR_LOCK        = ((uint32)1 << 25),  /**< DPLL Wait For Lock */
-    CY_SYSPM_PD_RESOURCE_CLK_ALTHF_REQUEST         = ((uint32)1 << 26),  /**< Clock ALTHF Request */
-    CY_SYSPM_PD_RESOURCE_CLK_ALTHF_REQUIRED        = ((uint32)1 << 27),  /**< Clock ALTHF Required  */
-    CY_SYSPM_PD_RESOURCE_POWER_MODE_2              = ((uint32)1 << 28),  /**< Power Mode[2] */
-    CY_SYSPM_PD_RESOURCE_POWER_MODE_1              = ((uint32)1 << 29),  /**< Power Mode[1] */
-    CY_SYSPM_PD_RESOURCE_POWER_MODE_0              = ((uint32)1 << 30),  /**< Power Mode[0] */
+    CY_SYSPM_PD_RESOURCE_DPLL_0                    = ((uint32)1 << 0U),  /**< DPLL0 */
+    CY_SYSPM_PD_RESOURCE_DPLL_1                    = ((uint32)1 << 1U),  /**< DPLL1 */
+    CY_SYSPM_PD_RESOURCE_DPLL_2                    = ((uint32)1 << 2U),  /**< DPLL2 */
+    CY_SYSPM_PD_RESOURCE_DPLL_3                    = ((uint32)1 << 3U),  /**< DPLL3 */
+    CY_SYSPM_PD_RESOURCE_DPLL_4                    = ((uint32)1 << 4U),  /**< DPLL4 */
+    CY_SYSPM_PD_RESOURCE_DPLL_5                    = ((uint32)1 << 5U),  /**< DPLL5 */
+    CY_SYSPM_PD_RESOURCE_DPLL_6                    = ((uint32)1 << 6U),  /**< DPLL6 */
+    CY_SYSPM_PD_RESOURCE_DPLL_7                    = ((uint32)1 << 7U),  /**< DPLL7 */
+    CY_SYSPM_PD_RESOURCE_DPLL_8                    = ((uint32)1 << 8U),  /**< DPLL8 */
+    CY_SYSPM_PD_RESOURCE_DPLL_9                    = ((uint32)1 << 9U),  /**< DPLL9 */
+    CY_SYSPM_PD_RESOURCE_DPLL_10                   = ((uint32)1 << 10U),  /**< DPLL10 */
+    CY_SYSPM_PD_RESOURCE_DPLL_11                   = ((uint32)1 << 11U),  /**< DPLL11 */
+    CY_SYSPM_PD_RESOURCE_DPLL_12                   = ((uint32)1 << 12U),  /**< DPLL12 */
+    CY_SYSPM_PD_RESOURCE_DPLL_13                   = ((uint32)1 << 13U),  /**< DPLL13 */
+    CY_SYSPM_PD_RESOURCE_DPLL_14                   = ((uint32)1 << 14U),  /**< DPLL14 */
+    CY_SYSPM_PD_RESOURCE_DPLL_15                   = ((uint32)1 << 15U),  /**< DPLL15 */
+    CY_SYSPM_PD_RESOURCE_ECO                       = ((uint32)1 << 16U),  /**< ECO */
+    CY_SYSPM_PD_RESOURCE_IMO                       = ((uint32)1 << 17U),  /**< IMO */
+    CY_SYSPM_PD_RESOURCE_IHO                       = ((uint32)1 << 18U),  /**< IHO */
+    CY_SYSPM_PD_RESOURCE_IREF                      = ((uint32)1 << 19U),  /**< IREF */
+    CY_SYSPM_PD_RESOURCE_VREFBUF                   = ((uint32)1 << 20U),  /**< VREFBUF */
+    CY_SYSPM_PD_RESOURCE_BOOTROW                   = ((uint32)1 << 21U),  /**< BOOTROW */
+    CY_SYSPM_PD_RESOURCE_OVD                       = ((uint32)1 << 22U),  /**< OVD */
+    CY_SYSPM_PD_RESOURCE_ECO_WAIT_FOR_LOCK         = ((uint32)1 << 24U),  /**< ECO Wait For Lock */
+    CY_SYSPM_PD_RESOURCE_DPLL_WAIT_FOR_LOCK        = ((uint32)1 << 25U),  /**< DPLL Wait For Lock */
+    CY_SYSPM_PD_RESOURCE_CLK_ALTHF_REQUEST         = ((uint32)1 << 26U),  /**< Clock ALTHF Request */
+    CY_SYSPM_PD_RESOURCE_CLK_ALTHF_REQUIRED        = ((uint32)1 << 27U),  /**< Clock ALTHF Required  */
+    CY_SYSPM_PD_RESOURCE_POWER_MODE_2              = ((uint32)1 << 28U),  /**< Power Mode[2] */
+    CY_SYSPM_PD_RESOURCE_POWER_MODE_1              = ((uint32)1 << 29U),  /**< Power Mode[1] */
+    CY_SYSPM_PD_RESOURCE_POWER_MODE_0              = ((uint32)1 << 30U),  /**< Power Mode[0] */
 } cy_en_syspm_pd_resource_t;
 
 #endif /* defined (CY_IP_MXS22SRSS) && (CY_IP_MXS22SRSS_VERSION >= 2) */
@@ -375,7 +375,7 @@ cy_en_syspm_status_t cy_pd_pdcm_clear_dependency(cy_pd_pdcm_id_t host_pd,cy_pd_p
 * Power Domain ID that requests for the resource
 *
 * \param resource
-* Bitmask of resource/resources to be enabled \ref cy_en_syspm_pd_resource_t
+* Single \ref cy_en_syspm_pd_resource_t resource value or a uint32_t bitmask of resource values to be enabled
 *
 * \param enable
 * 1 to request the resources to be enabled
@@ -385,7 +385,7 @@ cy_en_syspm_status_t cy_pd_pdcm_clear_dependency(cy_pd_pdcm_id_t host_pd,cy_pd_p
 * the status of the resource enable/disable request
 *
 *******************************************************************************/
-cy_en_syspm_status_t Cy_SysPm_PDResourceMapEnable(cy_pd_pdcm_id_t pd, cy_en_syspm_pd_resource_t resource, bool enable);
+cy_en_syspm_status_t Cy_SysPm_PDResourceMapEnable(cy_pd_pdcm_id_t pd, uint32_t resource, bool enable);
 
 #if (CY_IP_MXS22SRSS_VERSION_MINOR == 2)
 /*******************************************************************************
@@ -400,13 +400,13 @@ cy_en_syspm_status_t Cy_SysPm_PDResourceMapEnable(cy_pd_pdcm_id_t pd, cy_en_sysp
 * Power Domain ID that requests for the resource
 *
 * \param resource
-* Bitmask of resource/resources to be disabled \ref cy_en_syspm_pd_resource_t
+* Single \ref cy_en_syspm_pd_resource_t resource value or a uint32_t bitmask of resource values to be disabled
 *
 * \return
 * the status of the resource disable request
 *
 *******************************************************************************/
-cy_en_syspm_status_t Cy_SysPm_PDResourceMapDisable(cy_pd_pdcm_id_t pd, cy_en_syspm_pd_resource_t resource);
+cy_en_syspm_status_t Cy_SysPm_PDResourceMapDisable(cy_pd_pdcm_id_t pd, uint32_t resource);
 
 /*******************************************************************************
 * Function Name: Cy_SysPm_PDResourceMapGet

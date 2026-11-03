@@ -6,6 +6,25 @@
 * addresses, versions, and parameters.
 *
 ********************************************************************************/
+/*
+* \copyright
+* Copyright 2016-2026 Cypress Semiconductor Corporation (an Infineon company) or
+* an affiliate of Cypress Semiconductor Corporation
+*
+* SPDX-License-Identifier: Apache-2.0
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*     http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*/
 #ifndef CY_DEVICE_H_
 #define CY_DEVICE_H_
 
@@ -2921,7 +2940,7 @@ we need to define this for version 2 only. */
 *******************************************************************************/
 #define PPC_VALIDATE(ipInst, regionID)                  ((((ipInst) == PPC) && ((regionID) <= (uint32_t)PROT_END))? true : false)
 #define PPC_IS_VALID(ipInst, regionID) ((((ipInst) == PPC) && ((regionID) <= (uint32_t)PROT_END))? true : false)
-#define PPC_REGION_GET_ACTUAL(ipInst, regionID)         (((ipInst) == PPC) ? (regionID) : (0))
+#define PPC_REGION_GET_ACTUAL(ipInst, regionID)         (((ipInst) == PPC) ? (uint32_t)(regionID) : (0U))
 
 
 /*******************************************************************************
@@ -3313,7 +3332,7 @@ typedef MXCORDIC_1_1_Type MXCORDIC_Type;
 #define DEBUG_TRC_CTI_OUT_CTI_TR_OUT1            (8U)
 #endif /* defined (CY_IP_MXS40SSRSS) */
 
-#define CY_GPIO_IS_IOSS_GPIO(baseAddress)       (1U)
+#define CY_GPIO_IS_IOSS_GPIO(baseAddress)       (true)
 
 typedef GPIO_PRT_Type  CY_GPIO_IOSS_PRT_Type;
 

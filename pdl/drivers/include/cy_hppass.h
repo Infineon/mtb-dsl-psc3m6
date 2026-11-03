@@ -155,11 +155,15 @@
 #include "cy_hppass_sar.h"
 #include "cy_syspm.h"
 
-#if (CY_IP_MXS40MCPASS_VERSION >= 3u)
+#if (CY_HPPASS_AFE_PRESENT)
 #include "cy_hppass_afe.h"
+#endif
+#if (CY_HPPASS_DAC_PRESENT)
 #include "cy_hppass_dac.h"
+#endif
+#if (CY_HPPASS_HWFILT3P3Z_PRESENT)
 #include "cy_hppass_hwfilt3p3z.h"
-#endif /* CY_IP_MXS40MCPASS_VERSION >= 3u */
+#endif
 
 #if defined(__cplusplus)
 extern "C" {
@@ -608,11 +612,11 @@ __STATIC_INLINE cy_en_hppass_status_t Cy_HPPASS_TriggerInConfig(uint8_t trigIdx,
 {
     cy_en_hppass_status_t result = Cy_HPPASS_AC_CondRunCheck();
 
-    CY_ASSERT_L3(CY_HPPASS_TRIGIN_VALID(trig->type));
-    CY_ASSERT_L3(CY_HPPASS_TRIGHW_VALID(trig->hwMode));
-
     if ((NULL != trig) && (CY_HPPASS_TRIG_IDX_VALID(trigIdx)))
     {
+        CY_ASSERT_L3(CY_HPPASS_TRIGIN_VALID(trig->type));
+        CY_ASSERT_L3(CY_HPPASS_TRIGHW_VALID(trig->hwMode));
+
         uint32_t trInSel_Pos = CY_HPPASS_TRIG_IN_BIT_POS(trigIdx);
         uint32_t trInSel_Msk = CY_HPPASS_TRIG_IN_BIT_VAL(HPPASS_INFRA_TR_IN_SEL_TR0_SEL_Msk, trigIdx);
         uint32_t trInMode_Pos = CY_HPPASS_TRIG_IN_BIT_POS(trigIdx);
@@ -1017,17 +1021,29 @@ __STATIC_INLINE bool Cy_HPPASS_IsVddaOk(void)
 *******************************************************************************/
 __STATIC_INLINE void Cy_HPPASS_SetGpioIsolation(uint8_t forceOnMask, uint8_t forceOffMask)
 {
+#if (CY_IP_MXS40MCPASS_VERSION >= 4u)
+    HPPASS_INFRA_GPIO_ISO_CTRL_ON(HPPASS_BASE) =
+        _VAL2FLD(HPPASS_INFRA_GPIO_ISO_CTRL_ON_GPIO_FORCE_ISOLATION_ON, forceOnMask);
+    HPPASS_INFRA_GPIO_ISO_CTRL_OFF(HPPASS_BASE) =
+        _VAL2FLD(HPPASS_INFRA_GPIO_ISO_CTRL_OFF_GPIO_FORCE_ISOLATION_OFF, forceOffMask);
+#else
     HPPASS_INFRA_GPIO_ISO_CTRL(HPPASS_BASE) =
         _VAL2FLD(HPPASS_INFRA_GPIO_ISO_CTRL_GPIO_FORCE_ISOLATION_ON, forceOnMask) |
         _VAL2FLD(HPPASS_INFRA_GPIO_ISO_CTRL_GPIO_FORCE_ISOLATION_OFF, forceOffMask);
+#endif /* CY_IP_MXS40MCPASS_VERSION >= 4u */
 }
 
 
+#if (CY_IP_MXS40MCPASS_VERSION < 4u)
 /*******************************************************************************
 * Function Name: Cy_HPPASS_GetGpioIsolation
 ****************************************************************************//**
 *
 * Returns the current value of the HPPASS GPIO isolation control register.
+*
+* \note MCPASS v4 splits the isolation control into two registers. Use
+* \ref Cy_HPPASS_GetGpioIsolationOn and \ref Cy_HPPASS_GetGpioIsolationOff
+* instead - they are available for all IP versions.
 *
 * \return
 * The GPIO_ISO_CTRL register value. Use
@@ -1040,6 +1056,53 @@ __STATIC_INLINE uint32_t Cy_HPPASS_GetGpioIsolation(void)
 {
     return HPPASS_INFRA_GPIO_ISO_CTRL(HPPASS_BASE);
 }
+#endif /* CY_IP_MXS40MCPASS_VERSION < 4u */
+
+
+/*******************************************************************************
+* Function Name: Cy_HPPASS_GetGpioIsolationOn
+****************************************************************************//**
+*
+* Returns the "force isolation ON" mask of the HPPASS GPIO isolation control.
+* Bit = 1: the corresponding output is forced connected to its input.
+*
+*******************************************************************************/
+__STATIC_INLINE uint32_t Cy_HPPASS_GetGpioIsolationOn(void)
+{
+#if (CY_IP_MXS40MCPASS_VERSION >= 4u)
+    return _FLD2VAL(HPPASS_INFRA_GPIO_ISO_CTRL_ON_GPIO_FORCE_ISOLATION_ON,
+                    HPPASS_INFRA_GPIO_ISO_CTRL_ON(HPPASS_BASE));
+#else
+    /* Both fields live in a single register on MCPASS < v4 - reuse the raw
+     * getter instead of expanding the register macro a second time. */
+    return _FLD2VAL(HPPASS_INFRA_GPIO_ISO_CTRL_GPIO_FORCE_ISOLATION_ON,
+                    Cy_HPPASS_GetGpioIsolation());
+#endif /* CY_IP_MXS40MCPASS_VERSION >= 4u */
+}
+
+
+/*******************************************************************************
+* Function Name: Cy_HPPASS_GetGpioIsolationOff
+****************************************************************************//**
+*
+* Returns the "force isolation OFF" mask of the HPPASS GPIO isolation control.
+* Bit = 1: the corresponding output is forced disconnected from its input.
+*
+*******************************************************************************/
+__STATIC_INLINE uint32_t Cy_HPPASS_GetGpioIsolationOff(void)
+{
+#if (CY_IP_MXS40MCPASS_VERSION >= 4u)
+    return _FLD2VAL(HPPASS_INFRA_GPIO_ISO_CTRL_OFF_GPIO_FORCE_ISOLATION_OFF,
+                    HPPASS_INFRA_GPIO_ISO_CTRL_OFF(HPPASS_BASE));
+#else
+    /* Both fields live in a single register on MCPASS < v4 - reuse the raw
+     * getter instead of expanding the register macro a second time. */
+    return _FLD2VAL(HPPASS_INFRA_GPIO_ISO_CTRL_GPIO_FORCE_ISOLATION_OFF,
+                    Cy_HPPASS_GetGpioIsolation());
+#endif /* CY_IP_MXS40MCPASS_VERSION >= 4u */
+}
+
+
 #endif /* CY_IP_MXS40MCPASS_VERSION >= 3u */
 
 

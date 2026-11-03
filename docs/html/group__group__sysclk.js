@@ -1,5 +1,6 @@
 var group__group__sysclk =
 [
+    [ "Alternative High-Frequency Clock (ALTHF)", "group__group__sysclk__alt__hf.html", "group__group__sysclk__alt__hf" ],
     [ "Backup Domain Clock", "group__group__sysclk__clk__bak.html", "group__group__sysclk__clk__bak" ],
     [ "Clock Measurement", "group__group__sysclk__calclk.html", "group__group__sysclk__calclk" ],
     [ "Clock Path Source", "group__group__sysclk__path__src.html", "group__group__sysclk__path__src" ],
@@ -8,7 +9,6 @@ var group__group__sysclk =
     [ "External Crystal Oscillator (ECO)", "group__group__sysclk__eco.html", "group__group__sysclk__eco" ],
     [ "Frequency Locked Loop (FLL)", "group__group__sysclk__fll.html", "group__group__sysclk__fll" ],
     [ "General Enumerated Types", "group__group__sysclk__enums.html", "group__group__sysclk__enums" ],
-    [ "Group_sysclk_alt_hf_funcs", "group__group__sysclk__alt__hf__funcs.html", "group__group__sysclk__alt__hf__funcs" ],
     [ "High-Frequency Clocks", "group__group__sysclk__clk__hf.html", "group__group__sysclk__clk__hf" ],
     [ "Internal High Frequency(IHO) Clock", "group__group__sysclk__iho.html", "group__group__sysclk__iho" ],
     [ "Internal Low-Speed Oscillator (ILO)", "group__group__sysclk__ilo.html", "group__group__sysclk__ilo" ],
@@ -16,7 +16,7 @@ var group__group__sysclk =
     [ "Low Power Callback", "group__group__sysclk__pm.html", "group__group__sysclk__pm" ],
     [ "Low-Frequency Clock", "group__group__sysclk__clk__lf.html", "group__group__sysclk__clk__lf" ],
     [ "Macros", "group__group__sysclk__macros.html", "group__group__sysclk__macros" ],
-    [ "Medium Frequency Domain Clock", "group__group__sysclk__mf.html", "group__group__sysclk__mf" ],
+    [ "Medium-Frequency Clock (ClkMf)", "group__group__sysclk__mf.html", "group__group__sysclk__mf" ],
     [ "Peripheral Group(MMIO Group) Controls", "group__group__sysclk__clk__peripheral__group.html", "group__group__sysclk__clk__peripheral__group" ],
     [ "Peripherals Clock Dividers", "group__group__sysclk__clk__peripheral.html", "group__group__sysclk__clk__peripheral" ],
     [ "Phase Locked Loop (PLL)", "group__group__sysclk__pll.html", "group__group__sysclk__pll" ],

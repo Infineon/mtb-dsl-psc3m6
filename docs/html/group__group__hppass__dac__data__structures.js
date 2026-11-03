@@ -12,7 +12,7 @@ var group__group__hppass__dac__data__structures =
       [ "paramSyncReady", "group__group__hppass__dac__data__structures.html#a752cba8bfdaaaddb2190da61f7772a54", null ],
       [ "valueA", "group__group__hppass__dac__data__structures.html#af11c65eb073b319d60c0e4419589cde8", null ],
       [ "valueB", "group__group__hppass__dac__data__structures.html#a9b253a606c73a7a1354acd78659cfb59", null ],
-      [ "updatePeriodInteger", "group__group__hppass__dac__data__structures.html#a7224cb10561bf0dc0c21ae1f8314cdef", null ],
+      [ "updatePeriodInteger", "group__group__hppass__dac__data__structures.html#a53e9d21a942fab906e589b2e8eb11d4d", null ],
       [ "updatePeriodFractional", "group__group__hppass__dac__data__structures.html#a56d38f58388c06f64a0deb718a428e2b", null ],
       [ "powerEnable", "group__group__hppass__dac__data__structures.html#a11e05c51ab1354454f78d6ecf9975be3", null ],
       [ "comparatorEnable", "group__group__hppass__dac__data__structures.html#af475cc3fe5b344b3193a518144b5a906", null ],

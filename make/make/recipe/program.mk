@@ -28,6 +28,7 @@ ifeq ($(WHICHFILE),true)
 $(info Processing $(lastword $(MAKEFILE_LIST)))
 endif
 
+_MTB_RECIPE__ADVANCED_PROGRAM_SUPPORTS_JLINK:=true
 include $(MTB_TOOLS__RECIPE_DIR)/make/recipe/program_common.mk
 
 _MTB_RECIPE__GDB_ARGS=$(MTB_TOOLS__RECIPE_DIR)/make/scripts/gdbinit
@@ -67,41 +68,12 @@ else #($(APPTYPE),ram)
 # Flash specifics
 _MTB_RECIPE_OPENOCD_ERASE=init; reset init; erase_all; exit;
 _MTB_RECIPE_OPENOCD_DEBUG=$(_MTB_RECIPE__OPENOCD_DEBUG_PREFIX) init; reset init;
+_MTB_RECIPE_OPENOCD_PROGRAM=init; reset init; flash write_image erase $(_MTB_RECIPE__OPENOCD_PROGRAM_IMG); reset run; shutdown;
 ifeq (,$(_MTB_RECIPE__IS_MULTI_CORE_APPLICATION))
 ifneq ($(filter NON_SECURE,$(VCORE_ATTRS)),)
-_MTB_RECIPE__PREBUILT_SECURE_APP_PROGRAM_CMD:=flash write_image erase $(_MTB_RECIPE__PREBUILT_SECURE_APP)
+_MTB_RECIPE_OPENOCD_PROGRAM=init; reset init; flash write_image erase $(_MTB_RECIPE__OPENOCD_PROGRAM_IMG); flash write_image erase $(_MTB_RECIPE__PREBUILT_SECURE_APP); reset run; shutdown;
 endif
 endif
-ifeq ($(VS_ERASE),1)
-ifeq ($(SS_CONFIG),1)
-# program application, program static section
-_MTB_RECIPE_OPENOCD_PROGRAM=program $(_MTB_RECIPE__OPENOCD_PROGRAM_IMG) verify; program $(MTB_TOOLS__OUTPUT_CONFIG_DIR)/$(SS_BIN_FILE) $(SS_START_LMA) verify reset exit;
-_MTB_RECIPE__OPENOCD_ADDITIONAL_IMG=LoadFile $(MTB_TOOLS__OUTPUT_CONFIG_DIR)/$(SS_BIN_FILE) $(SS_START_LMA) reset
-else
-# Read static section, program application and restore static section
-_MTB_RECIPE_OPENOCD_PROGRAM=init; reset init; cmsis_flash init; flash read_bank 0 s.bin $(SS_START_OFFSET) $(SS_SIZE); program $(_MTB_RECIPE__OPENOCD_PROGRAM_IMG) verify; program s.bin $(SS_START_LMA) verify reset exit;
-endif #($(SS_CONFIG),1)
-else #($(VS_ERASE),1)
-ifeq ($(SS_CONFIG),1)
-# program application, program static section
-_MTB_RECIPE_OPENOCD_PROGRAM=program $(_MTB_RECIPE__OPENOCD_PROGRAM_IMG) verify; program $(MTB_TOOLS__OUTPUT_CONFIG_DIR)/$(SS_BIN_FILE) $(SS_START_LMA) verify reset exit;
-_MTB_RECIPE__OPENOCD_ADDITIONAL_IMG=LoadFile $(MTB_TOOLS__OUTPUT_CONFIG_DIR)/$(SS_BIN_FILE) $(SS_START_LMA) reset
-else
-# program application only
-ifeq ($(ERASE_OPTION),skip)
-_MTB_RECIPE_OPENOCD_PROGRAM=init; reset init; flash write_image $(_MTB_RECIPE__OPENOCD_PROGRAM_IMG); verify_image $(_MTB_RECIPE__OPENOCD_PROGRAM_IMG); reset run; shutdown;
-else ifeq ($(ERASE_OPTION),chip)
-_MTB_RECIPE_JLINK_CMDFILE_ERASE=Erase
-_MTB_RECIPE_OPENOCD_PROGRAM=init; reset init; erase_all; flash write_image $(_MTB_RECIPE__OPENOCD_PROGRAM_IMG); verify_image $(_MTB_RECIPE__OPENOCD_PROGRAM_IMG); reset run; shutdown;
-else #($(ERASE_OPTION),skip)
-ifneq ($(filter NON_SECURE,$(VCORE_ATTRS)),)
-_MTB_RECIPE_OPENOCD_PROGRAM=init; reset init; flash write_image erase $(_MTB_RECIPE__OPENOCD_PROGRAM_IMG); $(_MTB_RECIPE__PREBUILT_SECURE_APP_PROGRAM_CMD); reset run; shutdown;
-else
-_MTB_RECIPE_OPENOCD_PROGRAM=init; reset init; flash write_image erase $(_MTB_RECIPE__OPENOCD_PROGRAM_IMG); reset run; shutdown;
-endif #($(filter NON_SECURE,$(VCORE_ATTRS)),)
-endif #($(ERASE_OPTION),skip)
-endif #($(SS_CONFIG),1)
-endif #($(VS_ERASE),1)
 endif #($(APPTYPE),ram)
 
 _MTB_RECIPE__OPENOCD_ERASE_ARGS=$(_MTB_RECIPE__OPENOCD_SCRIPTS) $(_MTB_RECIPE__OPENOCD_QSPI) -c "set DEBUG_CERTIFICATE $(CY_DBG_CERTIFICATE_PATH)" -c \
@@ -116,3 +88,26 @@ _MTB_RECIPE__JLINK_LOAD_OFFSET:=0
 
 _MTB_RECIPE__JLINK_DEVICE_CFG_PROGRAM=$(_MTB_RECIPE__JLINK_DEVICE_CFG)
 _MTB_RECIPE__JLINK_DEBUG_ARGS=-if $(_MTB_RECIPE__PROBE_INTERFACE) -device $(_MTB_RECIPE__JLINK_DEVICE_CFG) -endian little -speed auto -port 2334 -swoport 2335 -telnetport 2336 -vd -ir -localhostonly 1 -singlerun -strict -timeout 0 -nogui
+
+################################################################################
+# Advanced Programming (mtb-programmer)
+################################################################################
+
+# Use CY_DBG_CERTIFICATE_PATH if user-provided; otherwise default based on project structure.
+# CY_DBG_CERTIFICATE_PATH is only assigned by recipe_ide.mk, which is not included
+# for the command-line flow, so the default is resolved here as well.
+_MTB_RECIPE__DBG_CERT_FOR_ADVANCED_PROGRAM:=$(CY_DBG_CERTIFICATE_PATH)
+ifeq ($(_MTB_RECIPE__DBG_CERT_FOR_ADVANCED_PROGRAM),)
+_MTB_RECIPE__DBG_CERT_FOR_ADVANCED_PROGRAM:=./packets/debug_token.bin
+ifneq (,$(_MTB_RECIPE__IS_MULTI_CORE_APPLICATION))
+_MTB_RECIPE__DBG_CERT_FOR_ADVANCED_PROGRAM:=../packets/debug_token.bin
+endif
+endif
+_MTB_RECIPE__ADVANCED_PROGRAM_EXTRA_ARGS:=--debug-cert="$(call mtb__path_normalize,$(_MTB_RECIPE__DBG_CERT_FOR_ADVANCED_PROGRAM))"
+
+# For J-Link, mtb-programmer accepts the J-Link device alias in place of the MPN.
+# --debug-cert is supported for J-Link as well, so the extra arguments are
+# identical to the KitProg3 ones.
+ifeq ($(_MTB_RECIPE__PROGRAM_INTERFACE_SUBDIR),JLink)
+_MTB_RECIPE__ADVANCED_PROGRAM_MPN:=$(_MTB_RECIPE__JLINK_DEVICE_CFG_PROGRAM)
+endif

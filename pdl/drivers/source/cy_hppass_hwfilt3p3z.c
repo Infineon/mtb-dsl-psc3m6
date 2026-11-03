@@ -26,7 +26,7 @@
 
 #include "cy_device.h"
 
-#if defined (CY_IP_MXS40MCPASS) && (CY_IP_MXS40MCPASS_VERSION >= 3u)
+#if defined (CY_IP_MXS40MCPASS) && ((CY_IP_MXS40MCPASS_VERSION >= 3u) && (CY_IP_MXS40MCPASS_VERSION < 4u))
 
 #include "cy_hppass_hwfilt3p3z.h"
 
@@ -74,6 +74,6 @@ void Cy_HPPASS_HWFILT3P3Z_InitFilterConfig(uint8_t filtIdx, cy_stc_hppass_hwfilt
 }
 #endif
 
-#endif /* CY_IP_MXS40MCPASS && CY_IP_MXS40MCPASS_VERSION >= 3u */
+#endif /* #if defined (CY_IP_MXS40MCPASS) && ((CY_IP_MXS40MCPASS_VERSION >= 3u) && (CY_IP_MXS40MCPASS_VERSION < 4u)) */
 
 /* [] END OF FILE */

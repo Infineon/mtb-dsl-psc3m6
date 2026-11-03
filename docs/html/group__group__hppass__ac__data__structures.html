@@ -354,20 +354,20 @@ GPIO out generation, use <a class="el" href="group__group__hppass__ac__dout.html
 <tr><td class="fieldtype">
 <a id="a3185cab6db88faaa2de3551b144cf7ae" name="a3185cab6db88faaa2de3551b144cf7ae"></a>bool</td>
 <td class="fieldname">
-csgUnlock[<a class="el" href="group__group__hppass__macros.html#gac0202494b02e047fc7b5ded51b72b81d">CY_HPPASS_CSG_NUM</a>]</td>
+csgUnlock[<a class="el" href="group__group__hppass__capabilities.html#gac0202494b02e047fc7b5ded51b72b81d">CY_HPPASS_CSG_NUM</a>]</td>
 <td class="fielddoc">
 CSG Unlock: false, Lock: <a class="el" href="group__group__hppass__ac__data__structures.html#ac77513468db64e86da3ece50dd8bc41e" title="CSG Slice Enable.">cy_stc_hppass_ac_stt_t::csgEnable</a> is ignored true, Unlock: CSG state is set per <a class="el" href="group__group__hppass__ac__data__structures.html#ac77513468db64e86da3ece50dd8bc41e" title="CSG Slice Enable.">cy_stc_hppass_ac_stt_t::csgEnable</a>. </td></tr>
 <tr><td class="fieldtype">
 <a id="ac77513468db64e86da3ece50dd8bc41e" name="ac77513468db64e86da3ece50dd8bc41e"></a>bool</td>
 <td class="fieldname">
-csgEnable[<a class="el" href="group__group__hppass__macros.html#gac0202494b02e047fc7b5ded51b72b81d">CY_HPPASS_CSG_NUM</a>]</td>
+csgEnable[<a class="el" href="group__group__hppass__capabilities.html#gac0202494b02e047fc7b5ded51b72b81d">CY_HPPASS_CSG_NUM</a>]</td>
 <td class="fielddoc">
 CSG Slice Enable. <p>Must be used with the <a class="el" href="group__group__hppass__ac__data__structures.html#a3185cab6db88faaa2de3551b144cf7ae" title="CSG Unlock: false, Lock: cy_stc_hppass_ac_stt_t::csgEnable is ignored true, Unlock: CSG state is set ...">cy_stc_hppass_ac_stt_t::csgUnlock</a> to enable or disable selected CSG Slice. Normally used in conjunction with <a class="el" href="group__group__hppass__ac__data__structures.html#a1d7377e2c9e9ebfa0629ea1d417cb05d" title="Action field.">cy_stc_hppass_ac_stt_t::action</a> == <a class="el" href="group__group__hppass__ac__enums.html#gga9666a32671385b7458ab6884c4b7a1ffaf464c56fbf247e58ffd2b73333c59f37">CY_HPPASS_ACTION_WAIT_FOR</a> and <a class="el" href="group__group__hppass__ac__data__structures.html#a714dcdb2ae8fc839ad952e27a4226618" title="Condition field.">cy_stc_hppass_ac_stt_t::condition</a> == <a class="el" href="group__group__hppass__ac__enums.html#ggaea44d893e178654843f93d79240307ffae7af4af184b02f800bf28cc6cefcc666">CY_HPPASS_CONDITION_BLOCK_READY</a> </p>
 </td></tr>
 <tr><td class="fieldtype">
 <a id="ab2962abef44477fc5e58a81bcd48b894" name="ab2962abef44477fc5e58a81bcd48b894"></a>bool</td>
 <td class="fieldname">
-csgDacTrig[<a class="el" href="group__group__hppass__macros.html#gac0202494b02e047fc7b5ded51b72b81d">CY_HPPASS_CSG_NUM</a>]</td>
+csgDacTrig[<a class="el" href="group__group__hppass__capabilities.html#gac0202494b02e047fc7b5ded51b72b81d">CY_HPPASS_CSG_NUM</a>]</td>
 <td class="fielddoc">
 CSG Slice Trigger. <p>When the CSG Slice is enabled, this field can be used as CSG DAC Start or Update trigger when <a class="el" href="group__group__hppass__csg__data__structures.html#a2c9a808964eac41a05b14cea5fee14d4" title="DAC trigger start.">cy_stc_hppass_dac_t::start</a> or <a class="el" href="group__group__hppass__csg__data__structures.html#a1192918c65df8c3f38d9d0f90b3f8e2d" title="DAC trigger update.">cy_stc_hppass_dac_t::update</a> is set to <a class="el" href="group__group__hppass__csg__enums.html#ggaef7316fc8b82f487e96a0d46bc0cba8fa4b6f719e7bb0f64f6eec74cd250dc466">CY_HPPASS_DAC_START_AC</a> and <a class="el" href="group__group__hppass__csg__enums.html#gga558d225d23ba6be92114187027040ea1af68d6d1303a133ed9f80179243d3f942">CY_HPPASS_DAC_UPDATE_AC</a> correspondingly. </p>
 </td></tr>

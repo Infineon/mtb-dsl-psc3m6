@@ -173,8 +173,7 @@ cy_en_cryptolite_status_t Cy_Cryptolite_ECC_MakePrivateKey(CRYPTOLITE_Type *base
 
                 while ((randomsize > 0) && (CY_CRYPTOLITE_SUCCESS == result))
                 {
-                    CY_MISRA_DEVIATE_LINE('MISRA C-2012 Rule 11.3','Intentional pointer type conversion');
-                    result = Cy_Cryptolite_Trng_ReadData(base, (uint32_t *)temp_ptr);
+                    result = Cy_Cryptolite_Trng_ReadData(base, (uint32_t *)(void *)temp_ptr);
                     temp_ptr += 4u;
                     randomsize -= 4;
 
@@ -324,8 +323,8 @@ cy_en_cryptolite_status_t Cy_Cryptolite_ECC_CheckPublicKey(CRYPTOLITE_Type *base
     cy_en_cryptolite_status_t result = CY_CRYPTOLITE_BAD_PARAMS;
     const cy_stc_cryptolite_ecc_dp_type *eccDp = NULL;
  
-    /* NULL parameters checking */
-    if ((base != NULL) || (cfContext != NULL) || (publicKey != NULL))
+    /* NULL parameters checking: all pointers must be valid before use */
+    if ((base != NULL) && (cfContext != NULL) && (publicKey != NULL))
     {
         cy_stc_cryptolite_descr_t *vu_struct0 = &cfContext->vu_desptr[0];
 

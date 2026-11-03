@@ -31,6 +31,7 @@
   <FittingRules>
     <MappingRules>
       <IpBlock name="mxs40mcpass" version="3" />
+      <IpBlock name="mxs40mcpass" version="4" />
       <Resource name="pass\.output_level_trigger"/>
     </MappingRules>
   </FittingRules>
@@ -47,11 +48,12 @@
   </ExposedMembers>
   <Parameters>
     <ParamBool id="debug" name="debug" group="Internal" default="false" visible="false" editable="false" desc="" />
+    <ParamBool id="isV4" name="isV4" group="Internal" default="`${getVersion() &gt;= 4}`" visible="`${debug}`" editable="false" desc="True for MCPASS v4, which has CSG comparators 0-2 only." />
     <ParamRange id="inst" name="inst" group="Internal" default="`${getInstNumber(&quot;output_level_trigger&quot;)}`" min="0" max="15" resolution="1" visible="`${debug}`" editable="false" desc="" />
     <ParamBool id="sync" name="Sync" group="General" default="false" visible="true" editable="true" desc="If unchecked - the synchronizer is bypassed" />
 
     <Repeat count="9">
-      <ParamBool id="compEn$idx" name="CSG Comparator $idx" group="General" default="false" visible="true" editable="true" desc="Comparator $idx output. All selected outputs are ORed together and routed to selected output." />
+      <ParamBool id="compEn$idx" name="CSG Comparator $idx" group="General" default="false" visible="`${!isV4 || ($idx &lt; 3)}`" editable="`${!isV4 || ($idx &lt; 3)}`" desc="Comparator $idx output. All selected outputs are ORed together and routed to selected output." />
       <ParamString id="compRsc$idx" name="compRsc$idx" group="Internal" default="pass[0].csg[0].slice[$idx]" visible="`${debug}`" editable="false" desc="" />
     </Repeat>
 
@@ -119,7 +121,7 @@
     <DRC type="ERROR" text="HPPASS should be enabled and configured" condition="`${!hppassUsed}`" >
       <FixIt action="ENABLE_BLOCK" target="`${hppassRsc}`" value="hppass-1.0" valid="true" />
     </DRC>
-    <DRC type="ERROR" text="CSG Slice $idx Comparator should be enabled and configured" condition="`${compEn$idx &amp;&amp; (!isBlockUsed(compRsc$idx))}`" repeatCount="9" >
+    <DRC type="ERROR" text="CSG Slice $idx Comparator should be enabled and configured" condition="`${(!isV4 || ($idx &lt; 3)) &amp;&amp; compEn$idx &amp;&amp; (!isBlockUsed(compRsc$idx))}`" repeatCount="9" >
       <FixIt action="ENABLE_BLOCK" target="`${compRsc$idx}`" value="hppass_csg_slice-1.0" valid="true" />
     </DRC>
     <DRC type="ERROR" text="SAR Limit $idx should be enabled and configured" condition="`${limitEn$idx &amp;&amp; (!isBlockUsed(limitRsc$idx))}`" repeatCount="5" >

@@ -42,23 +42,26 @@
     <!-- PDL documentation -->
     <ParamDoc id="pdlDoc" name="Configuration Help" group="Overview" default="file:///`${cy_libs_path()}`/docs/html/group__group__hppass__hwfilt3p3z.html" linkText="Open HPPASS HW Filter 3P3Z Documentation" visible="true" desc="Opens the Peripheral Driver Library Documentation" />
 
+    <!-- The input may be CPU/AHB-driven or ADC-datapath-driven. In datapath mode,
+         ADC filter and HWFILT3P3Z instances are mapped through the REGs Master IF;
+         HWFILT3P3Z outputs can then map to TCPWM/PWM SS0/SS1 counters. -->
     <ParamChoice id="dataSrcSel"
                  name="Data Source Select"
                  group="HWFILT3P3Z Configuration"
                  visible="true"
                  editable="true"
-                 desc="Source for the DATA_IN1 data register"
+                 desc="Selects the HWFILT3P3Z input source: AHB Interface for CPU writes, or the selected SAR ADC channel through the ADC filter for autonomous datapath operation. In datapath mode, ADC0 filter instances ADC_FILT_00/01 map to HWFILT3P3Z SS1 0/1, ADC1 ADC_FILT_1 maps to SS0 0, ADC2 ADC_FILT_2 maps to SS0 1, and ADC3 ADC_FILT_30/31 maps to SS0 2/3 through the REGs Master IF. TCPWM group 0 counters 0/1/2/3 map to HWFILT3P3Z SS0 0/1/2/3, while group 1 counters 0/1 map to SS1 0/1."
                  default="CY_AHB_IF">
       <Entry name="AHB Interface" value="CY_AHB_IF" visible="true"/>
       <Entry name="ADC Filter" value="CY_DATA_PATH" visible="true"/>
     </ParamChoice>
 
     <ParamChoice id="enableTrig"
-                 name="	Enable Trigger"
+                 name="Enable Trigger"
                  group="HWFILT3P3Z Configuration"
                  visible="true"
                  editable="true"
-                 desc="Source for the DATA_IN1 data register"
+                 desc="Selects the HWFILT3P3Z input register that starts processing: TRIG0 writes DATA_IN0, or TRIG1 writes DATA_IN1. Enable only the trigger used by the connected source."
                  default="0">
       <Entry name="Enable TRIG0" value="0" visible="true"/>
       <Entry name="Enable TRIG1" value="1" visible="true"/>
@@ -120,7 +123,7 @@
                  group="HWFILT3P3Z Configuration"
                  visible="true"
                  editable="true"
-                 desc="Source for the DATA_IN1 data register"
+                 desc="Selects which coefficient set is displayed in the HWFILT3P3Z configuration fields below."
                  default="0">
       <Entry name="`${setName$idx}`" value="$idx" visible="`${$idx &lt; setNum}`" repeatCount='$SET_CNT' />
     </ParamChoice>
@@ -192,7 +195,7 @@
     </ParamChoice>
     </Repeat>
 
-    <ParamSignal port="eop[0]" name="eop[0]" visible="`${hasVisibleOption(&quot;eop[0]&quot;)}`" canBeEmpty="true" group="Signals" desc="" />
+    <ParamSignal port="eop[0]" name="eop[0]" visible="`${hasVisibleOption(&quot;eop[0]&quot;)}`" canBeEmpty="true" group="Signals" desc="Reports HWFILT3P3Z filter completion and may be routed to another configured consumer." />
 
     <ParamString id="HF3Rsc" name="HF3Rsc" group="Internal" default="srss[0].clock[0].hfclk[0]" visible="false" editable="false" desc="" />
     <ParamBool id="HF3Used" name="HF3Used" group="Internal" default="`${isBlockUsed(HF3Rsc)}`" visible="false" editable="false" desc="" />

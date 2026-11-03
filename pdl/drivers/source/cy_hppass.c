@@ -29,24 +29,36 @@
 
 #define CY_HPPASS_SUPPRESS_AC_RUN_CHECK
 
+#if (CY_IP_MXS40MCPASS_VERSION >= 4u)
+#define CY_HPPASS_SAR_CAL_LIN_TABLE_SIZE (4U)  /* The size of calibration values table to be loaded into CAL_LIN register */
+#else
 #define CY_HPPASS_SAR_CAL_LIN_TABLE_SIZE (16U) /* The size of calibration values table to be loaded into CAL_LIN register */
+#endif /* CY_IP_MXS40MCPASS_VERSION >= 4u */
 #define CY_HPPASS_DAC_BUFFER_TRIM_NUM    (2U)  /* The number of DAC buffer trim entries in SFLASH */
+#if (CY_IP_MXS40MCPASS_VERSION >= 4u)
+#define CY_HPPASS_AFE_TRIM_OSTRIM_NUM    (3U)  /* The number of AFE OSTRIM entries (3 OpAmp instances) */
+#else
 #define CY_HPPASS_AFE_TRIM_OSTRIM_NUM    (4U)  /* The number of AFE OSTRIM entries in SFLASH */
+#endif /* CY_IP_MXS40MCPASS_VERSION >= 4u */
 
 /* Structure to save SAR calibration values during Deep Sleep */
 static struct
 {
     uint32_t caloffst_0;    /**< Calibration Offset #0 */
+#if (CY_IP_MXS40MCPASS_VERSION < 4u)
     uint32_t caloffst_1;    /**< Calibration Offset #1 */
     uint32_t caloffst_2;    /**< Calibration Offset #2 */
     uint32_t caloffst_3;    /**< Calibration Offset #3 */
     uint32_t calgainc;      /**< Coarse-grained Gain */
     uint32_t calgainf;      /**< Fine-grained Gain */
+#endif /* CY_IP_MXS40MCPASS_VERSION < 4u */
     uint32_t callin[CY_HPPASS_SAR_CAL_LIN_TABLE_SIZE]; /**< Linearity Calibration table */
-#if (CY_IP_MXS40MCPASS_VERSION >= 3u)
+#if (CY_HPPASS_DAC_PRESENT)
     uint32_t dacAnaCtrl2[CY_HPPASS_DAC_BUFFER_TRIM_NUM];  /**< DAC buffer ANA_CTRL_2 values */
+#endif /* CY_HPPASS_DAC_PRESENT */
+#if (CY_HPPASS_AFE_PRESENT)
     uint32_t afeAnalogCtrl[CY_HPPASS_AFE_TRIM_OSTRIM_NUM]; /**< AFE ANALOG_CTRL values */
-#endif /* CY_IP_MXS40MCPASS_VERSION >= 3u */
+#endif /* CY_HPPASS_AFE_PRESENT */
 } calVal;
 
 
@@ -72,8 +84,7 @@ static cy_en_hppass_status_t Cy_HPPASS_ApplyTrims(void)
     cy_en_hppass_status_t result = CY_HPPASS_TRIM_ERROR;
 
     /* Copy AREF trimming values from SFLASH */
-    CY_MISRA_DEVIATE_LINE('MISRA C-2012 Rule 11.3','Intentional typecast to cy_stc_hppass_trims_t.');
-    const cy_stc_hppass_trims_t * infraTrims = (cy_stc_hppass_trims_t*)SFLASH_SAR_INFRA_TRIM_TABLE;
+    const cy_stc_hppass_trims_t * infraTrims = (cy_stc_hppass_trims_t*)(void volatile *)SFLASH_SAR_INFRA_TRIM_TABLE;
 
     if (CY_HPPASS_TRIMS_ENTRIES_NUM == infraTrims->num_entries)
     {
@@ -90,7 +101,7 @@ static cy_en_hppass_status_t Cy_HPPASS_ApplyTrims(void)
         }
 #endif /* defined(SFLASH_SAR_CAL_LIN_TABLE) */
 
-#if (CY_IP_MXS40MCPASS_VERSION >= 3u)
+#if (CY_HPPASS_DAC_PRESENT)
         /* Apply DAC buffer trims from SFLASH */
         for (uint8_t dacIdx = 0U; dacIdx < CY_HPPASS_DAC_BUFFER_TRIM_NUM; dacIdx++)
         {
@@ -102,7 +113,9 @@ static cy_en_hppass_status_t Cy_HPPASS_ApplyTrims(void)
             regVal = (regVal & ~trimMask) | (sflashTrim & trimMask);
             HPPASS_DAC_ANA_CTRL_2(HPPASS_BASE, dacIdx) = regVal;
         }
+#endif /* CY_HPPASS_DAC_PRESENT */
 
+#if (CY_HPPASS_AFE_PRESENT)
         /* Apply AFE OSTRIM trims from SFLASH */
         for (uint8_t afeIdx = 0U; afeIdx < CY_HPPASS_AFE_TRIM_OSTRIM_NUM; afeIdx++)
         {
@@ -114,7 +127,7 @@ static cy_en_hppass_status_t Cy_HPPASS_ApplyTrims(void)
                      (sflashTrim & HPPASS_AFE_AFE_AFE_ANALOG_CTRL_AFE_TRIM_OSTRIM_Msk);
             HPPASS_AFE_ANALOG_CTRL(HPPASS_BASE, afeIdx) = regVal;
         }
-#endif /* CY_IP_MXS40MCPASS_VERSION >= 3u */
+#endif /* CY_HPPASS_AFE_PRESENT */
 
         result = CY_HPPASS_SUCCESS;
     }
@@ -153,7 +166,7 @@ cy_rslt_t Cy_HPPASS_Init(const cy_stc_hppass_cfg_t * cfg)
                                               _VAL2FLD(HPPASS_INFRA_AREFV2_AREF_CTRL_VREF_SEL, vrefSel) |
                                               _VAL2FLD(HPPASS_INFRA_AREFV2_AREF_CTRL_ENABLED, 1UL)  |
                                               _VAL2FLD(HPPASS_INFRA_AREFV2_AREF_CTRL_AREF_BIAS_SCALE, 1UL);
-        HPPASS_INFRA_CLOCK_STARTUP_DIV(HPPASS_BASE) = _VAL2FLD(HPPASS_INFRA_CLOCK_STARTUP_DIV_DIV_VAL, (uint32_t)cfg->ac.startupClkDiv - 1UL);
+        HPPASS_INFRA_CLOCK_STARTUP_DIV(HPPASS_BASE) = _VAL2FLD(HPPASS_INFRA_CLOCK_STARTUP_DIV_DIV_VAL, ((uint32_t)cfg->ac.startupClkDiv > 0UL) ? ((uint32_t)cfg->ac.startupClkDiv - 1UL) : 0UL);
         HPPASS_AC_CFG(HPPASS_BASE) = _VAL2FLD(HPPASS_ACTRLR_CFG_DOUT_EN, cfg->ac.gpioOutEnMsk);
 
         result = (cy_rslt_t)Cy_HPPASS_AC_LoadStateTransitionTable(cfg->ac.sttEntriesNum, cfg->ac.stt);
@@ -257,28 +270,33 @@ cy_en_syspm_status_t Cy_HPPASS_DeepSleepCallback(cy_stc_syspm_callback_params_t 
         {
             /* Save the SAR ADC calibration values */
             calVal.caloffst_0 = HPPASS_SAR_CALOFFST(HPPASS_BASE, 0U);
+#if (CY_IP_MXS40MCPASS_VERSION < 4u)
             calVal.caloffst_1 = HPPASS_SAR_CALOFFST(HPPASS_BASE, 1U);
             calVal.caloffst_2 = HPPASS_SAR_CALOFFST(HPPASS_BASE, 2U);
             calVal.caloffst_3 = HPPASS_SAR_CALOFFST(HPPASS_BASE, 3U);
             calVal.calgainc = HPPASS_SAR_CALGAINC(HPPASS_BASE);
             calVal.calgainf = HPPASS_SAR_CALGAINF(HPPASS_BASE);
+#endif /* CY_IP_MXS40MCPASS_VERSION < 4u */
 
             for (uint8_t i = 0U; i < CY_HPPASS_SAR_CAL_LIN_TABLE_SIZE; i++)
             {
                 calVal.callin[i] = HPPASS_SAR_CALLIN(HPPASS_BASE, i);
             }
 
-#if (CY_IP_MXS40MCPASS_VERSION >= 3u)
-            /* Save DAC buffer and AFE trim values */
+#if (CY_HPPASS_DAC_PRESENT)
+            /* Save DAC buffer trim values */
             for (uint8_t i = 0U; i < CY_HPPASS_DAC_BUFFER_TRIM_NUM; i++)
             {
                 calVal.dacAnaCtrl2[i] = HPPASS_DAC_ANA_CTRL_2(HPPASS_BASE, i);
             }
+#endif /* CY_HPPASS_DAC_PRESENT */
+#if (CY_HPPASS_AFE_PRESENT)
+            /* Save AFE trim values */
             for (uint8_t i = 0U; i < CY_HPPASS_AFE_TRIM_OSTRIM_NUM; i++)
             {
                 calVal.afeAnalogCtrl[i] = HPPASS_AFE_ANALOG_CTRL(HPPASS_BASE, i);
             }
-#endif /* CY_IP_MXS40MCPASS_VERSION >= 3u */
+#endif /* CY_HPPASS_AFE_PRESENT */
         }
         break;
 
@@ -286,28 +304,33 @@ cy_en_syspm_status_t Cy_HPPASS_DeepSleepCallback(cy_stc_syspm_callback_params_t 
         {
             /* Restore the SAR ADC calibration values */
             HPPASS_SAR_CALOFFST(HPPASS_BASE, 0U) = calVal.caloffst_0;
+#if (CY_IP_MXS40MCPASS_VERSION < 4u)
             HPPASS_SAR_CALOFFST(HPPASS_BASE, 1U) = calVal.caloffst_1;
             HPPASS_SAR_CALOFFST(HPPASS_BASE, 2U) = calVal.caloffst_2;
             HPPASS_SAR_CALOFFST(HPPASS_BASE, 3U) = calVal.caloffst_3;
             HPPASS_SAR_CALGAINC(HPPASS_BASE) = calVal.calgainc;
             HPPASS_SAR_CALGAINF(HPPASS_BASE) = calVal.calgainf;
+#endif /* CY_IP_MXS40MCPASS_VERSION < 4u */
 
             for (uint8_t i = 0U; i < CY_HPPASS_SAR_CAL_LIN_TABLE_SIZE; i++)
             {
                 HPPASS_SAR_CALLIN(HPPASS_BASE, i) = calVal.callin[i];
             }
 
-#if (CY_IP_MXS40MCPASS_VERSION >= 3u)
-            /* Restore DAC buffer and AFE trim values */
+#if (CY_HPPASS_DAC_PRESENT)
+            /* Restore DAC buffer trim values */
             for (uint8_t i = 0U; i < CY_HPPASS_DAC_BUFFER_TRIM_NUM; i++)
             {
                 HPPASS_DAC_ANA_CTRL_2(HPPASS_BASE, i) = calVal.dacAnaCtrl2[i];
             }
+#endif /* CY_HPPASS_DAC_PRESENT */
+#if (CY_HPPASS_AFE_PRESENT)
+            /* Restore AFE trim values */
             for (uint8_t i = 0U; i < CY_HPPASS_AFE_TRIM_OSTRIM_NUM; i++)
             {
                 HPPASS_AFE_ANALOG_CTRL(HPPASS_BASE, i) = calVal.afeAnalogCtrl[i];
             }
-#endif /* CY_IP_MXS40MCPASS_VERSION >= 3u */
+#endif /* CY_HPPASS_AFE_PRESENT */
         }
         break;
 
@@ -339,7 +362,7 @@ cy_en_hppass_status_t Cy_HPPASS_SetFwTrigger(uint8_t mask)
 
     for (uint8_t i = 0U; i < CY_HPPASS_TRIG_NUM; i++)
     {
-        uint16_t locMask = (uint16_t)(1U << i); /* Local trig bit mask */
+        uint16_t locMask = (uint16_t)((uint32_t)1U << i); /* Local trig bit mask */
 
         if (0U != (locMask & mask))
         {
@@ -397,7 +420,7 @@ cy_en_hppass_status_t Cy_HPPASS_ClearFwTrigger(uint8_t mask)
 
     for (uint8_t i = 0U; i < CY_HPPASS_TRIG_NUM; i++)
     {
-        if (0U != ((1U << i) & mask))
+        if (0U != (((uint32_t)1U << i) & mask))
         {
             uint32_t trSel;
 

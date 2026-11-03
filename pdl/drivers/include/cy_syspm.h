@@ -872,16 +872,16 @@ extern "C" {
 #if defined (CY_IP_MXS40SSRSS) || defined (CY_IP_MXS22SRSS) || defined (CY_DOXYGEN)
 
 /* Macro to validate deep sleep modes in Cy_SysPm_CpuEnterDeepSleep() function */
-#define CY_SYSPM_IS_DEEPSLEEP_MODE_VALID(mode)             (((mode) == CY_SYSPM_DEEPSLEEP)     || \
-                                                            ((mode) == CY_SYSPM_DEEPSLEEP_RAM) || \
-                                                            ((mode) == CY_SYSPM_DEEPSLEEP_OFF))
+#define CY_SYSPM_IS_DEEPSLEEP_MODE_VALID(mode)             (((uint32_t)(mode) == (uint32_t)CY_SYSPM_DEEPSLEEP)     || \
+                                                            ((uint32_t)(mode) == (uint32_t)CY_SYSPM_DEEPSLEEP_RAM) || \
+                                                            ((uint32_t)(mode) == (uint32_t)CY_SYSPM_DEEPSLEEP_OFF))
 /* Macro to validate parameters in Cy_SysPm_SetupDeepSleepRAM() function */
 #define CY_SYSPM_IS_DSRAM_CHECK_VALID(dsramCheck)          (((dsramCheck) == CY_SYSPM_PRE_DSRAM) || \
                                                             ((dsramCheck) == CY_SYSPM_POST_DSRAM))
 
 /* Macro to validate core buck mode in Cy_SysPm_CoreBuckConfig() function */
-#define CY_SYSPM_IS_CORE_BUCK_MODE_VALID(mode)           (((mode) == CY_SYSPM_CORE_BUCK_MODE_LP)     || \
-                                                          ((mode) == CY_SYSPM_CORE_BUCK_MODE_HP))
+#define CY_SYSPM_IS_CORE_BUCK_MODE_VALID(mode)           (((uint32_t)(mode) == (uint32_t)CY_SYSPM_CORE_BUCK_MODE_LP)     || \
+                                                          ((uint32_t)(mode) == (uint32_t)CY_SYSPM_CORE_BUCK_MODE_HP))
 
 /* Macro to validate SOCMEM SRAM Power modes in Cy_SysPm_SetSOCMemPartitionPwrMode() function */
 #define CY_SYSPM_IS_SOCMEM_PWR_MODE_VALID(mode)             (((mode) == CY_SYSPM_SOCMEM_SRAM_ACTIVE_MODE_ON)     || \
@@ -902,38 +902,38 @@ extern "C" {
 
 
 /* Macro to validate parameters in Cy_SysPm_CoreBuckSetVoltage() & Cy_SysPm_CoreBuckConfig functions */
-#define CY_SYSPM_IS_CORE_BUCK_VOLTAGE_VALID(voltage)    (((voltage) == CY_SYSPM_CORE_BUCK_VOLTAGE_0_76V) || \
-                                                         ((voltage) == CY_SYSPM_CORE_BUCK_VOLTAGE_0_78V)  || \
-                                                         ((voltage) == CY_SYSPM_CORE_BUCK_VOLTAGE_0_80V) || \
-                                                         ((voltage) == CY_SYSPM_CORE_BUCK_VOLTAGE_0_82V)  || \
-                                                         ((voltage) == CY_SYSPM_CORE_BUCK_VOLTAGE_0_84V) || \
-                                                         ((voltage) == CY_SYSPM_CORE_BUCK_VOLTAGE_0_86V)  || \
-                                                         ((voltage) == CY_SYSPM_CORE_BUCK_VOLTAGE_0_88V) || \
-                                                         ((voltage) == CY_SYSPM_CORE_BUCK_VOLTAGE_0_90V)  || \
-                                                         ((voltage) == CY_SYSPM_CORE_BUCK_VOLTAGE_0_92V) || \
-                                                         ((voltage) == CY_SYSPM_CORE_BUCK_VOLTAGE_0_94V)  || \
-                                                         ((voltage) == CY_SYSPM_CORE_BUCK_VOLTAGE_0_96V) || \
-                                                         ((voltage) == CY_SYSPM_CORE_BUCK_VOLTAGE_0_98V)  || \
-                                                         ((voltage) == CY_SYSPM_CORE_BUCK_VOLTAGE_1_00V) || \
-                                                         ((voltage) == CY_SYSPM_CORE_BUCK_VOLTAGE_1_02V) || \
-                                                         ((voltage) == CY_SYSPM_CORE_BUCK_VOLTAGE_1_04V) || \
-                                                         ((voltage) == CY_SYSPM_CORE_BUCK_VOLTAGE_1_06V) || \
-                                                         ((voltage) == CY_SYSPM_CORE_BUCK_VOLTAGE_1_08V) || \
-                                                         ((voltage) == CY_SYSPM_CORE_BUCK_VOLTAGE_1_10V) || \
-                                                         ((voltage) == CY_SYSPM_CORE_BUCK_VOLTAGE_1_12V) || \
-                                                         ((voltage) == CY_SYSPM_CORE_BUCK_VOLTAGE_1_14V) || \
-                                                         ((voltage) == CY_SYSPM_CORE_BUCK_VOLTAGE_1_16V) || \
-                                                         ((voltage) == CY_SYSPM_CORE_BUCK_VOLTAGE_1_18V) || \
-                                                         ((voltage) == CY_SYSPM_CORE_BUCK_VOLTAGE_1_20V) || \
-                                                         ((voltage) == CY_SYSPM_CORE_BUCK_VOLTAGE_1_22V) || \
-                                                         ((voltage) == CY_SYSPM_CORE_BUCK_VOLTAGE_1_24V) || \
-                                                         ((voltage) == CY_SYSPM_CORE_BUCK_VOLTAGE_1_26V) || \
-                                                         ((voltage) == CY_SYSPM_CORE_BUCK_VOLTAGE_1_28V) || \
-                                                         ((voltage) == CY_SYSPM_CORE_BUCK_VOLTAGE_1_30V) || \
-                                                         ((voltage) == CY_SYSPM_CORE_BUCK_VOLTAGE_1_32V) || \
-                                                         ((voltage) == CY_SYSPM_CORE_BUCK_VOLTAGE_1_34V) || \
-                                                         ((voltage) == CY_SYSPM_CORE_BUCK_VOLTAGE_1_36V) || \
-                                                         ((voltage) == CY_SYSPM_CORE_BUCK_VOLTAGE_1_38V))
+#define CY_SYSPM_IS_CORE_BUCK_VOLTAGE_VALID(voltage)    (((uint32_t)(voltage) == (uint32_t)CY_SYSPM_CORE_BUCK_VOLTAGE_0_76V) || \
+                                                         ((uint32_t)(voltage) == (uint32_t)CY_SYSPM_CORE_BUCK_VOLTAGE_0_78V)  || \
+                                                         ((uint32_t)(voltage) == (uint32_t)CY_SYSPM_CORE_BUCK_VOLTAGE_0_80V) || \
+                                                         ((uint32_t)(voltage) == (uint32_t)CY_SYSPM_CORE_BUCK_VOLTAGE_0_82V)  || \
+                                                         ((uint32_t)(voltage) == (uint32_t)CY_SYSPM_CORE_BUCK_VOLTAGE_0_84V) || \
+                                                         ((uint32_t)(voltage) == (uint32_t)CY_SYSPM_CORE_BUCK_VOLTAGE_0_86V)  || \
+                                                         ((uint32_t)(voltage) == (uint32_t)CY_SYSPM_CORE_BUCK_VOLTAGE_0_88V) || \
+                                                         ((uint32_t)(voltage) == (uint32_t)CY_SYSPM_CORE_BUCK_VOLTAGE_0_90V)  || \
+                                                         ((uint32_t)(voltage) == (uint32_t)CY_SYSPM_CORE_BUCK_VOLTAGE_0_92V) || \
+                                                         ((uint32_t)(voltage) == (uint32_t)CY_SYSPM_CORE_BUCK_VOLTAGE_0_94V)  || \
+                                                         ((uint32_t)(voltage) == (uint32_t)CY_SYSPM_CORE_BUCK_VOLTAGE_0_96V) || \
+                                                         ((uint32_t)(voltage) == (uint32_t)CY_SYSPM_CORE_BUCK_VOLTAGE_0_98V)  || \
+                                                         ((uint32_t)(voltage) == (uint32_t)CY_SYSPM_CORE_BUCK_VOLTAGE_1_00V) || \
+                                                         ((uint32_t)(voltage) == (uint32_t)CY_SYSPM_CORE_BUCK_VOLTAGE_1_02V) || \
+                                                         ((uint32_t)(voltage) == (uint32_t)CY_SYSPM_CORE_BUCK_VOLTAGE_1_04V) || \
+                                                         ((uint32_t)(voltage) == (uint32_t)CY_SYSPM_CORE_BUCK_VOLTAGE_1_06V) || \
+                                                         ((uint32_t)(voltage) == (uint32_t)CY_SYSPM_CORE_BUCK_VOLTAGE_1_08V) || \
+                                                         ((uint32_t)(voltage) == (uint32_t)CY_SYSPM_CORE_BUCK_VOLTAGE_1_10V) || \
+                                                         ((uint32_t)(voltage) == (uint32_t)CY_SYSPM_CORE_BUCK_VOLTAGE_1_12V) || \
+                                                         ((uint32_t)(voltage) == (uint32_t)CY_SYSPM_CORE_BUCK_VOLTAGE_1_14V) || \
+                                                         ((uint32_t)(voltage) == (uint32_t)CY_SYSPM_CORE_BUCK_VOLTAGE_1_16V) || \
+                                                         ((uint32_t)(voltage) == (uint32_t)CY_SYSPM_CORE_BUCK_VOLTAGE_1_18V) || \
+                                                         ((uint32_t)(voltage) == (uint32_t)CY_SYSPM_CORE_BUCK_VOLTAGE_1_20V) || \
+                                                         ((uint32_t)(voltage) == (uint32_t)CY_SYSPM_CORE_BUCK_VOLTAGE_1_22V) || \
+                                                         ((uint32_t)(voltage) == (uint32_t)CY_SYSPM_CORE_BUCK_VOLTAGE_1_24V) || \
+                                                         ((uint32_t)(voltage) == (uint32_t)CY_SYSPM_CORE_BUCK_VOLTAGE_1_26V) || \
+                                                         ((uint32_t)(voltage) == (uint32_t)CY_SYSPM_CORE_BUCK_VOLTAGE_1_28V) || \
+                                                         ((uint32_t)(voltage) == (uint32_t)CY_SYSPM_CORE_BUCK_VOLTAGE_1_30V) || \
+                                                         ((uint32_t)(voltage) == (uint32_t)CY_SYSPM_CORE_BUCK_VOLTAGE_1_32V) || \
+                                                         ((uint32_t)(voltage) == (uint32_t)CY_SYSPM_CORE_BUCK_VOLTAGE_1_34V) || \
+                                                         ((uint32_t)(voltage) == (uint32_t)CY_SYSPM_CORE_BUCK_VOLTAGE_1_36V) || \
+                                                         ((uint32_t)(voltage) == (uint32_t)CY_SYSPM_CORE_BUCK_VOLTAGE_1_38V))
 
 /* Macro to Enable/Disable Pause on Core Buck Regulator */
 #define CY_SYSPM_CORE_BUCK_PAUSE_ENABLE(enable)          CY_REG32_CLR_SET(SRSS_PWR_CBUCK_CTL2, SRSS_PWR_CBUCK_CTL2_CBUCK_PAUSE, \
@@ -953,27 +953,27 @@ extern "C" {
                                                             ((limit) == CY_SYSPM_CORE_BUCK_INRUSH_LIMIT_100))
 
 /* Macro to validate parameters in Cy_SysPm_LdoSdrConfigure() function */
-#define CY_SYSPM_IS_SDR_VOLTAGE_VALID(voltage)          (((voltage) == CY_SYSPM_SDR_VOLTAGE_0_900V) || \
-                                                         ((voltage) == CY_SYSPM_SDR_VOLTAGE_1_000V) || \
-                                                         ((voltage) == CY_SYSPM_SDR_VOLTAGE_1_100V))
+#define CY_SYSPM_IS_SDR_VOLTAGE_VALID(voltage)          (((uint32_t)(voltage) == (uint32_t)CY_SYSPM_SDR_VOLTAGE_0_900V) || \
+                                                         ((uint32_t)(voltage) == (uint32_t)CY_SYSPM_SDR_VOLTAGE_1_000V) || \
+                                                         ((uint32_t)(voltage) == (uint32_t)CY_SYSPM_SDR_VOLTAGE_1_100V))
 
 /* Macro to validate parameters in Cy_SysPm_HvLdoConfigure() function */
-#define CY_SYSPM_IS_HVLDO_VOLTAGE_VALID(voltage)        (((voltage) == CY_SYSPM_HVLDO_VOLTAGE_1_800V) || \
-                                                         ((voltage) == CY_SYSPM_HVLDO_VOLTAGE_1_900V)  || \
-                                                         ((voltage) == CY_SYSPM_HVLDO_VOLTAGE_2_000V) || \
-                                                         ((voltage) == CY_SYSPM_HVLDO_VOLTAGE_2_100V) || \
-                                                         ((voltage) == CY_SYSPM_HVLDO_VOLTAGE_2_200V)  || \
-                                                         ((voltage) == CY_SYSPM_HVLDO_VOLTAGE_2_300V) || \
-                                                         ((voltage) == CY_SYSPM_HVLDO_VOLTAGE_2_400V)  || \
-                                                         ((voltage) == CY_SYSPM_HVLDO_VOLTAGE_2_500V) || \
-                                                         ((voltage) == CY_SYSPM_HVLDO_VOLTAGE_2_600V)  || \
-                                                         ((voltage) == CY_SYSPM_HVLDO_VOLTAGE_2_700V) || \
-                                                         ((voltage) == CY_SYSPM_HVLDO_VOLTAGE_2_800V)  || \
-                                                         ((voltage) == CY_SYSPM_HVLDO_VOLTAGE_2_900V) || \
-                                                         ((voltage) == CY_SYSPM_HVLDO_VOLTAGE_3_000V)  || \
-                                                         ((voltage) == CY_SYSPM_HVLDO_VOLTAGE_3_100V) || \
-                                                         ((voltage) == CY_SYSPM_HVLDO_VOLTAGE_3_200V) || \
-                                                         ((voltage) == CY_SYSPM_HVLDO_VOLTAGE_3_300V))
+#define CY_SYSPM_IS_HVLDO_VOLTAGE_VALID(voltage)        (((uint32_t)(voltage) == (uint32_t)CY_SYSPM_HVLDO_VOLTAGE_1_800V) || \
+                                                         ((uint32_t)(voltage) == (uint32_t)CY_SYSPM_HVLDO_VOLTAGE_1_900V)  || \
+                                                         ((uint32_t)(voltage) == (uint32_t)CY_SYSPM_HVLDO_VOLTAGE_2_000V) || \
+                                                         ((uint32_t)(voltage) == (uint32_t)CY_SYSPM_HVLDO_VOLTAGE_2_100V) || \
+                                                         ((uint32_t)(voltage) == (uint32_t)CY_SYSPM_HVLDO_VOLTAGE_2_200V)  || \
+                                                         ((uint32_t)(voltage) == (uint32_t)CY_SYSPM_HVLDO_VOLTAGE_2_300V) || \
+                                                         ((uint32_t)(voltage) == (uint32_t)CY_SYSPM_HVLDO_VOLTAGE_2_400V)  || \
+                                                         ((uint32_t)(voltage) == (uint32_t)CY_SYSPM_HVLDO_VOLTAGE_2_500V) || \
+                                                         ((uint32_t)(voltage) == (uint32_t)CY_SYSPM_HVLDO_VOLTAGE_2_600V)  || \
+                                                         ((uint32_t)(voltage) == (uint32_t)CY_SYSPM_HVLDO_VOLTAGE_2_700V) || \
+                                                         ((uint32_t)(voltage) == (uint32_t)CY_SYSPM_HVLDO_VOLTAGE_2_800V)  || \
+                                                         ((uint32_t)(voltage) == (uint32_t)CY_SYSPM_HVLDO_VOLTAGE_2_900V) || \
+                                                         ((uint32_t)(voltage) == (uint32_t)CY_SYSPM_HVLDO_VOLTAGE_3_000V)  || \
+                                                         ((uint32_t)(voltage) == (uint32_t)CY_SYSPM_HVLDO_VOLTAGE_3_100V) || \
+                                                         ((uint32_t)(voltage) == (uint32_t)CY_SYSPM_HVLDO_VOLTAGE_3_200V) || \
+                                                         ((uint32_t)(voltage) == (uint32_t)CY_SYSPM_HVLDO_VOLTAGE_3_300V))
 
 /* Macro to validate if the SDR number in Cy_SysPm_LdoSdrConfigure() function */
 #define CY_SYSPM_IS_SDR_NUM_VALID(num)    (((num) == CY_SYSPM_SDR_0)     || \
@@ -1098,7 +1098,7 @@ extern "C" {
 
 #if defined (CY_IP_MXS40SSRSS) || defined (CY_IP_MXS22SRSS) || defined (CY_DOXYGEN)
 
-#if (CY_IP_MXS22SRSS_VERSION == 2UL) && (CY_IP_MXS22SRSS_VERSION_MINOR == 1UL) && defined (CY_DEVICE_PSB3)
+#if defined (CY_IP_MXS22SRSS) && (CY_IP_MXS22SRSS_VERSION == 2UL) && (CY_IP_MXS22SRSS_VERSION_MINOR == 1UL) && defined (CY_DEVICE_PSB3)
 
 /**
 * The internal define of the first wake-up pin value
@@ -1176,7 +1176,7 @@ extern "C" {
 #define CY_SYSPM_HIB_WAKEUP_BTSS_POLARITY_HIGH_MASK    \
                                   (_VAL2FLD(PWRCTL_MAIN_HV_HIBERNATE_PWR_HIB_WAKE_CTL2_HIB_WAKE_SRC, CY_SYSPM_HIB_WAKEUP_BTSS_POS))
 
-#elif (CY_IP_MXS22SRSS_VERSION == 2UL)
+#elif defined (CY_IP_MXS22SRSS) && (CY_IP_MXS22SRSS_VERSION == 2UL)
 /**
 * The internal define of the first LPComparator value
 * used in the Cy_SysPm_SetHibernateWakeupSource() function
@@ -1285,20 +1285,20 @@ extern "C" {
 #endif /*(CY_IP_MXS40SSRSS) || defined (CY_IP_MXS22SRSS)*/
 
 #if defined (CY_IP_MXS22SRSS) && (CY_IP_MXS22SRSS_VERSION == 2UL) && (CY_IP_MXS22SRSS_VERSION_MINOR >= 1UL)
-#define CY_SYSPM_HIB_WAKEUP_SOURCE_MASK    (CY_SYSPM_HIBERNATE_PIN0_LOW    | CY_SYSPM_HIBERNATE_PIN0_HIGH |\
-                                            CY_SYSPM_HIBERNATE_PIN1_LOW    | CY_SYSPM_HIBERNATE_PIN1_HIGH |\
-                                            CY_SYSPM_HIBERNATE_PIN2_LOW    | CY_SYSPM_HIBERNATE_PIN2_HIGH |\
-                                            CY_SYSPM_HIBERNATE_PIN3_LOW    | CY_SYSPM_HIBERNATE_PIN3_HIGH |\
-                                            CY_SYSPM_HIBERNATE_BTSS_LOW    | CY_SYSPM_HIBERNATE_BTSS_HIGH |\
-                                            CY_SYSPM_HIBERNATE_WDT0        | CY_SYSPM_HIBERNATE_WDT1 | \
-                                            CY_SYSPM_HIBERNATE_RTC_ALARM )
+#define CY_SYSPM_HIB_WAKEUP_SOURCE_MASK    ((uint32_t)CY_SYSPM_HIBERNATE_PIN0_LOW    | (uint32_t)CY_SYSPM_HIBERNATE_PIN0_HIGH |\
+                                            (uint32_t)CY_SYSPM_HIBERNATE_PIN1_LOW    | (uint32_t)CY_SYSPM_HIBERNATE_PIN1_HIGH |\
+                                            (uint32_t)CY_SYSPM_HIBERNATE_PIN2_LOW    | (uint32_t)CY_SYSPM_HIBERNATE_PIN2_HIGH |\
+                                            (uint32_t)CY_SYSPM_HIBERNATE_PIN3_LOW    | (uint32_t)CY_SYSPM_HIBERNATE_PIN3_HIGH |\
+                                            (uint32_t)CY_SYSPM_HIBERNATE_BTSS_LOW    | (uint32_t)CY_SYSPM_HIBERNATE_BTSS_HIGH |\
+                                            (uint32_t)CY_SYSPM_HIBERNATE_WDT0        | (uint32_t)CY_SYSPM_HIBERNATE_WDT1 | \
+                                            (uint32_t)CY_SYSPM_HIBERNATE_RTC_ALARM )
 #else
 /* Internal macro of all possible wakeup sources from hibernate power mode */
-#define CY_SYSPM_HIB_WAKEUP_SOURCE_MASK    (CY_SYSPM_HIBERNATE_LPCOMP0_LOW | CY_SYSPM_HIBERNATE_LPCOMP0_HIGH |\
-                                            CY_SYSPM_HIBERNATE_LPCOMP1_LOW | CY_SYSPM_HIBERNATE_LPCOMP1_HIGH |\
-                                            CY_SYSPM_HIBERNATE_RTC_ALARM   | CY_SYSPM_HIBERNATE_WDT |\
-                                            CY_SYSPM_HIBERNATE_PIN0_LOW    | CY_SYSPM_HIBERNATE_PIN0_HIGH |\
-                                            CY_SYSPM_HIBERNATE_PIN1_LOW    | CY_SYSPM_HIBERNATE_PIN1_HIGH)
+#define CY_SYSPM_HIB_WAKEUP_SOURCE_MASK    ((uint32_t)CY_SYSPM_HIBERNATE_LPCOMP0_LOW | (uint32_t)CY_SYSPM_HIBERNATE_LPCOMP0_HIGH |\
+                                            (uint32_t)CY_SYSPM_HIBERNATE_LPCOMP1_LOW | (uint32_t)CY_SYSPM_HIBERNATE_LPCOMP1_HIGH |\
+                                            (uint32_t)CY_SYSPM_HIBERNATE_RTC_ALARM   | (uint32_t)CY_SYSPM_HIBERNATE_WDT |\
+                                            (uint32_t)CY_SYSPM_HIBERNATE_PIN0_LOW    | (uint32_t)CY_SYSPM_HIBERNATE_PIN0_HIGH |\
+                                            (uint32_t)CY_SYSPM_HIBERNATE_PIN1_LOW    | (uint32_t)CY_SYSPM_HIBERNATE_PIN1_HIGH)
 #endif
 
 
@@ -1476,31 +1476,31 @@ typedef enum
     CY_SYSPM_HIBERNATE_LPCOMP0_LOW  = 0x1U,
 
     /** Wake on a high logic level for the LPComp0. */
-    CY_SYSPM_HIBERNATE_LPCOMP0_HIGH = (0x1U << 1),
+    CY_SYSPM_HIBERNATE_LPCOMP0_HIGH = (0x1U << 1U),
 
     /** Wake on a low logic level for the LPComp1. */
-    CY_SYSPM_HIBERNATE_LPCOMP1_LOW  = (0x1U << 2),
+    CY_SYSPM_HIBERNATE_LPCOMP1_LOW  = (0x1U << 2U),
 
     /** Wake on a high logic level for the LPComp1. */
-    CY_SYSPM_HIBERNATE_LPCOMP1_HIGH = (0x1U << 3),
+    CY_SYSPM_HIBERNATE_LPCOMP1_HIGH = (0x1U << 3U),
 
     /** Configure the RTC alarm as wakeup source. */
-    CY_SYSPM_HIBERNATE_RTC_ALARM    = (0x1U << 4),
+    CY_SYSPM_HIBERNATE_RTC_ALARM    = (0x1U << 4U),
 
     /** Configure the WDT interrupt as wakeup source. */
-    CY_SYSPM_HIBERNATE_WDT          = (0x1U << 5),
+    CY_SYSPM_HIBERNATE_WDT          = (0x1U << 5U),
 
     /** Configure a low logic level for the first wakeup-pin. See device datasheet for specific pin. */
-    CY_SYSPM_HIBERNATE_PIN0_LOW     = (0x1U << 6),
+    CY_SYSPM_HIBERNATE_PIN0_LOW     = (0x1U << 6U),
 
     /** Configure a high logic level for the first wakeup-pin. See device datasheet for specific pin.*/
-    CY_SYSPM_HIBERNATE_PIN0_HIGH    = (0x1U << 7),
+    CY_SYSPM_HIBERNATE_PIN0_HIGH    = (0x1U << 7U),
 
     /** Configure a low logic level for the second wakeup-pin. See device datasheet for specific pin.*/
-    CY_SYSPM_HIBERNATE_PIN1_LOW     = (0x1U << 8),
+    CY_SYSPM_HIBERNATE_PIN1_LOW     = (0x1U << 8U),
 
     /** Configure a high logic level for the second wakeup-pin. See device datasheet for specific pin.*/
-    CY_SYSPM_HIBERNATE_PIN1_HIGH    = (0x1U << 9)
+    CY_SYSPM_HIBERNATE_PIN1_HIGH    = (0x1U << 9U)
 } cy_en_syspm_hibernate_wakeup_source_t;
 #endif
 #endif
@@ -2484,6 +2484,17 @@ bool Cy_SysPm_IsSystemLpActiveEnabled(void);
 #if defined (CY_IP_MXS40SSRSS) || defined (CY_DOXYGEN)
 void Cy_SysPm_StoreDSContext_Wfi(void);
 #endif
+
+/*******************************************************************************
+* Function Name: Cy_SysPm_DeepSleepWfi
+****************************************************************************//**
+*
+* Allow users to implement any RRAM macro restore required after waking from
+* DeepSleep, It is defined weak to allow callers override the default
+* PDL implementation.
+*
+*******************************************************************************/
+
 
 #if defined (CY_IP_MXS40SSRSS) || defined (CY_IP_MXS22SRSS) || defined (CY_DOXYGEN)
 
@@ -4341,7 +4352,7 @@ bool Cy_SysPm_IsSystemUlp(void);
 * \snippet syspm/snippet/main.c snippet_Cy_SysPm_IsSystemLp
 *
 *******************************************************************************/
-#if !((CY_IP_MXS22SRSS_VERSION == 2) && (CY_IP_MXS22SRSS_VERSION_MINOR == 2))
+#if !(defined (CY_IP_MXS22SRSS) && (CY_IP_MXS22SRSS_VERSION == 2) && (CY_IP_MXS22SRSS_VERSION_MINOR == 2))
 bool Cy_SysPm_IsSystemLp(void);
 #endif
 #endif

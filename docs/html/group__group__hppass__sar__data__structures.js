@@ -48,7 +48,6 @@ var group__group__hppass__sar__data__structures =
       [ "dirSampEnMsk", "group__group__hppass__sar__data__structures.html#aa9504c4fcaa806b642f547bc00103ea3", null ],
       [ "muxSampEnMsk", "group__group__hppass__sar__data__structures.html#a2341448f25d728c7d84254b9613abddc", null ],
       [ "holdCount", "group__group__hppass__sar__data__structures.html#aadb0b61fde1e7e67a3c66bd89562b0a9", null ],
-      [ "dirSampGain", "group__group__hppass__sar__data__structures.html#a24e42ed4b3bee5deef9aab9e01f576f9", null ],
       [ "muxSampGain", "group__group__hppass__sar__data__structures.html#ae740cdda5f34f3c13263cf120c737a0c", null ],
       [ "sampTime", "group__group__hppass__sar__data__structures.html#ad1fbfb3380623a4fd0ec5acaad02f9cb", null ],
       [ "chan", "group__group__hppass__sar__data__structures.html#a6b3ad634eab739d024cf38df40c3ecdb", null ],

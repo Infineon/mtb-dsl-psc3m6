@@ -3004,7 +3004,7 @@ cy_en_sysclk_status_t Cy_SysClk_PeriGroupSetDivider(uint32_t groupNum, uint32_t 
     uint32_t groupNumMsked = (uint8_t)(groupNum & CY_SYSCLK_PERI_GR_NUM_Msk);
 
     CY_ASSERT_L1(instNum < PERI_INSTANCE_COUNT);
-    CY_ASSERT_L1(groupNumMsked < CY_PERI_GROUP_NR);
+    CY_ASSERT_L1(groupNumMsked < (uint32_t)CY_PERI_GROUP_NR);
 
     #if !defined(COMPONENT_SECURE_DEVICE) && defined(CY_PDL_SYSCLK_ENABLE_SRF_INTEG) && \
         (defined(_CY_PDL_SYSCLK_PPC_SECURED_PERI_GR_GROUP) && (_CY_PDL_SYSCLK_PPC_SECURED_PERI_GR_GROUP))
@@ -3068,7 +3068,7 @@ uint32_t Cy_SysClk_PeriGroupGetDivider(uint32_t groupNum)
     CY_ASSERT_L1(instNum < PERI_INSTANCE_COUNT);
 
     uint32_t groupNumMsked = (uint8_t)(groupNum & CY_SYSCLK_PERI_GR_NUM_Msk);
-    CY_ASSERT_L1(groupNumMsked < CY_PERI_GROUP_NR);
+    CY_ASSERT_L1(groupNumMsked < (uint32_t)CY_PERI_GROUP_NR);
 #if !defined(COMPONENT_SECURE_DEVICE) && defined(CY_PDL_SYSCLK_ENABLE_SRF_INTEG) && \
     (defined(_CY_PDL_SYSCLK_PPC_SECURED_PERI_GR_GROUP) && (_CY_PDL_SYSCLK_PPC_SECURED_PERI_GR_GROUP))
     if((instNum == 0 && mtb_pdl_sysclk_peri0_group_srf_secured[groupNumMsked]) || (instNum == 1 && mtb_pdl_sysclk_peri1_group_srf_secured[groupNumMsked]))
@@ -3123,7 +3123,7 @@ cy_en_sysclk_status_t Cy_SysClk_PeriGroupSetSlaveCtl(uint32_t groupNum, cy_en_pe
     groupNum = (uint8_t)(groupNum & CY_SYSCLK_PERI_GR_NUM_Msk);
 
     CY_ASSERT_L1(instNum < PERI_INSTANCE_COUNT);
-    CY_ASSERT_L1(groupNum  < CY_PERI_GROUP_NR);
+    CY_ASSERT_L1(groupNum  < (uint32_t)CY_PERI_GROUP_NR);
     CY_ASSERT_L1(CY_SYSCLK_IS_SL_CTL_NUM_VALID(slaveCtl));
 
     switch(slaveCtl)
@@ -3159,7 +3159,7 @@ uint32_t Cy_SysClk_PeriGroupGetSlaveCtl(uint32_t groupNum, cy_en_peri_grp_sl_ctl
     groupNum = (uint8_t)(groupNum & CY_SYSCLK_PERI_GR_NUM_Msk);
 
     CY_ASSERT_L1(instNum < PERI_INSTANCE_COUNT);
-    CY_ASSERT_L1(groupNum < CY_PERI_GROUP_NR);
+    CY_ASSERT_L1(groupNum < (uint32_t)CY_PERI_GROUP_NR);
     CY_ASSERT_L1(CY_SYSCLK_IS_SL_CTL_NUM_VALID(slaveCtl));
 
     switch(slaveCtl)
@@ -3192,7 +3192,7 @@ bool Cy_SysClk_IsPeriGroupSlaveCtlSet(uint32_t groupNum,cy_en_peri_grp_sl_ctl_nu
 
 
     CY_ASSERT_L1(instNum < PERI_INSTANCE_COUNT);
-    CY_ASSERT_L1(groupNum < CY_PERI_GROUP_NR);
+    CY_ASSERT_L1(groupNum < (uint32_t)CY_PERI_GROUP_NR);
     CY_ASSERT_L1(CY_SYSCLK_IS_SL_CTL_NUM_VALID(slaveCtl));
 
     switch(slaveCtl)
@@ -3229,7 +3229,7 @@ bool Cy_SysClk_IsPeriGroupSlaveCtlSet(uint32_t groupNum,cy_en_peri_grp_sl_ctl_nu
 void Cy_SysClk_PeriGroupSlaveInit(uint32_t periNum, uint32_t groupNum, uint32_t slaveNum, uint32_t clkHfNum)
 {
     CY_ASSERT_L1(periNum < PERI_INSTANCE_COUNT);
-    CY_ASSERT_L1(groupNum  < CY_PERI_GROUP_NR);
+    CY_ASSERT_L1(groupNum  < (uint32_t)CY_PERI_GROUP_NR);
     CY_ASSERT_L1(clkHfNum < CY_SRSS_NUM_HFROOT);
     CY_ASSERT_L1(slaveNum < 32U);
 
@@ -3298,7 +3298,7 @@ void Cy_SysClk_PeriGroupSlaveInit(uint32_t periNum, uint32_t groupNum, uint32_t 
 void Cy_SysClk_PeriGroupSlaveDeinit(uint32_t periNum, uint32_t groupNum, uint32_t slaveNum)
 {
     CY_ASSERT_L1(periNum < PERI_INSTANCE_COUNT);
-    CY_ASSERT_L1(groupNum  < CY_PERI_GROUP_NR);
+    CY_ASSERT_L1(groupNum  < (uint32_t)CY_PERI_GROUP_NR);
     CY_ASSERT_L1(slaveNum < 32U);
 
     /* Release reset for the IP */
@@ -3308,7 +3308,7 @@ void Cy_SysClk_PeriGroupSlaveDeinit(uint32_t periNum, uint32_t groupNum, uint32_
 bool Cy_SysClk_IsPeriGroupSlaveEnabled(uint32_t periNum, uint32_t groupNum, uint32_t slaveNum)
 {
     CY_ASSERT_L1(periNum < PERI_INSTANCE_COUNT);
-    CY_ASSERT_L1(groupNum  < CY_PERI_GROUP_NR);
+    CY_ASSERT_L1(groupNum  < (uint32_t)CY_PERI_GROUP_NR);
     CY_ASSERT_L1(slaveNum < 32U);
 
     return (((PERI_GR_SL_CTL(periNum, groupNum) & (0x1UL << slaveNum)) != 0U) ? true : false);
@@ -3746,7 +3746,7 @@ void Cy_SysClk_ClkHfEnableDividerWithMask(uint32_t clkHfMask, cy_en_clkhf_divide
                 /* disable/disable root selection and enable clock path */
                 (void)Cy_SysClk_ClkHfSetDivider(clkHf, divider);
             }
-            clkHfMask = clkHfMask >> 1;
+            clkHfMask = clkHfMask >> 1U;
             clkHf++;
         }
     }
@@ -3765,7 +3765,7 @@ void Cy_SysClk_ClkHfEnableDirectMuxWithMask(uint32_t clkHfMask, bool enable)
         /* disable/disable root selection and enable clock path */
         (void)Cy_SysClk_ClkHfDirectSel(clkHf, enable);
       }
-      clkHfMask = clkHfMask >> 1;
+      clkHfMask = clkHfMask >> 1U;
       clkHf++;
     }
   }
@@ -6154,9 +6154,9 @@ uint32_t Cy_SysClk_FllGetFrequency(void)
 #elif defined (CY_IP_MXS22SRSS) && CY_IP_MXS22SRSS_VERSION_MINOR == (1u)
 #define CY_SYSCLK_DPLL_LP_CONFIG3_SSCG_DEPTH         (0x00UL)
 #define CY_SYSCLK_DPLL_LP_CONFIG3_SSCG_RATE          (0x00UL)
-#define CY_SYSCLK_DPLL_LP_CONFIG3_SSCG_DITHER_EN     (0x00UL)
-#define CY_SYSCLK_DPLL_LP_CONFIG3_SSCG_MODE          (0x00UL)
-#define CY_SYSCLK_DPLL_LP_CONFIG3_SSCG_EN            (0x00UL)
+#define CY_SYSCLK_DPLL_LP_CONFIG3_SSCG_DITHER_EN     (false)
+#define CY_SYSCLK_DPLL_LP_CONFIG3_SSCG_MODE          (false)
+#define CY_SYSCLK_DPLL_LP_CONFIG3_SSCG_EN            (false)
 #define CY_SYSCLK_DPLL_LP_CONFIG4_DCO_CODE           (0x0FUL)
 #define CY_SYSCLK_DPLL_LP_CONFIG4_PLL_TG             (0x00UL)
 #define CY_SYSCLK_DPLL_LP_CONFIG5_KI_INT             (0x28UL)
@@ -6174,14 +6174,14 @@ uint32_t Cy_SysClk_FllGetFrequency(void)
 #else
 #define CY_SYSCLK_DPLL_LP_CONFIG3_SSCG_DEPTH         (0x00UL)
 #define CY_SYSCLK_DPLL_LP_CONFIG3_SSCG_RATE          (0x00UL)
-#define CY_SYSCLK_DPLL_LP_CONFIG3_SSCG_DITHER_EN     (0x00UL)
-#define CY_SYSCLK_DPLL_LP_CONFIG3_SSCG_MODE          (0x00UL)
-#define CY_SYSCLK_DPLL_LP_CONFIG3_SSCG_EN            (0x00UL)
+#define CY_SYSCLK_DPLL_LP_CONFIG3_SSCG_DITHER_EN     (false)
+#define CY_SYSCLK_DPLL_LP_CONFIG3_SSCG_MODE          (false)
+#define CY_SYSCLK_DPLL_LP_CONFIG3_SSCG_EN            (false)
 #define CY_SYSCLK_DPLL_LP_CONFIG4_DCO_CODE           (0x00UL)
 #define CY_SYSCLK_DPLL_LP_CONFIG4_ACC_MODE           (0x01UL)
 #define CY_SYSCLK_DPLL_LP_CONFIG4_TDC_MODE           (0x01UL)
 #define CY_SYSCLK_DPLL_LP_CONFIG4_PLL_TG             (0x00UL)
-#define CY_SYSCLK_DPLL_LP_CONFIG4_ACC_CNT_LOCK       (0x00UL)
+#define CY_SYSCLK_DPLL_LP_CONFIG4_ACC_CNT_LOCK       (false)
 #define CY_SYSCLK_DPLL_LP_CONFIG5_KI_INT             (0x24UL)
 #define CY_SYSCLK_DPLL_LP_CONFIG5_KP_INT             (0x1CUL)
 #define CY_SYSCLK_DPLL_LP_CONFIG5_KI_ACC_INT         (0x23UL)
@@ -6937,11 +6937,15 @@ cy_en_sysclk_status_t Cy_SysClk_DpllLpConfigure(uint32_t pllNum, const cy_stc_pl
                as close as possible to the desired output frequency. */
             uint32_t p, q, out;
             uint32_t foutBest = 0UL; /* to ensure at least one pass through the for loops below */
+            uint32_t maxOutputDivSearch = CY_SYSCLK_DPLL_LP_MAX_OUTPUT_DIV;
 
         #if (defined (CY_IP_MXS40SSRSS) && (CY_MXS40SSRSS_VER_1_2 > 0UL))
             /* Modify automatic DPLL settings to generate 2x target clock internally and use 2x
                output divider to provide a 50/50 duty cycle clock. */
             uint32_t outputFrequency = config->outputFreq * 2UL;
+            /* The internal 2x duty-cycle adjustment consumes a factor of 2 in the output
+               divider, so limit the auto-search range to keep the programmed value valid. */
+            maxOutputDivSearch /= 2UL;
         #else
             uint32_t outputFrequency = config->outputFreq;
         #endif /* (defined (CY_IP_MXS40SSRSS) && (CY_MXS40SSRSS_VER_1_2 > 0UL)) */
@@ -6959,7 +6963,7 @@ cy_en_sysclk_status_t Cy_SysClk_DpllLpConfigure(uint32_t pllNum, const cy_stc_pl
                     if (((CY_SYSCLK_DPLL_LP_MIN_FDCO <= fdco) && (fdco <= CY_SYSCLK_DPLL_LP_MAX_FDCO)) && ((CY_SYSCLK_DPLL_LP_MIN_PDF <= pdf) && (pdf <= CY_SYSCLK_DPLL_LP_MAX_PDF)))
                     {
                         /* OUTPUT_DIV selection */
-                        for (out = CY_SYSCLK_DPLL_LP_MIN_OUTPUT_DIV; out <= CY_SYSCLK_DPLL_LP_MAX_OUTPUT_DIV; out++)
+                        for (out = CY_SYSCLK_DPLL_LP_MIN_OUTPUT_DIV; out <= maxOutputDivSearch; out++)
                         {
                             uint64_t tempVco = ((uint64_t)outputFrequency) * ((uint64_t)out);
                             uint64_t tempFeedBackDivLeftShifted = ((tempVco << (uint64_t)SRSS_DPLL_LP_FRAC_BIT_COUNT) * (uint64_t)q) / (uint64_t)config->inputFreq;
@@ -7921,7 +7925,7 @@ uint32_t Cy_SysClk_DpllHpGetFrequency(uint32_t pllNum)
         if(0U == nDivFract)
         {
             CY_MISRA_DEVIATE_LINE('MISRA C-2012 Rule 10.3','unsigned 64-bit int" to different or narrower essential type "unsigned 32-bit int');
-            freq = (uint32_t)((uint64_t)freq * ((uint64_t)nDiv)) / (((uint64_t)pDiv) * ((uint64_t)kDiv));
+            freq = (uint32_t)((uint32_t)((uint64_t)freq * ((uint64_t)nDiv)) / (((uint64_t)pDiv) * ((uint64_t)kDiv)));
         }
         else
         {
@@ -8471,7 +8475,7 @@ cy_en_sysclk_status_t Cy_SysClk_StartClkMeasurementCounters(cy_en_meas_clks_t cl
             }
             else
             { /* PATH or CLKHF */
-                clkOutputFastVal |= _VAL2FLD(SRSS_CLK_OUTPUT_FAST_FAST_SEL0, (((uint32_t)clock1 >> 8) & 0xFUL) /*use enum bits [11:8]*/);
+                clkOutputFastVal |= _VAL2FLD(SRSS_CLK_OUTPUT_FAST_FAST_SEL0, (((uint32_t)clock1 >> 8U) & 0xFUL) /*use enum bits [11:8]*/);
                 clkOutputFastMask |= SRSS_CLK_OUTPUT_FAST_FAST_SEL0_Msk;
 
                 if (clock1 < CY_SYSCLK_MEAS_CLK_CLKHFS)
@@ -8504,7 +8508,7 @@ cy_en_sysclk_status_t Cy_SysClk_StartClkMeasurementCounters(cy_en_meas_clks_t cl
             }
             else
             { /* PATH or CLKHF */
-                clkOutputFastVal |= _VAL2FLD(SRSS_CLK_OUTPUT_FAST_FAST_SEL1, (((uint32_t)clock2 >> 8) & 0xFUL) /*use enum bits [11:8]*/);
+                clkOutputFastVal |= _VAL2FLD(SRSS_CLK_OUTPUT_FAST_FAST_SEL1, (((uint32_t)clock2 >> 8U) & 0xFUL) /*use enum bits [11:8]*/);
                 clkOutputFastMask |= SRSS_CLK_OUTPUT_FAST_FAST_SEL1_Msk;
 
                 if (clock2 < CY_SYSCLK_MEAS_CLK_CLKHFS)
@@ -8810,6 +8814,10 @@ uint32_t Cy_Sysclk_PeriPclkGetClkHfNum(uint32_t ipBlock)
         return peri1GrpToHfArray[grpNum];
     }
 #else
+    if (grpNum >= (uint32_t)(sizeof(peri0GrpToHfArray) / sizeof(peri0GrpToHfArray[0])))
+    {
+        return CY_SYSCLK_INVALID_HF_NUM;
+    }
     return peri0GrpToHfArray[grpNum];
 #endif
 #endif

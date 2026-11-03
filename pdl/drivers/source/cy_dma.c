@@ -223,7 +223,7 @@ cy_en_dma_status_t Cy_DMA_Descriptor_Init(cy_stc_dma_descriptor_t * descriptor, 
 *******************************************************************************/
 void Cy_DMA_Descriptor_DeInit(cy_stc_dma_descriptor_t * descriptor)
 {
-    CY_ASSERT_L1(descriptor);
+    CY_ASSERT_L1(NULL != descriptor);
 
     descriptor->ctl = 0UL;
     descriptor->src = 0UL;
@@ -335,7 +335,7 @@ void Cy_DMA_Channel_DeInit(DW_Type * base, uint32_t channel)
 *******************************************************************************/
 void Cy_DMA_Descriptor_SetNextDescriptor(cy_stc_dma_descriptor_t * descriptor, cy_stc_dma_descriptor_t const * nextDescriptor)
 {
-    CY_ASSERT_L1(descriptor);
+    CY_ASSERT_L1(NULL != descriptor);
     cy_en_dma_descriptor_type_t transferType = (cy_en_dma_descriptor_type_t) _FLD2VAL(CY_DMA_CTL_TYPE, descriptor->ctl);
 
     if (transferType == CY_DMA_SINGLE_TRANSFER)
@@ -382,7 +382,7 @@ void Cy_DMA_Descriptor_SetNextDescriptor(cy_stc_dma_descriptor_t * descriptor, c
 cy_stc_dma_descriptor_t * Cy_DMA_Descriptor_GetNextDescriptor(cy_stc_dma_descriptor_t const * descriptor)
 {
     cy_stc_dma_descriptor_t * retVal = NULL;
-    CY_ASSERT_L1(descriptor);
+    CY_ASSERT_L1(NULL != descriptor);
     cy_en_dma_descriptor_type_t transferType = (cy_en_dma_descriptor_type_t) _FLD2VAL(CY_DMA_CTL_TYPE, descriptor->ctl);
 
     if (transferType == CY_DMA_SINGLE_TRANSFER)
@@ -435,7 +435,7 @@ cy_stc_dma_descriptor_t * Cy_DMA_Descriptor_GetNextDescriptor(cy_stc_dma_descrip
 void Cy_DMA_Descriptor_SetDescriptorType(cy_stc_dma_descriptor_t * descriptor, cy_en_dma_descriptor_type_t descriptorType)
 {
     CY_ASSERT_L3(CY_DMA_IS_TYPE_VALID(descriptorType));
-    CY_ASSERT_L1(descriptor);
+    CY_ASSERT_L1(NULL != descriptor);
     CY_MISRA_DEVIATE_LINE('MISRA C-2012 Rule 14.3','CY_DW_CRC is available for all PSC devices.');
     if ((CY_DMA_CRC_TRANSFER != descriptorType) || (CY_DW_CRC == 1UL))
     {

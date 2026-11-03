@@ -128,7 +128,7 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>Cy_SysPm_StoreDSConte
 <tr class="memdesc:ga52a28b719c2eb4486a6444eb3932fcae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allow users to implement any context store required before entering deep sleep in RTOS based builds, It is defined weak to allow callers override the default PDL implementation. <br /></td></tr>
 <tr class="separator:ga52a28b719c2eb4486a6444eb3932fcae"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:gaaff87adb57f74191a344e996517bd74b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__group__syspm__data__enumerates.html#ga601b1cb722cb091133caf33d8ab235ca">cy_en_syspm_status_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__group__syspm__functions__power.html#gaaff87adb57f74191a344e996517bd74b">Cy_SysPm_SetDeepSleepMode</a> (<a class="el" href="group__group__syspm__data__enumerates.html#gaeaedd0dc630a29f06d1ad3a5fbf77894">cy_en_syspm_deep_sleep_mode_t</a> deepSleepMode)</td></tr>
-<tr class="memdesc:gaaff87adb57f74191a344e996517bd74b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the deepsleep mode - deepsleep or deepsleep-ram or deepsleep-off.  <br /></td></tr>
+<tr class="memdesc:gaaff87adb57f74191a344e996517bd74b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allow users to implement any RRAM macro restore required after waking from DeepSleep, It is defined weak to allow callers override the default PDL implementation.  <br /></td></tr>
 <tr class="separator:gaaff87adb57f74191a344e996517bd74b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:gac80d11f681b462a49a88e3fb90cbfb9a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__group__syspm__data__enumerates.html#gaeaedd0dc630a29f06d1ad3a5fbf77894">cy_en_syspm_deep_sleep_mode_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__group__syspm__functions__power.html#gac80d11f681b462a49a88e3fb90cbfb9a">Cy_SysPm_GetDeepSleepMode</a> (void)</td></tr>
 <tr class="memdesc:gac80d11f681b462a49a88e3fb90cbfb9a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the overall system's deepsleep mode - deepsleep or deepsleep-ram or deepsleep-off.  <br /></td></tr>
@@ -430,7 +430,8 @@ This API is secure aware but when running on the core without TrustZone, there w
       </table>
 </div><div class="memdoc">
 
-<p>Set the deepsleep mode - deepsleep or deepsleep-ram or deepsleep-off. </p>
+<p>Allow users to implement any RRAM macro restore required after waking from DeepSleep, It is defined weak to allow callers override the default PDL implementation. </p>
+<p>Set the deepsleep mode - deepsleep or deepsleep-ram or deepsleep-off</p>
 <dl class="section note"><dt>Note</dt><dd>If mode is set to CY_SYSPM_MODE_DEEPSLEEP_RAM &amp;&amp; Application in Flash, user needs to take care of below</dd></dl>
 <p>Two types of images need to be generated</p><ol type="1">
 <li>Flash image<ul>
@@ -910,7 +911,7 @@ It is not possible to transition directly between ULP and HP modes. The device m
 <div class="line">    }</div>
 <div class="line"> </div>
 <div class="ttc" id="agroup__group__syspm__functions__power_html_ga3bde7056544d0ada3da80a0f58fefab9"><div class="ttname"><a href="group__group__syspm__functions__power.html#ga3bde7056544d0ada3da80a0f58fefab9">Cy_SysPm_SystemSetMinRegulatorCurrent</a></div><div class="ttdeci">cy_en_syspm_status_t Cy_SysPm_SystemSetMinRegulatorCurrent(void)</div><div class="ttdoc">Sets the system into minimum core regulator current mode.</div></div>
-<div class="ttc" id="agroup__group__syspm__functions__power_html_gadf5d2956621c6ba87c0d968ed497b970"><div class="ttname"><a href="group__group__syspm__functions__power.html#gadf5d2956621c6ba87c0d968ed497b970">Cy_SysPm_SystemIsMinRegulatorCurrentSet</a></div><div class="ttdeci">__STATIC_INLINE bool Cy_SysPm_SystemIsMinRegulatorCurrentSet(void)</div><div class="ttdoc">Check whether the system regulator is set to minimal current mode.</div><div class="ttdef"><b>Definition:</b> cy_syspm.h:3547</div></div>
+<div class="ttc" id="agroup__group__syspm__functions__power_html_gadf5d2956621c6ba87c0d968ed497b970"><div class="ttname"><a href="group__group__syspm__functions__power.html#gadf5d2956621c6ba87c0d968ed497b970">Cy_SysPm_SystemIsMinRegulatorCurrentSet</a></div><div class="ttdeci">__STATIC_INLINE bool Cy_SysPm_SystemIsMinRegulatorCurrentSet(void)</div><div class="ttdoc">Check whether the system regulator is set to minimal current mode.</div><div class="ttdef"><b>Definition:</b> cy_syspm.h:3558</div></div>
 </div><!-- fragment --> </dd></dl>
 
 </div>
@@ -1013,7 +1014,7 @@ It is not possible to transition directly between ULP and HP modes. The device m
 <div class="line"><span class="comment">    *  Call Cy_SysPm_CpuSleepOnExit(false) in the interrupt handler</span></div>
 <div class="line"><span class="comment">    */</span></div>
 <div class="line"> </div>
-<div class="ttc" id="agroup__group__syspm__functions__power_html_ga6b4ca3217cbf3cf526398d71e413f3d3"><div class="ttname"><a href="group__group__syspm__functions__power.html#ga6b4ca3217cbf3cf526398d71e413f3d3">Cy_SysPm_CpuSleepOnExit</a></div><div class="ttdeci">__STATIC_INLINE void Cy_SysPm_CpuSleepOnExit(bool enable)</div><div class="ttdoc">This function configures the sleep-on-exit feature of the CPU.</div><div class="ttdef"><b>Definition:</b> cy_syspm.h:3493</div></div>
+<div class="ttc" id="agroup__group__syspm__functions__power_html_ga6b4ca3217cbf3cf526398d71e413f3d3"><div class="ttname"><a href="group__group__syspm__functions__power.html#ga6b4ca3217cbf3cf526398d71e413f3d3">Cy_SysPm_CpuSleepOnExit</a></div><div class="ttdeci">__STATIC_INLINE void Cy_SysPm_CpuSleepOnExit(bool enable)</div><div class="ttdoc">This function configures the sleep-on-exit feature of the CPU.</div><div class="ttdef"><b>Definition:</b> cy_syspm.h:3504</div></div>
 </div><!-- fragment --> </dd></dl>
 
 </div>
@@ -1048,7 +1049,7 @@ It is not possible to transition directly between ULP and HP modes. The device m
 <div class="line">        <a class="code hl_function" href="group__group__syspm__functions__power.html#ga177941ebfd3c4e3f6e391d303c407534">Cy_SysPm_CpuSendWakeupEvent</a>();</div>
 <div class="line">    }</div>
 <div class="line"> </div>
-<div class="ttc" id="agroup__group__syspm__functions__power_html_ga177941ebfd3c4e3f6e391d303c407534"><div class="ttname"><a href="group__group__syspm__functions__power.html#ga177941ebfd3c4e3f6e391d303c407534">Cy_SysPm_CpuSendWakeupEvent</a></div><div class="ttdeci">__STATIC_INLINE void Cy_SysPm_CpuSendWakeupEvent(void)</div><div class="ttdoc">Sends the SEV (Send Event) ARM instruction to the system.</div><div class="ttdef"><b>Definition:</b> cy_syspm.h:3527</div></div>
+<div class="ttc" id="agroup__group__syspm__functions__power_html_ga177941ebfd3c4e3f6e391d303c407534"><div class="ttname"><a href="group__group__syspm__functions__power.html#ga177941ebfd3c4e3f6e391d303c407534">Cy_SysPm_CpuSendWakeupEvent</a></div><div class="ttdeci">__STATIC_INLINE void Cy_SysPm_CpuSendWakeupEvent(void)</div><div class="ttdoc">Sends the SEV (Send Event) ARM instruction to the system.</div><div class="ttdef"><b>Definition:</b> cy_syspm.h:3538</div></div>
 </div><!-- fragment --> </dd></dl>
 
 </div>

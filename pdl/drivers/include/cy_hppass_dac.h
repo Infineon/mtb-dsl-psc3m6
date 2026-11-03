@@ -137,10 +137,16 @@
 * * Special pulse generation for hibernate/deep sleep entry
 *
 * \subsection subsection_dac_triggers Trigger Configuration
-* Both start and update triggers can be selected from TR0-TR15 or disabled:
-* * Start Trigger: Initiates DAC_MODE operation
-* * Update Trigger: Updates DAC value or advances through mode sequence
-* * Triggers must be configured in PULSE mode
+* * Start Trigger: Initiates DAC_MODE operation. Selectable from TR0-TR15, the
+*   Autonomous Controller (\ref CY_HPPASS_DAC_TRIG_AC), or disabled.
+* * Update Trigger: Updates DAC value or advances through mode sequence. Selectable
+*   from TR0-TR15, the Autonomous Controller, the DAC period divider terminal count
+*   (\ref CY_HPPASS_DAC_TRIG_PERIOD_TC), the DAC comparator output
+*   (\ref CY_HPPASS_DAC_TRIG_COMP_LVL / \ref CY_HPPASS_DAC_TRIG_COMP_LVL_INV), or disabled.
+* * Selecting \ref CY_HPPASS_DAC_TRIG_PERIOD_TC drives the update from the internal
+*   divider programmed by \ref cy_stc_hppass_dac_buf_config_t::updatePeriodInteger and
+*   \ref cy_stc_hppass_dac_buf_config_t::updatePeriodFractional.
+* * TR0-TR15 triggers must be configured in PULSE mode
 * * Maximum trigger frequency: CSG_CLOCK/2
 *
 * \subsection subsection_dac_modes Operating Modes
@@ -265,7 +271,7 @@
 * cy_stc_hppass_dac_buf_config_t slopeConfig =
 * {
 *     .startTriggerSelect = CY_HPPASS_DAC_TRIG_TR1,
-*     .updateTriggerSelect = CY_HPPASS_DAC_TRIG_TIMER,
+*     .updateTriggerSelect = CY_HPPASS_DAC_TRIG_PERIOD_TC,
 *     .mode = CY_HPPASS_DAC_BUF_MODE_SLOPE_RISING,
 *     .continuousMode = true,  // Restart at end
 *     .stepSize = 15,  // Step size = 16
@@ -303,7 +309,7 @@
 * {
 *     .mode = CY_HPPASS_DAC_BUF_MODE_FIFO,
 *     .fifoAccessMode = 0,  // Single word LSB
-*     .updateTriggerSelect = CY_HPPASS_DAC_TRIG_TIMER,
+*     .updateTriggerSelect = CY_HPPASS_DAC_TRIG_PERIOD_TC,
 *     .powerEnable = true
 * };
 *
@@ -357,7 +363,7 @@
 
 #include "cy_device.h"
 
-#if defined(CY_IP_MXS40MCPASS) && (CY_IP_MXS40MCPASS_VERSION >= 3u)
+#if defined(CY_IP_MXS40MCPASS) && ((CY_IP_MXS40MCPASS_VERSION >= 3u) && (CY_IP_MXS40MCPASS_VERSION < 4u))
 
 #include "cy_syslib.h"
 #include <stddef.h>
@@ -409,6 +415,14 @@ extern "C" {
 #define CY_HPPASS_DAC_NUM_INSTANCE             (2U)  /**< The number of DAC buffer instances available */
 #define CY_HPPASS_DAC_INDEX_VALID(dacIdx)      (CY_HPPASS_DAC_NUM_INSTANCE > (dacIdx))  /**< For validating the DAC buffer index passed */
 
+/** For validating a DAC buffer start trigger selection. The start trigger accepts
+ * Disabled, TR0-TR15 and the Autonomous Controller only. */
+#define CY_HPPASS_DAC_START_TRIG_VALID(sel)    ((uint32_t)(sel) <= (uint32_t)CY_HPPASS_DAC_TRIG_AC)
+
+/** For validating a DAC buffer update trigger selection. The update trigger additionally
+ * accepts the DAC period divider terminal count and the (inverted) comparator output. */
+#define CY_HPPASS_DAC_UPDATE_TRIG_VALID(sel)   ((uint32_t)(sel) <= (uint32_t)CY_HPPASS_DAC_TRIG_COMP_LVL_INV)
+
 /** \} group_hppass_dac_macros */
 
 
@@ -444,6 +458,10 @@ typedef enum
     CY_HPPASS_DAC_TRIG_TR13                 = 14UL, /**< MCPASS HW/FW Trigger TR13 (PULSE mode) */
     CY_HPPASS_DAC_TRIG_TR14                 = 15UL, /**< MCPASS HW/FW Trigger TR14 (PULSE mode) */
     CY_HPPASS_DAC_TRIG_TR15                 = 16UL, /**< MCPASS HW/FW Trigger TR15 (PULSE mode) */
+    CY_HPPASS_DAC_TRIG_AC                   = 17UL, /**< Autonomous Controller (valid for start and update trigger) */
+    CY_HPPASS_DAC_TRIG_PERIOD_TC            = 18UL, /**< DAC period divider terminal count (update trigger only) */
+    CY_HPPASS_DAC_TRIG_COMP_LVL             = 19UL, /**< DAC comparator output level (update trigger only) */
+    CY_HPPASS_DAC_TRIG_COMP_LVL_INV         = 20UL, /**< Inverted DAC comparator output level (update trigger only) */
 } cy_en_hppass_dac_buf_trigger_sel_t;
 
 /** DAC Buffer mode selection */
@@ -499,8 +517,8 @@ typedef struct
     uint16_t valueB;                                     /**< DAC Value B register */
 
     /* DAC_BUFFER_PERIOD */
-    uint8_t updatePeriodInteger;                         /**< Update period integer part */
-    uint8_t updatePeriodFractional;                      /**< Update period fractional part */
+    uint16_t updatePeriodInteger;                        /**< Update period integer part, 12-bit (count = 1 + value, range 1-4096) */
+    uint8_t updatePeriodFractional;                      /**< Update period fractional part, 5-bit (value/32, range 0-31) */
 
     /* DAC_BUFFER_ANA_CTRL_1 */
     bool powerEnable;                                    /**< DAC power enable */
@@ -709,6 +727,8 @@ __STATIC_INLINE cy_en_hppass_dac_status_t Cy_HPPASS_DAC_Init(uint8_t dacIdx, con
 
     CY_ASSERT_L1(CY_HPPASS_DAC_INDEX_VALID(dacIdx));
     CY_ASSERT_L1(NULL != config);
+    CY_ASSERT_L3((NULL == config) || CY_HPPASS_DAC_START_TRIG_VALID(config->startTriggerSelect));
+    CY_ASSERT_L3((NULL == config) || CY_HPPASS_DAC_UPDATE_TRIG_VALID(config->updateTriggerSelect));
     if ((NULL == config) || (!CY_HPPASS_DAC_INDEX_VALID(dacIdx)))
     {
         return CY_HPPASS_DAC_BAD_PARAM;
@@ -802,13 +822,16 @@ __STATIC_INLINE cy_en_hppass_dac_status_t Cy_HPPASS_DAC_Init(uint8_t dacIdx, con
 * DAC instance number (0-1)
 *
 * \param src_sel
-* Update trigger source selection.
+* Update trigger source selection. In addition to the TR0-TR15 triggers this may be
+* the Autonomous Controller, the DAC period divider terminal count
+* (\ref CY_HPPASS_DAC_TRIG_PERIOD_TC) or the (inverted) DAC comparator output.
 *
 *******************************************************************************/
 __STATIC_INLINE void Cy_HPPASS_DAC_UpdateTriggerSet(uint8_t dacIdx, cy_en_hppass_dac_buf_trigger_sel_t src_sel)
 {
 
     CY_ASSERT_L1(CY_HPPASS_DAC_INDEX_VALID(dacIdx));
+    CY_ASSERT_L3(CY_HPPASS_DAC_UPDATE_TRIG_VALID(src_sel));
     CY_REG32_CLR_SET(HPPASS_DAC_CFG(HPPASS_BASE, dacIdx), HPPASS_DAC_BUFFER_DAC_BUFFER_DAC_BUFFER_CFG_DAC_TR_UPDATE_SEL, src_sel);
 }
 
@@ -1273,8 +1296,8 @@ __STATIC_INLINE bool Cy_HPPASS_DAC_FIFO_IsFull(uint8_t dacIdx)
 __STATIC_INLINE void Cy_HPPASS_DAC_LutWrite(uint8_t dacIdx, uint8_t lutIdx, uint16_t data)
 {
     CY_ASSERT_L1(CY_HPPASS_DAC_INDEX_VALID(dacIdx));
-    CY_ASSERT_L1(lutIdx < 128);
-    CY_ASSERT_L1(data <= 4095);
+    CY_ASSERT_L1(lutIdx < 128U);
+    CY_ASSERT_L1(data <= 4095U);
 
     HPPASS_DAC_LUT(HPPASS_BASE, dacIdx, lutIdx) = data;
 }
@@ -1298,7 +1321,7 @@ __STATIC_INLINE void Cy_HPPASS_DAC_LutWrite(uint8_t dacIdx, uint8_t lutIdx, uint
 __STATIC_INLINE uint16_t Cy_HPPASS_DAC_LutRead(uint8_t dacIdx, uint8_t lutIdx)
 {
     CY_ASSERT_L1(CY_HPPASS_DAC_INDEX_VALID(dacIdx));
-    CY_ASSERT_L1(lutIdx < 128);
+    CY_ASSERT_L1(lutIdx < 128U);
 
     return (uint16_t)(HPPASS_DAC_LUT(HPPASS_BASE, dacIdx, lutIdx) & 0x0FFFu);
 }
@@ -1331,7 +1354,7 @@ __STATIC_INLINE void Cy_HPPASS_DAC_LutFill(uint8_t dacIdx, uint8_t startIdx, uin
 
     for (uint32_t i = 0; i < size; i++)
     {
-        CY_ASSERT_L1(buffer[i] <= 4095);
+        CY_ASSERT_L1(buffer[i] <= 4095U);
         HPPASS_DAC_LUT(HPPASS_BASE, dacIdx, startIdx + i) = buffer[i];
     }
 }
@@ -1564,7 +1587,7 @@ __STATIC_INLINE void Cy_HPPASS_DAC_DeInit(uint8_t dacIdx)
 }
 #endif
 
-#endif /* CY_IP_MXS40MCPASS && CY_IP_MXS40MCPASS_VERSION >= 3u */
+#endif /* #if defined(CY_IP_MXS40MCPASS) && ((CY_IP_MXS40MCPASS_VERSION >= 3u) && (CY_IP_MXS40MCPASS_VERSION < 4u)) */
 
 #endif /* CY_HPPASS_DAC_H */
 

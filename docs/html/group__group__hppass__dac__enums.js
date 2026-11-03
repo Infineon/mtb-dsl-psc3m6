@@ -21,7 +21,11 @@ var group__group__hppass__dac__enums =
       [ "CY_HPPASS_DAC_TRIG_TR12", "group__group__hppass__dac__enums.html#gga91a218a284cda8e4ac6fab1acdcc0e6aa9992a5c37a1d952cda0c7ded18b5d610", null ],
       [ "CY_HPPASS_DAC_TRIG_TR13", "group__group__hppass__dac__enums.html#gga91a218a284cda8e4ac6fab1acdcc0e6aa006dfc0dd2bec63d900f92a03de494f3", null ],
       [ "CY_HPPASS_DAC_TRIG_TR14", "group__group__hppass__dac__enums.html#gga91a218a284cda8e4ac6fab1acdcc0e6aa9938d7f608e85624c468110505e9a944", null ],
-      [ "CY_HPPASS_DAC_TRIG_TR15", "group__group__hppass__dac__enums.html#gga91a218a284cda8e4ac6fab1acdcc0e6aacd848266aaf5b1fcf36f6cb86d9ffd76", null ]
+      [ "CY_HPPASS_DAC_TRIG_TR15", "group__group__hppass__dac__enums.html#gga91a218a284cda8e4ac6fab1acdcc0e6aacd848266aaf5b1fcf36f6cb86d9ffd76", null ],
+      [ "CY_HPPASS_DAC_TRIG_AC", "group__group__hppass__dac__enums.html#gga91a218a284cda8e4ac6fab1acdcc0e6aaca0831d396c85744552648cd235b2f98", null ],
+      [ "CY_HPPASS_DAC_TRIG_PERIOD_TC", "group__group__hppass__dac__enums.html#gga91a218a284cda8e4ac6fab1acdcc0e6aa81a04e9262661e6bbb116e33140c0c51", null ],
+      [ "CY_HPPASS_DAC_TRIG_COMP_LVL", "group__group__hppass__dac__enums.html#gga91a218a284cda8e4ac6fab1acdcc0e6aac37772f728958ea58174e7a79986b2b4", null ],
+      [ "CY_HPPASS_DAC_TRIG_COMP_LVL_INV", "group__group__hppass__dac__enums.html#gga91a218a284cda8e4ac6fab1acdcc0e6aa5828b7d108b5060d3a52544faf5ecf65", null ]
     ] ],
     [ "cy_en_hppass_dac_buf_mode_sel_t", "group__group__hppass__dac__enums.html#gac122fdcae1f6f9c3cbd4a2e4c0b5029d", [
       [ "CY_HPPASS_DAC_BUF_MODE_BUFFERED", "group__group__hppass__dac__enums.html#ggac122fdcae1f6f9c3cbd4a2e4c0b5029daf6089df7b6c60a5dfc171294dda69c1b", null ],

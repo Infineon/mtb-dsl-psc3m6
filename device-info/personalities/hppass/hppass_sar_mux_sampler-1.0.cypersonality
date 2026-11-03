@@ -31,6 +31,7 @@
   <FittingRules>
     <MappingRules>
     <IpBlock name="mxs40mcpass" version="3" />
+    <IpBlock name="mxs40mcpass" version="4" />
     <Resource name="pass\.sar\.muxed_sampler"/>
     </MappingRules>
   </FittingRules>
@@ -42,6 +43,7 @@
   </ExposedMembers>
   <Parameters>
     <ParamBool id="debug" name="debug" group="General" default="false" visible="false" editable="false" desc="Set this to true to expose all parameters." />
+    <ParamBool id="isV4" name="isV4" group="Internal" default="`${getVersion() &gt;= 4}`" visible="`${debug}`" editable="false" desc="True for MCPASS v4, which has fixed 1x sampler gain." />
     <ParamRange id="inst" name="inst" group="Internal" default="`${getInstNumber(&quot;muxed_sampler&quot;)}`" min="0" max="3" resolution="1" visible="`${debug}`" editable="false" desc="" />
     <ParamRange id="prevInst" name="prevInst" group="Internal" default="`${inst - 1}`" min="-1" max="10" resolution="1" visible="`${debug}`" editable="false" desc="" />
     <ParamBool id="even" name="even" group="Internal" default="`${0 == (inst % 2)}`" visible="`${debug}`" editable="false" desc="" />
@@ -60,7 +62,7 @@
     <ParamString id="prevSampRsc" name="prevSampRsc" group="Internal" default="pass[0].sar[0].muxed_sampler[`${prevInst}`]" visible="`${debug}`" editable="false" desc="" />
 
     <!--General-->
-    <ParamChoice id="gain" name="Sampler Gain" group="General" default="`${prevChanDiff ? getExposedMember(prevSampRsc, &quot;gain&quot;) : CY_HPPASS_SAR_SAMP_GAIN_1}`" visible="true" editable="`${!prevChanDiff}`" desc="`${prevChanDiff ? &quot;The Gain setting for this Sampler is inherited from the previous Sampler, because the previouse Sampler's Channel is set as pseudo-differential&quot; : &quot;Sampler Gain selection&quot;}`">
+    <ParamChoice id="gain" name="Sampler Gain" group="General" default="`${prevChanDiff ? getExposedMember(prevSampRsc, &quot;gain&quot;) : CY_HPPASS_SAR_SAMP_GAIN_1}`" visible="`${!isV4}`" editable="`${!isV4 &amp;&amp; !prevChanDiff}`" desc="`${prevChanDiff ? &quot;The Gain setting for this Sampler is inherited from the previous Sampler, because the previouse Sampler's Channel is set as pseudo-differential&quot; : &quot;Sampler Gain selection&quot;}`">
         <Entry name="1"  value="CY_HPPASS_SAR_SAMP_GAIN_1"  visible="true" />
         <Entry name="3"  value="CY_HPPASS_SAR_SAMP_GAIN_3"  visible="true" />
         <Entry name="6"  value="CY_HPPASS_SAR_SAMP_GAIN_6"  visible="true" />

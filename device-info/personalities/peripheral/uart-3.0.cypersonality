@@ -243,31 +243,25 @@
     <ParamSignal port="clock[0]" name="Clock" group="Connections" visible="`${hasVisibleOption(&quot;clock[0]&quot;)}`" desc="Clock that operates this block." canBeEmpty="false" >
       <Constraint type="ACCEPT" targetLocation="peri\[\d+\](\.group\[\d+\])?\.div_8.*" valid="`${useUartDiv8}`" >
         <Parameter id="intDivider" severity="ERROR" reason="Clock frequency does not match desired `${uartClkHz / 1000.0}` kHz.">
-          <Fixed
-            value="`${((getExposedMember(&quot;REF_LOCATION&quot;, &quot;frequency&quot;) * getExposedMember(&quot;REF_LOCATION&quot;, &quot;divider&quot;) / uartClkHz) - floor(getExposedMember(&quot;REF_LOCATION&quot;, &quot;frequency&quot;) * getExposedMember(&quot;REF_LOCATION&quot;, &quot;divider&quot;) / uartClkHz) >= 0.5) ? ceil(getExposedMember(&quot;REF_LOCATION&quot;, &quot;frequency&quot;) * getExposedMember(&quot;REF_LOCATION&quot;, &quot;divider&quot;) / uartClkHz) : floor(getExposedMember(&quot;REF_LOCATION&quot;, &quot;frequency&quot;) * getExposedMember(&quot;REF_LOCATION&quot;, &quot;divider&quot;) / uartClkHz)}`" />
-          <Fixed value="`${(abs(getExposedMember(&quot;REF_LOCATION&quot;, &quot;frequency&quot;) - uartClkHz) &lt;= uartClkHz * 0.02) ? floor(getExposedMember(&quot;REF_LOCATION&quot;, &quot;divider&quot;)) : floor((getExposedMember(getExposedMember(&quot;REF_LOCATION&quot;, &quot;sourceClockRsc&quot;), &quot;frequency&quot;) + floor(uartClkHz / 2)) / uartClkHz)}`" />
+          <Fixed value="`${max(1, floor(getExposedMember(getExposedMember(&quot;REF_LOCATION&quot;, &quot;sourceClockRsc&quot;), &quot;frequency&quot;) / cast(float, uartClkHz) + 0.5))}`" />
         </Parameter>
       </Constraint>
       <Constraint type="ACCEPT" targetLocation="peri\[\d+\](\.group\[\d+\])?\.div_8\[.*" valid="`${useUartDiv8}`" >
         <Parameter id="intDivider" severity="ERROR" reason="Clock frequency does not match desired `${uartClkHz / 1000.0}` kHz.">
-          <Fixed
-            value="`${((getExposedMember(&quot;REF_LOCATION&quot;, &quot;frequency&quot;) * getExposedMember(&quot;REF_LOCATION&quot;, &quot;divider&quot;) / uartClkHz) - floor(getExposedMember(&quot;REF_LOCATION&quot;, &quot;frequency&quot;) * getExposedMember(&quot;REF_LOCATION&quot;, &quot;divider&quot;) / uartClkHz) >= 0.5) ? ceil(getExposedMember(&quot;REF_LOCATION&quot;, &quot;frequency&quot;) * getExposedMember(&quot;REF_LOCATION&quot;, &quot;divider&quot;) / uartClkHz) : floor(getExposedMember(&quot;REF_LOCATION&quot;, &quot;frequency&quot;) * getExposedMember(&quot;REF_LOCATION&quot;, &quot;divider&quot;) / uartClkHz)}`" />
-          <Fixed value="`${(abs(getExposedMember(&quot;REF_LOCATION&quot;, &quot;frequency&quot;) - uartClkHz) &lt;= uartClkHz * 0.02) ? floor(getExposedMember(&quot;REF_LOCATION&quot;, &quot;divider&quot;)) : floor((getExposedMember(getExposedMember(&quot;REF_LOCATION&quot;, &quot;sourceClockRsc&quot;), &quot;frequency&quot;) + floor(uartClkHz / 2)) / uartClkHz)}`" />
+          <Fixed value="`${max(1, floor(getExposedMember(getExposedMember(&quot;REF_LOCATION&quot;, &quot;sourceClockRsc&quot;), &quot;frequency&quot;) / cast(float, uartClkHz) + 0.5))}`" />
         </Parameter>
       </Constraint>
       <Constraint type="ACCEPT" targetLocation="peri\[\d+\](\.group\[\d+\])?\.div_16\[.*" valid="true" >
         <Parameter id="intDivider" severity="ERROR" reason="Clock frequency does not match desired `${uartClkHz / 1000.0}`kHz." >
-          <Fixed
-            value="`${((getExposedMember(&quot;REF_LOCATION&quot;, &quot;frequency&quot;) * getExposedMember(&quot;REF_LOCATION&quot;, &quot;divider&quot;) / uartClkHz) - floor(getExposedMember(&quot;REF_LOCATION&quot;, &quot;frequency&quot;) * getExposedMember(&quot;REF_LOCATION&quot;, &quot;divider&quot;) / uartClkHz) >= 0.5) ? ceil(getExposedMember(&quot;REF_LOCATION&quot;, &quot;frequency&quot;) * getExposedMember(&quot;REF_LOCATION&quot;, &quot;divider&quot;) / uartClkHz) : floor(getExposedMember(&quot;REF_LOCATION&quot;, &quot;frequency&quot;) * getExposedMember(&quot;REF_LOCATION&quot;, &quot;divider&quot;) / uartClkHz)}`" />
-          <Fixed value="`${(abs(getExposedMember(&quot;REF_LOCATION&quot;, &quot;frequency&quot;) - uartClkHz) &lt;= uartClkHz * 0.02) ? floor(getExposedMember(&quot;REF_LOCATION&quot;, &quot;divider&quot;)) : floor((getExposedMember(getExposedMember(&quot;REF_LOCATION&quot;, &quot;sourceClockRsc&quot;), &quot;frequency&quot;) + floor(uartClkHz / 2)) / uartClkHz)}`" />
+          <Fixed value="`${max(1, floor(getExposedMember(getExposedMember(&quot;REF_LOCATION&quot;, &quot;sourceClockRsc&quot;), &quot;frequency&quot;) / cast(float, uartClkHz) + 0.5))}`" />
         </Parameter>
       </Constraint>
       <Constraint type="ACCEPT" targetLocation="peri\[\d+\](\.group\[\d+\])?\.div_(16.5|24.5).*" valid="true" >
         <Parameter id="intDivider" severity="ERROR" reason="Update integer divider. Clock frequency does not match desired `${uartClkHz / 1000.0}`kHz." >
-          <Fixed value="`${(abs(getExposedMember(&quot;REF_LOCATION&quot;, &quot;frequency&quot;) - uartClkHz) &lt;= uartClkHz * 0.02) ? floor(getExposedMember(&quot;REF_LOCATION&quot;, &quot;divider&quot;)) : floor(max(32, floor(getExposedMember(getExposedMember(&quot;REF_LOCATION&quot;, &quot;sourceClockRsc&quot;), &quot;frequency&quot;) * 32.0 / uartClkHz + 0.5)) / 32.0)}`" />
+          <Fixed value="`${floor(max(1, getExposedMember(getExposedMember(&quot;REF_LOCATION&quot;, &quot;sourceClockRsc&quot;), &quot;frequency&quot;) / cast(float, uartClkHz)))}`" />
         </Parameter>
         <Parameter id="fracDivider" severity="ERROR" reason="Update fractional divider. Clock frequency does not match desired `${uartClkHz / 1000.0}`kHz." >
-          <Fixed value="`${(abs(getExposedMember(&quot;REF_LOCATION&quot;, &quot;frequency&quot;) - uartClkHz) &lt;= uartClkHz * 0.02) ? floor((getExposedMember(&quot;REF_LOCATION&quot;, &quot;divider&quot;) - floor(getExposedMember(&quot;REF_LOCATION&quot;, &quot;divider&quot;))) * 32.0 + 0.5) : (max(32, floor(getExposedMember(getExposedMember(&quot;REF_LOCATION&quot;, &quot;sourceClockRsc&quot;), &quot;frequency&quot;) * 32.0 / uartClkHz + 0.5)) - floor(max(32, floor(getExposedMember(getExposedMember(&quot;REF_LOCATION&quot;, &quot;sourceClockRsc&quot;), &quot;frequency&quot;) * 32.0 / uartClkHz + 0.5)) / 32.0) * 32.0)}`" />
+          <Fixed value="`${floor((max(1, getExposedMember(getExposedMember(&quot;REF_LOCATION&quot;, &quot;sourceClockRsc&quot;), &quot;frequency&quot;) / cast(float, uartClkHz)) - floor(max(1, getExposedMember(getExposedMember(&quot;REF_LOCATION&quot;, &quot;sourceClockRsc&quot;), &quot;frequency&quot;) / cast(float, uartClkHz)))) * 32.0 + 0.5)}`" />
         </Parameter>
       </Constraint>
       <Constraint type="ACCEPT" targetLocation=".*" valid="true" />
@@ -276,31 +270,25 @@
     <ParamSignal port="clock_scb_en[0]" name="Clock" group="Connections" visible="`${hasVisibleOption(&quot;clock_scb_en[0]&quot;)}`" desc="Clock that operates this block." canBeEmpty="false" >
       <Constraint type="ACCEPT" targetLocation="peri\[\d+\](\.group\[\d+\])?\.div_8.*" valid="`${useUartDiv8}`" >
         <Parameter id="intDivider" severity="ERROR" reason="Clock frequency does not match desired `${uartClkHz / 1000.0}` kHz.">
-          <Fixed
-            value="`${((getExposedMember(&quot;REF_LOCATION&quot;, &quot;frequency&quot;) * getExposedMember(&quot;REF_LOCATION&quot;, &quot;divider&quot;) / uartClkHz) - floor(getExposedMember(&quot;REF_LOCATION&quot;, &quot;frequency&quot;) * getExposedMember(&quot;REF_LOCATION&quot;, &quot;divider&quot;) / uartClkHz) >= 0.5) ? ceil(getExposedMember(&quot;REF_LOCATION&quot;, &quot;frequency&quot;) * getExposedMember(&quot;REF_LOCATION&quot;, &quot;divider&quot;) / uartClkHz) : floor(getExposedMember(&quot;REF_LOCATION&quot;, &quot;frequency&quot;) * getExposedMember(&quot;REF_LOCATION&quot;, &quot;divider&quot;) / uartClkHz)}`" />
-          <Fixed value="`${(abs(getExposedMember(&quot;REF_LOCATION&quot;, &quot;frequency&quot;) - uartClkHz) &lt;= uartClkHz * 0.02) ? floor(getExposedMember(&quot;REF_LOCATION&quot;, &quot;divider&quot;)) : floor((getExposedMember(getExposedMember(&quot;REF_LOCATION&quot;, &quot;sourceClockRsc&quot;), &quot;frequency&quot;) + floor(uartClkHz / 2)) / uartClkHz)}`" />
+          <Fixed value="`${max(1, floor(getExposedMember(getExposedMember(&quot;REF_LOCATION&quot;, &quot;sourceClockRsc&quot;), &quot;frequency&quot;) / cast(float, uartClkHz) + 0.5))}`" />
         </Parameter>
       </Constraint>
       <Constraint type="ACCEPT" targetLocation="peri\[\d+\](\.group\[\d+\])?\.div_8\[.*" valid="`${useUartDiv8}`" >
         <Parameter id="intDivider" severity="ERROR" reason="Clock frequency does not match desired `${uartClkHz / 1000.0}` kHz.">
-          <Fixed
-            value="`${((getExposedMember(&quot;REF_LOCATION&quot;, &quot;frequency&quot;) * getExposedMember(&quot;REF_LOCATION&quot;, &quot;divider&quot;) / uartClkHz) - floor(getExposedMember(&quot;REF_LOCATION&quot;, &quot;frequency&quot;) * getExposedMember(&quot;REF_LOCATION&quot;, &quot;divider&quot;) / uartClkHz) >= 0.5) ? ceil(getExposedMember(&quot;REF_LOCATION&quot;, &quot;frequency&quot;) * getExposedMember(&quot;REF_LOCATION&quot;, &quot;divider&quot;) / uartClkHz) : floor(getExposedMember(&quot;REF_LOCATION&quot;, &quot;frequency&quot;) * getExposedMember(&quot;REF_LOCATION&quot;, &quot;divider&quot;) / uartClkHz)}`" />
-          <Fixed value="`${(abs(getExposedMember(&quot;REF_LOCATION&quot;, &quot;frequency&quot;) - uartClkHz) &lt;= uartClkHz * 0.02) ? floor(getExposedMember(&quot;REF_LOCATION&quot;, &quot;divider&quot;)) : floor((getExposedMember(getExposedMember(&quot;REF_LOCATION&quot;, &quot;sourceClockRsc&quot;), &quot;frequency&quot;) + floor(uartClkHz / 2)) / uartClkHz)}`" />
+          <Fixed value="`${max(1, floor(getExposedMember(getExposedMember(&quot;REF_LOCATION&quot;, &quot;sourceClockRsc&quot;), &quot;frequency&quot;) / cast(float, uartClkHz) + 0.5))}`" />
         </Parameter>
       </Constraint>
       <Constraint type="ACCEPT" targetLocation="peri\[\d+\](\.group\[\d+\])?\.div_16\[.*" valid="true" >
         <Parameter id="intDivider" severity="ERROR" reason="Clock frequency does not match desired `${uartClkHz / 1000.0}`kHz." >
-          <Fixed
-            value="`${((getExposedMember(&quot;REF_LOCATION&quot;, &quot;frequency&quot;) * getExposedMember(&quot;REF_LOCATION&quot;, &quot;divider&quot;) / uartClkHz) - floor(getExposedMember(&quot;REF_LOCATION&quot;, &quot;frequency&quot;) * getExposedMember(&quot;REF_LOCATION&quot;, &quot;divider&quot;) / uartClkHz) >= 0.5) ? ceil(getExposedMember(&quot;REF_LOCATION&quot;, &quot;frequency&quot;) * getExposedMember(&quot;REF_LOCATION&quot;, &quot;divider&quot;) / uartClkHz) : floor(getExposedMember(&quot;REF_LOCATION&quot;, &quot;frequency&quot;) * getExposedMember(&quot;REF_LOCATION&quot;, &quot;divider&quot;) / uartClkHz)}`" />
-          <Fixed value="`${(abs(getExposedMember(&quot;REF_LOCATION&quot;, &quot;frequency&quot;) - uartClkHz) &lt;= uartClkHz * 0.02) ? floor(getExposedMember(&quot;REF_LOCATION&quot;, &quot;divider&quot;)) : floor((getExposedMember(getExposedMember(&quot;REF_LOCATION&quot;, &quot;sourceClockRsc&quot;), &quot;frequency&quot;) + floor(uartClkHz / 2)) / uartClkHz)}`" />
+          <Fixed value="`${max(1, floor(getExposedMember(getExposedMember(&quot;REF_LOCATION&quot;, &quot;sourceClockRsc&quot;), &quot;frequency&quot;) / cast(float, uartClkHz) + 0.5))}`" />
         </Parameter>
       </Constraint>
       <Constraint type="ACCEPT" targetLocation="peri\[\d+\](\.group\[\d+\])?\.div_(16.5|24.5).*" valid="true" >
         <Parameter id="intDivider" severity="ERROR" reason="Update integer divider. Clock frequency does not match desired `${uartClkHz / 1000.0}`kHz." >
-          <Fixed value="`${(abs(getExposedMember(&quot;REF_LOCATION&quot;, &quot;frequency&quot;) - uartClkHz) &lt;= uartClkHz * 0.02) ? floor(getExposedMember(&quot;REF_LOCATION&quot;, &quot;divider&quot;)) : floor(max(32, floor(getExposedMember(getExposedMember(&quot;REF_LOCATION&quot;, &quot;sourceClockRsc&quot;), &quot;frequency&quot;) * 32.0 / uartClkHz + 0.5)) / 32.0)}`" />
+          <Fixed value="`${floor(max(1, getExposedMember(getExposedMember(&quot;REF_LOCATION&quot;, &quot;sourceClockRsc&quot;), &quot;frequency&quot;) / cast(float, uartClkHz)))}`" />
         </Parameter>
         <Parameter id="fracDivider" severity="ERROR" reason="Update fractional divider. Clock frequency does not match desired `${uartClkHz / 1000.0}`kHz." >
-          <Fixed value="`${(abs(getExposedMember(&quot;REF_LOCATION&quot;, &quot;frequency&quot;) - uartClkHz) &lt;= uartClkHz * 0.02) ? floor((getExposedMember(&quot;REF_LOCATION&quot;, &quot;divider&quot;) - floor(getExposedMember(&quot;REF_LOCATION&quot;, &quot;divider&quot;))) * 32.0 + 0.5) : (max(32, floor(getExposedMember(getExposedMember(&quot;REF_LOCATION&quot;, &quot;sourceClockRsc&quot;), &quot;frequency&quot;) * 32.0 / uartClkHz + 0.5)) - floor(max(32, floor(getExposedMember(getExposedMember(&quot;REF_LOCATION&quot;, &quot;sourceClockRsc&quot;), &quot;frequency&quot;) * 32.0 / uartClkHz + 0.5)) / 32.0) * 32.0)}`" />
+          <Fixed value="`${floor((max(1, getExposedMember(getExposedMember(&quot;REF_LOCATION&quot;, &quot;sourceClockRsc&quot;), &quot;frequency&quot;) / cast(float, uartClkHz)) - floor(max(1, getExposedMember(getExposedMember(&quot;REF_LOCATION&quot;, &quot;sourceClockRsc&quot;), &quot;frequency&quot;) / cast(float, uartClkHz)))) * 32.0 + 0.5)}`" />
         </Parameter>
       </Constraint>
       <Constraint type="ACCEPT" targetLocation=".*" valid="true" />
@@ -480,7 +468,7 @@
     <ParamString id="pclkDst" name="PCLK Destination" group="Internal" default="`${(hasVisibleOption(&quot;clock[0]&quot;)) ? pclkSCBClockString : pclkSCBClockSCBENString }`" visible="false" editable="false" desc="Generates PCLK connection define." />
 
     <!-- Signal path params — expose connected resource paths to consumer personalities -->
-    <ParamString id="rxPin"             name="RX Pin"       group="Internal" default="`${getBlockFromSignal(&quot;rx[0]&quot;)}`"  visible="false" editable="false" desc="UART RX pin resource path" />
+    <ParamString id="rxPin"             name="RX Pin"       group="Internal" default="`${getBlockFromSignal(&quot;uart_rx[0]&quot;)}`"  visible="false" editable="false" desc="UART RX pin resource path" />
     <ParamString id="uartInstNameParam" name="Instance Name" group="Internal" default="`${INST_NAME}`" visible="false" editable="false" desc="" />
   </Parameters>
 

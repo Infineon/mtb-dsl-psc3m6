@@ -50,8 +50,8 @@ CY_CORDIC_20Q11_t Cy_CORDIC_Tan(MXCORDIC_Type *base, CY_CORDIC_Q31_t angle_in_ra
     MXCORDIC_CORDY(base) = 0UL;
     MXCORDIC_CORDZ(base) = (uint32_t)angle_in_radians;
 
-    return (CY_CORDIC_20Q11_t)((((CY_CORDIC_Q31_t)MXCORDIC_CORRY(base)) >> ((int32_t)MXCORDIC_CORRY_RESULT_Pos)) /
-            (((CY_CORDIC_Q31_t)MXCORDIC_CORRX(base)) >> ((int32_t)MXCORDIC_CORRX_RESULT_Pos) >> 11UL));
+    return (CY_CORDIC_20Q11_t)(Cy_CORDIC_ArithShiftRight((int32_t)MXCORDIC_CORRY(base), MXCORDIC_CORRY_RESULT_Pos) /
+                               Cy_CORDIC_ArithShiftRight((int32_t)MXCORDIC_CORRX(base), MXCORDIC_CORRX_RESULT_Pos + 11U));
 }
 
 
@@ -68,8 +68,8 @@ CY_CORDIC_20Q11_t Cy_CORDIC_Tanh(MXCORDIC_Type *base, CY_CORDIC_Q31_t angle_in_r
     MXCORDIC_CORDY(base) = 0UL;
     MXCORDIC_CORDZ(base) = (uint32_t)angle_in_radians;
 
-    return (CY_CORDIC_20Q11_t)((((CY_CORDIC_Q31_t)MXCORDIC_CORRY(base)) >> ((int32_t)MXCORDIC_CORRY_RESULT_Pos)) /
-            (((CY_CORDIC_Q31_t)MXCORDIC_CORRX(base)) >> ((int32_t)MXCORDIC_CORRX_RESULT_Pos) >> 11UL));
+    return (CY_CORDIC_20Q11_t)(Cy_CORDIC_ArithShiftRight((int32_t)MXCORDIC_CORRY(base), MXCORDIC_CORRY_RESULT_Pos) /
+                               Cy_CORDIC_ArithShiftRight((int32_t)MXCORDIC_CORRX(base), MXCORDIC_CORRX_RESULT_Pos + 11U));
 }
 
 
@@ -93,12 +93,39 @@ uint32_t Cy_CORDIC_Sqrt(MXCORDIC_Type *base, uint32_t x)
     x >>= 2UL; /* Q29 to handle numbers > 1.0 */
 
     MXCORDIC_CORDX(base) = (uint32_t)(x + 0x8000000UL); /* x + 0.25 */
-    MXCORDIC_CORDY(base) = (uint32_t)(x - 0x8000000UL); /* x - 0.25 */
+    /* x - 0.25 in Q29. Use the modular-equivalent addition of the two's complement
+       of 0x08000000 (0x100000000 - 0x08000000 = 0xF8000000) which yields the identical
+       wrapped value while avoiding an unsigned-underflow finding when x < 0.25. */
+    MXCORDIC_CORDY(base) = (uint32_t)(x + 0xF8000000UL); /* x - 0.25 */
     MXCORDIC_CORDZ(base) = 0UL;
 
     return ((MXCORDIC_CORRX(base) >> 13UL) * CY_CORDIC_Q15_SCALING_FACTOR); /* Q16 * Q15 yields Q31*/
 }
 
+/** Inputs x and y should be Q31 numbers with x > 0 and sqrt(x^2+y^2) < 1/K (~0.607).
+* K is the inherent CORDIC circular gain constant (~1.6468).
+* The CORDIC circular vectoring mode rotates the input vector until Y = 0;
+* the raw CORRX output equals K * sqrt(x^2 + y^2).
+* The result is multiplied by CY_CORDIC_CIRCULAR_GAIN / 2^23 (= 1/K)
+* to cancel the gain and return the result in Q31 format.
+*/
+uint32_t Cy_CORDIC_Sqrt_Circular(MXCORDIC_Type *base, CY_CORDIC_Q31_t x, CY_CORDIC_Q31_t y)
+{
+    /* Input parameters verification */
+    CY_ASSERT_L1(CY_IS_BASE_VALID(base));
+    CY_ASSERT_L2(0 < x); /* x must be positive for circular vectoring convergence */
+
+    MXCORDIC_CON(base) = _VAL2FLD(MXCORDIC_CON_MODE,   CY_CORDIC_OPERATING_MODE_CIRCULAR) |
+                         _VAL2FLD(MXCORDIC_CON_ROTVEC,  CY_CORDIC_ROTVEC_MODE_VECTORING)  |
+                         _VAL2FLD(MXCORDIC_CON_N_ITER,  CY_CORDIC_NUMBER_OF_ITERATIONS);
+
+    /* Q31 inputs: bits[31:8] carry Q23 precision into the register data field */
+    MXCORDIC_CORDX(base) = (uint32_t)x;
+    MXCORDIC_CORDY(base) = (uint32_t)y;
+    MXCORDIC_CORDZ(base) = 0UL;
+
+    return (uint32_t)(((uint64_t)MXCORDIC_CORRX(base) * (uint64_t)CY_CORDIC_CIRCULAR_GAIN) >> 23U);
+}
 
 CY_CORDIC_Q31_t Cy_CORDIC_ArcSin(MXCORDIC_Type *base, CY_CORDIC_Q31_t w)
 {
@@ -111,15 +138,16 @@ CY_CORDIC_Q31_t Cy_CORDIC_ArcSin(MXCORDIC_Type *base, CY_CORDIC_Q31_t w)
      * w^2 in Q31: ((int64_t)w * w) >> 31
      * 1 - w^2: 0x7FFFFFFF - w_squared
      */
-    int64_t w_sq = ((int64_t)w * (int64_t)w) >> 31;
+    /* w*w is non-negative, so >>31 equals an unsigned divide-by-2^31 (Rule 10.1). */
+    int64_t w_sq = ((int64_t)w * (int64_t)w) / (int64_t)0x80000000U;
     uint32_t one_minus_w_sq = (uint32_t)((int32_t)0x7FFFFFFF - (int32_t)w_sq);
 
     /* sqrt(1 - w^2) in Q31 */
     uint32_t sqrt_val = Cy_CORDIC_Sqrt(base, one_minus_w_sq);
 
     /* Convert Q31 to 8Q23 by shifting right by 8. The ratio y/x is preserved. */
-    CY_CORDIC_8Q23_t x_val = (CY_CORDIC_8Q23_t)((int32_t)sqrt_val >> 8);
-    CY_CORDIC_8Q23_t y_val = (CY_CORDIC_8Q23_t)(w >> 8);
+    CY_CORDIC_8Q23_t x_val = (CY_CORDIC_8Q23_t)Cy_CORDIC_ArithShiftRight((int32_t)sqrt_val, 8U);
+    CY_CORDIC_8Q23_t y_val = (CY_CORDIC_8Q23_t)Cy_CORDIC_ArithShiftRight(w, 8U);
 
     return Cy_CORDIC_ArcTan(base, x_val, y_val);
 }
@@ -132,15 +160,16 @@ CY_CORDIC_Q31_t Cy_CORDIC_ArcCos(MXCORDIC_Type *base, CY_CORDIC_Q31_t w)
     CY_ASSERT_L1(CY_IS_BASE_VALID(base));
 
     /* Compute 1 - w^2 in Q31 */
-    int64_t w_sq = ((int64_t)w * (int64_t)w) >> 31;
+    /* w*w is non-negative, so >>31 equals an unsigned divide-by-2^31 (Rule 10.1). */
+    int64_t w_sq = ((int64_t)w * (int64_t)w) / (int64_t)0x80000000U;
     uint32_t one_minus_w_sq = (uint32_t)((int32_t)0x7FFFFFFF - (int32_t)w_sq);
 
     /* sqrt(1 - w^2) in Q31 */
     uint32_t sqrt_val = Cy_CORDIC_Sqrt(base, one_minus_w_sq);
 
     /* Convert Q31 to 8Q23 by shifting right by 8. The ratio y/x is preserved. */
-    CY_CORDIC_8Q23_t x_val = (CY_CORDIC_8Q23_t)(w >> 8);
-    CY_CORDIC_8Q23_t y_val = (CY_CORDIC_8Q23_t)((int32_t)sqrt_val >> 8);
+    CY_CORDIC_8Q23_t x_val = (CY_CORDIC_8Q23_t)Cy_CORDIC_ArithShiftRight(w, 8U);
+    CY_CORDIC_8Q23_t y_val = (CY_CORDIC_8Q23_t)Cy_CORDIC_ArithShiftRight((int32_t)sqrt_val, 8U);
 
     return Cy_CORDIC_ArcTan(base, x_val, y_val);
 }

@@ -176,12 +176,12 @@ cy_en_tcpwm_status_t Cy_TCPWM_PWM_Init(TCPWM_Type *base, uint32_t cntNum,  cy_st
             {
                 TCPWM_GRP_CNT_DT(base, grp, cntNum) =
                         (_VAL2FLD(TCPWM_GRP_CNT_V2_DT_DT_LINE_OUT_L, (uint8_t)(config->deadTimeClocks)) |
-                        _VAL2FLD(TCPWM_GRP_CNT_V2_DT_DT_LINE_OUT_H, (uint8_t)(config->deadTimeClocks >> 8)) |
+                        _VAL2FLD(TCPWM_GRP_CNT_V2_DT_DT_LINE_OUT_H, (uint8_t)(config->deadTimeClocks >> 8U)) |
                         _VAL2FLD(TCPWM_GRP_CNT_V2_DT_DT_LINE_COMPL_OUT, config->deadTimeClocks_linecompl_out));
 #if defined (CY_IP_MXS40TCPWM)
                 TCPWM_GRP_CNT_DT_BUFF(base, grp, cntNum) =
                         (_VAL2FLD(TCPWM_GRP_CNT_V2_DT_DT_LINE_OUT_L, (uint8_t)(config->deadTimeClocksBuff)) |
-                        _VAL2FLD(TCPWM_GRP_CNT_V2_DT_DT_LINE_OUT_H, (uint8_t)(config->deadTimeClocksBuff >> 8)) |
+                        _VAL2FLD(TCPWM_GRP_CNT_V2_DT_DT_LINE_OUT_H, (uint8_t)(config->deadTimeClocksBuff >> 8U)) |
                         _VAL2FLD(TCPWM_GRP_CNT_V2_DT_DT_LINE_COMPL_OUT, config->deadTimeClocksBuff_linecompl_out));
 #endif /* defined (CY_IP_MXS40TCPWM) */
             }
@@ -278,7 +278,7 @@ cy_en_tcpwm_status_t Cy_TCPWM_PWM_Init(TCPWM_Type *base, uint32_t cntNum,  cy_st
                              _VAL2FLD(TCPWM_GRP_CNT_V2_TR_PWM_CTRL_OVERFLOW_MODE, config->overflowMode) |
                              _VAL2FLD(TCPWM_GRP_CNT_V2_TR_PWM_CTRL_UNDERFLOW_MODE, config->underflowMode) |
                              _VAL2FLD(TCPWM_GRP_CNT_V2_TR_PWM_CTRL_CC1_MATCH_MODE,
-                                      (TCPWM_GRP_CC1(base, grp) ? config->cc1MatchMode : CY_TCPWM_PWM_TR_CTRL2_NO_CHANGE)));
+                                      (TCPWM_GRP_CC1(base, grp) ? (uint32_t)config->cc1MatchMode : CY_TCPWM_PWM_TR_CTRL2_NO_CHANGE)));
                 }
 #endif /* defined (CY_IP_MXS40TCPWM) */
                 else

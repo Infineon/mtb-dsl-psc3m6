@@ -20,7 +20,8 @@ var group__group__scb__i2c__data__structures =
       [ "slaveAddress", "group__group__scb__i2c__data__structures.html#ad593c8662c67ee3d7b766d1bfac64639", null ],
       [ "buffer", "group__group__scb__i2c__data__structures.html#a17fa9b9a817e002381f07c4982abaffa", null ],
       [ "bufferSize", "group__group__scb__i2c__data__structures.html#a4afeea04f622380e0c1113cc4bfbdea6", null ],
-      [ "xferPending", "group__group__scb__i2c__data__structures.html#a2e158df2a2854d193d589021c2128aa4", null ]
+      [ "xferPending", "group__group__scb__i2c__data__structures.html#a2e158df2a2854d193d589021c2128aa4", null ],
+      [ "continueXfer", "group__group__scb__i2c__data__structures.html#a3a705c4aec5f37fe749114c1ab06425a", null ]
     ] ],
     [ "cy_cb_scb_i2c_handle_events_t", "group__group__scb__i2c__data__structures.html#gaac5a8aafa71f0114f8217f3d9565165f", null ],
     [ "cy_cb_scb_i2c_handle_addr_t", "group__group__scb__i2c__data__structures.html#ga183bff4f7a75507e640731f813e24fb9", null ],

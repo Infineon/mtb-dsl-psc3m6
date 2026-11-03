@@ -58,6 +58,45 @@
 * remaining for the fractional value.
 * Input to 3p3z filter is a 16 bit value.
 * Output from 3p3z filter is a fixed-point 24 bit value.
+*
+* Data path connections:
+* - In \ref CY_AHB_IF mode, the CPU writes the selected DATA_IN register through the AHB interface.
+* - In \ref CY_DATA_PATH mode, a selected SAR ADC channel feeds the ADC filter, whose result is
+*   connected to DATA_IN1 through the register-slave datapath.
+* - On supported MXS40 devices, ADC filter outputs are mapped to HWFILT3P3Z SS0/SS1
+*   instances through the REGs Master IF. HWFILT3P3Z outputs are mapped through the
+*   REGs Master IF to compatible TCPWM/PWM SS0/SS1 counters.
+* - Writing DATA_IN0 or DATA_IN1 starts processing when the corresponding trigger is enabled.
+* - The completed filter result is available through the filter output and the \c eop[0] event
+*   signal can be connected to the next configured peripheral or consumer.
+* - The datapath is autonomous only in \ref CY_DATA_PATH mode; AHB mode is CPU-driven.
+*
+* A typical autonomous control-loop datapath is:
+*
+* \verbatim
+* ADC channel -> ADC filter -> REGs Master IF -> HWFILT3P3Z SS0/SS1
+*     -> REGs Master IF -> TCPWM/PWM SS0/SS1
+* \endverbatim
+*
+* The configured hardware mapping transfers the signal between these blocks without
+* CPU or AHB data movement. The TCPWM parallel-path selection enables the mapped
+* HWFILT3P3Z signal at the selected compare input.
+*
+* Representative ADC filter to HWFILT3P3Z mappings are:
+* \verbatim
+* ADC0: ADC_FILT_00 -> HWFILT3P3Z SS1 0   ADC_FILT_01 -> HWFILT3P3Z SS1 1
+* ADC1: ADC_FILT_1  -> HWFILT3P3Z SS0 0   ADC2: ADC_FILT_2 -> HWFILT3P3Z SS0 1
+* ADC3: ADC_FILT_30 -> HWFILT3P3Z SS0 2   ADC_FILT_31 -> HWFILT3P3Z SS0 3
+*
+* Representative HWFILT3P3Z-to-TCPWM mappings are:
+* \verbatim
+* TCPWM group 0 counters 0/1/2/3 -> HWFILT3P3Z SS0 0/1/2/3
+* TCPWM group 1 counters 0/1     -> HWFILT3P3Z SS1 0/1
+* \endverbatim
+* \endverbatim
+*
+* \image html hwfilt3p3z_tcpwm_datapath.svg "HWFILT3P3Z input and direct TCPWM datapath"
+*
 * Coefficients are also fixed-point 24 bit values, ranged between 1 and -1.
 * If any x coefficient is greater than 1 then divide all the x coefficients by 2 and add 1 to scaleCX to match the reduced value. \ref cy_stc_hppass_hwfilt3p3z_config_t
 * If any y coefficient is greater than 1 then divide all the y coefficients by 2 and add 1 to scaleCY to match the reduced value. \ref cy_stc_hppass_hwfilt3p3z_config_t
@@ -105,7 +144,7 @@
 
 #include "cy_device.h"
 
-#if (defined (CY_IP_MXS40MCPASS) && (CY_IP_MXS40MCPASS_VERSION >= 3u)) || defined (CY_DOXYGEN)
+#if (defined (CY_IP_MXS40MCPASS) && ((CY_IP_MXS40MCPASS_VERSION >= 3u) && (CY_IP_MXS40MCPASS_VERSION < 4u))) || defined (CY_DOXYGEN)
 
 #include "cy_syslib.h"
 
@@ -131,7 +170,7 @@ extern "C" {
 #define CY_HPPASS_HWFILT3P3Z_ID                      CY_PDL_DRV_ID(CY_PDL_RSLT_MODULE_HPPASS_HWFILT3P3Z)
 
 /** The number of HW Filter 3P3Z instances available */
-#define CY_HPPASS_HWFILT3P3Z_NUM_INSTANCE            (4U)
+#define CY_HPPASS_HWFILT3P3Z_NUM_INSTANCE            (3U)
 
 /** Macro for validating the filter instance index */
 #define CY_HPPASS_HWFILT3P3Z_INDEX_VALID(filtIdx)    (CY_HPPASS_HWFILT3P3Z_NUM_INSTANCE > (filtIdx))
@@ -873,7 +912,7 @@ __STATIC_INLINE void Cy_HPPASS_HWFILT3P3Z_GetFilterConfig(uint8_t filtIdx, cy_st
 }
 #endif
 
-#endif /* #if defined(CY_IP_MXS40MCPASS) && (CY_IP_MXS40MCPASS_VERSION >= 3u) */
+#endif /* #if defined(CY_IP_MXS40MCPASS) && ((CY_IP_MXS40MCPASS_VERSION >= 3u) && (CY_IP_MXS40MCPASS_VERSION < 4u)) */
 
 #endif /* (CY_HPPASS_HWFILT3P3Z_H) */
 

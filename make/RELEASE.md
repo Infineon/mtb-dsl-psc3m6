@@ -16,7 +16,12 @@ This release of the PSOC™ Control C3 M6/P6 GNU make build recipe includes comp
     * LLVM Embedded Toolchain for Arm
 
 ### What Changed?
+#### v1.2.0
+* Fixed soft-float configuration for ARM and IAR toolchains. `VFP_SELECT=softfloat` builds no longer select the FPv5-SP hardware FPU.
+* Added Advanced Programming Eclipse launch configuration / VS Code task, allowing to launch ModusToolbox™ Programmer over KitProg3 or J-Link.
+
 #### v1.1.0
+* Added DWARF debug information for ARM assembler sources (.s and .S) to enable source-level assembly debugging.
 * Updated IAR toolchain flags to stop forcing --no_dwarf4 and use the compiler default DWARF format.
 * Added support for MTB_PROBE_FREQUENCY_KHZ to configure debug probe clock speed in Eclipse and VS Code launch configs.
 * Switched JLink device configuration to use SEGGER JLink aliases.
@@ -38,13 +43,13 @@ This version of the PSOC™ Control C3 M6/P6 build system was validated for comp
 | :---                                      | :----:  |
 | ModusToolbox™ Software Environment        | 3.8     |
 | GCC Compiler                              | 14.2.1  |
-| LLVM Compiler                             | 19.1.5  |
+| LLVM Compiler                             | 22.1.0  |
 | IAR Compiler                              | 9.70.2  |
 | ARM Compiler                              | 6.22    |
 
 ### More information
 * [Infineon GitHub](https://github.com/Infineon)
-* [ModusToolbox](https://www.infineon.com/cms/en/design-support/tools/sdk/modustoolbox-software)
+* [ModusToolbox™](https://www.infineon.com/cms/en/design-support/tools/sdk/modustoolbox-software)
 
 ---
 Copyright (c) 2025-2026, Infineon Technologies AG, or an affiliate of Infineon Technologies AG. All rights reserved.

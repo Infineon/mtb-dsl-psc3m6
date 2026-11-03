@@ -277,8 +277,7 @@ cy_en_i3c_status_t Cy_I3C_Init(I3C_CORE_Type *base, cy_stc_i3c_config_t const *c
 
         I3C_CORE_TGT_PID_VALUE(base) = (uint32_t)config->pid;
 
-        CY_MISRA_DEVIATE_LINE('MISRA C-2012 Rule 10.3','Intentional typecast from "unsigned 64-bit int" to narrower essential type "unsigned 32-bit int"');
-        I3C_CORE_TGT_MIPI_ID_VALUE(base) = (config->pid) >> 32UL;
+        I3C_CORE_TGT_MIPI_ID_VALUE(base) = (uint32_t)((config->pid) >> 32UL);
 
         I3C_CORE_TGT_CHAR_CTRL(base) |= _VAL2FLD(I3C_CORE_TGT_CHAR_CTRL_MAX_DATA_SPEED_LIMIT, config->speedLimit) |
                                         _VAL2FLD(I3C_CORE_TGT_CHAR_CTRL_HDR_CAPABLE, config->hdrCapable) |
@@ -1299,7 +1298,7 @@ cy_en_i3c_status_t Cy_I3C_DisableDeviceIbi(I3C_CORE_Type *base, cy_stc_i3c_devic
     #else
 
     uint32_t value;
-    uint8_t pos = (GetI3CDevAddrPos(base, i3cDevice->dynamicAddress, context));
+    uint8_t pos = (uint8_t)(GetI3CDevAddrPos(base, i3cDevice->dynamicAddress, context));
 
     value = Cy_I3C_ReadFromDeviceAddressTable(base, pos);
     value |= (I3C_CORE_DEV_ADDR_TABLE_LOC1_TIR_REJECT_Msk | I3C_CORE_DEV_ADDR_TABLE_LOC1_CR_REJECT_Msk);
@@ -1366,7 +1365,7 @@ cy_en_i3c_status_t Cy_I3C_EnableDeviceIbi(I3C_CORE_Type *base, cy_stc_i3c_device
     #else
 
     uint32_t value;
-    uint8_t pos = (GetI3CDevAddrPos(base, i3cDevice->dynamicAddress, context));
+    uint8_t pos = (uint8_t)(GetI3CDevAddrPos(base, i3cDevice->dynamicAddress, context));
     value = Cy_I3C_ReadFromDeviceAddressTable(base, pos);
     value &= ~(I3C_CORE_DEV_ADDR_TABLE_LOC1_TIR_REJECT_Msk | I3C_CORE_DEV_ADDR_TABLE_LOC1_CR_REJECT_Msk);
     Cy_I3C_WriteIntoDeviceAddressTable(base, pos, value);
@@ -2450,7 +2449,7 @@ cy_en_i3c_status_t Cy_I3C_ControllerStartEntDaa(I3C_CORE_Type *base, cy_stc_i3c_
         (void)RetrieveI3CDeviceInfo(base, &i3cDev, false, context);
 #if (defined (CY_IP_MXI3C_VERSION_MINOR) && (CY_IP_MXI3C_VERSION_MINOR == 1U)) || defined (CY_IP_MXS40SI3C) || (defined (CY_IP_MXI3C_VERSION) && (CY_IP_MXI3C_VERSION > 1U))
         if(i3cDev.ibipayloadSize > 0U){
-            EnableIbiPayload(base, i3cDev.dynamicAddress, context);
+            (void)EnableIbiPayload(base, i3cDev.dynamicAddress, context);
         }
 #endif /* (defined (CY_IP_MXI3C_VERSION_MINOR) && (CY_IP_MXI3C_VERSION_MINOR == 1U)) || defined (CY_IP_MXS40SI3C) || (defined (CY_IP_MXI3C_VERSION) && (CY_IP_MXI3C_VERSION > 1U)) */
         i3cDev.staticAddress = 0U;
@@ -2535,7 +2534,7 @@ cy_en_i3c_status_t Cy_I3C_SetDASA(I3C_CORE_Type *base, cy_stc_i3c_ccc_cmd_t *ccc
     (void)RetrieveI3CDeviceInfo(base, &i3cDevice, true, context);
 #if (defined (CY_IP_MXI3C_VERSION_MINOR) && (CY_IP_MXI3C_VERSION_MINOR == 1U)) || defined (CY_IP_MXS40SI3C) || (defined (CY_IP_MXI3C_VERSION) && (CY_IP_MXI3C_VERSION > 1U))
     if(i3cDevice.ibipayloadSize > 0U){
-        EnableIbiPayload(base, dynAddr, context);
+        (void)EnableIbiPayload(base, dynAddr, context);
     }
 #endif /* (defined (CY_IP_MXI3C_VERSION_MINOR) && (CY_IP_MXI3C_VERSION_MINOR == 1U)) || defined (CY_IP_MXS40SI3C) || (defined (CY_IP_MXI3C_VERSION) && (CY_IP_MXI3C_VERSION > 1U)) */
     Cy_I3C_UpdateI3CDevInList(&i3cDevice, pos, context);
@@ -2625,7 +2624,7 @@ cy_en_i3c_status_t Cy_I3C_SetAASA(I3C_CORE_Type *base, cy_stc_i3c_device_t *i3cD
         (void)RetrieveI3CDeviceInfo(base, i3cDevice, true, context);
 #if (defined (CY_IP_MXI3C_VERSION_MINOR) && (CY_IP_MXI3C_VERSION_MINOR == 1U)) || defined (CY_IP_MXS40SI3C) || (defined (CY_IP_MXI3C_VERSION) && (CY_IP_MXI3C_VERSION > 1U))
         if(i3cDevice->ibipayloadSize > 0U){
-            EnableIbiPayload(base, i3cDevice->dynamicAddress, context);
+            (void)EnableIbiPayload(base, i3cDevice->dynamicAddress, context);
         }
 #endif /* (defined (CY_IP_MXI3C_VERSION_MINOR) && (CY_IP_MXI3C_VERSION_MINOR == 1U)) || defined (CY_IP_MXS40SI3C) || (defined (CY_IP_MXI3C_VERSION) && (CY_IP_MXI3C_VERSION > 1U)) */
         Cy_I3C_UpdateI3CDevInList(i3cDevice, pos, context);
@@ -3065,13 +3064,13 @@ cy_en_i3c_status_t Cy_I3C_TargetGenerateIbi(I3C_CORE_Type *base, cy_stc_i3c_ibi_
             if(ibitype->payloadSize > 0U){
                 if(((uintptr_t)ibitype->payload % (uintptr_t)4U) == 0UL){     //checking 4 byte alignment
                     if(ibitype->payloadSize == 4U){
-                        value = *(uint32_t *)ibitype->payload;
+                        value = *(uint32_t *)(void *)ibitype->payload;
                     }else{
-                        value = (*(uint32_t *)ibitype->payload) & (~(0xFFFFFFFFUL << (ibitype->payloadSize*8U)));
+                        value = (*(uint32_t *)(void *)ibitype->payload) & (~(0xFFFFFFFFUL << (ibitype->payloadSize*8U)));
                     }
                 }else{
                     for(index = 0; index < ibitype->payloadSize; index++){
-                        value |= *(ibitype->payload + index) << (index * 8U);
+                        value |= (uint32_t)(*(ibitype->payload + index)) << (index * 8U);
                     }
                 }
             }
@@ -3967,8 +3966,7 @@ static cy_en_syspm_status_t Cy_I3C_DeepSleepCallback_After(cy_stc_syspm_callback
 
             I3C_CORE_DEVICE_ADDR(locBase) |= _VAL2FLD(I3C_CORE_DEVICE_ADDR_DYNAMIC_ADDR, locConfig->dynamicAddr) | I3C_CORE_DEVICE_ADDR_DYNAMIC_ADDR_VALID_Msk;
             I3C_CORE_TGT_PID_VALUE(locBase) = (uint32_t)locConfig->pid;
-            CY_MISRA_DEVIATE_LINE('MISRA C-2012 Rule 10.3','Intentional typecast from "unsigned 64-bit int" to narrower essential type "unsigned 32-bit int"');
-            I3C_CORE_TGT_MIPI_ID_VALUE(locBase) = (locConfig->pid) >> 32UL;
+            I3C_CORE_TGT_MIPI_ID_VALUE(locBase) = (uint32_t)((locConfig->pid) >> 32UL);
             I3C_CORE_TGT_CHAR_CTRL(locBase) |= _VAL2FLD(I3C_CORE_TGT_CHAR_CTRL_MAX_DATA_SPEED_LIMIT, locConfig->speedLimit) |
                                                _VAL2FLD(I3C_CORE_TGT_CHAR_CTRL_HDR_CAPABLE, locConfig->hdrCapable) |
                                                _VAL2FLD(I3C_CORE_TGT_CHAR_CTRL_DCR, locConfig->dcr) |
@@ -5294,7 +5292,7 @@ static cy_en_i3c_status_t setxtime_ccc(I3C_CORE_Type *base, cy_stc_i3c_ccc_cmd_t
 
         if(0U != (cccCmd->cmd & CY_I3C_CCC_DIRECT))    //Directed ccc
         {
-            pos = GetI3CDevAddrPos(base, cccCmd->address, context);
+            pos = (uint8_t)(GetI3CDevAddrPos(base, cccCmd->address, context));
             value = Cy_I3C_ReadFromDeviceAddressTable(base, pos);
             value |= I3C_CORE_DEV_ADDR_TABLE_LOC1_TS_Msk;
             Cy_I3C_WriteIntoDeviceAddressTable(base, pos, value);
@@ -5306,7 +5304,7 @@ static cy_en_i3c_status_t setxtime_ccc(I3C_CORE_Type *base, cy_stc_i3c_ccc_cmd_t
             {
                 if(!devList->i2c && devList->i3cDevice.ATM0Supported)
                 {
-                    pos = GetI3CDevAddrPos(base, devList->i3cDevice.dynamicAddress, context);
+                    pos = (uint8_t)(GetI3CDevAddrPos(base, devList->i3cDevice.dynamicAddress, context));
                     value = Cy_I3C_ReadFromDeviceAddressTable(base, pos);
                     value |= I3C_CORE_DEV_ADDR_TABLE_LOC1_TS_Msk;
                     Cy_I3C_WriteIntoDeviceAddressTable(base, pos, value);
@@ -5318,7 +5316,7 @@ static cy_en_i3c_status_t setxtime_ccc(I3C_CORE_Type *base, cy_stc_i3c_ccc_cmd_t
     if(*(uint8_t *)(cccCmd->data->data) == CY_I3C_EXIT_ASYNC_MODES){
         if(0U != (cccCmd->cmd & CY_I3C_CCC_DIRECT))      //Directed ccc
         {
-            pos = GetI3CDevAddrPos(base, cccCmd->address, context);
+            pos = (uint8_t)(GetI3CDevAddrPos(base, cccCmd->address, context));
             value = Cy_I3C_ReadFromDeviceAddressTable(base, pos);
             value &= ~I3C_CORE_DEV_ADDR_TABLE_LOC1_TS_Msk;
             Cy_I3C_WriteIntoDeviceAddressTable(base, pos, value);
@@ -5330,7 +5328,7 @@ static cy_en_i3c_status_t setxtime_ccc(I3C_CORE_Type *base, cy_stc_i3c_ccc_cmd_t
             {
                 if(!devList->i2c)
                 {
-                    pos = GetI3CDevAddrPos(base, devList->i3cDevice.dynamicAddress, context);
+                    pos = (uint8_t)(GetI3CDevAddrPos(base, devList->i3cDevice.dynamicAddress, context));
                     value = Cy_I3C_ReadFromDeviceAddressTable(base, pos);
                     value &= ~I3C_CORE_DEV_ADDR_TABLE_LOC1_TS_Msk;
                     Cy_I3C_WriteIntoDeviceAddressTable(base, pos, value);
@@ -5392,10 +5390,10 @@ static cy_en_i3c_status_t getxtime_ccc(I3C_CORE_Type *base, cy_stc_i3c_ccc_cmd_t
     data = Cy_I3C_ReadRxFIFO(base);
 
     getxtime_data = (cy_stc_i3c_ccc_getxtime_t *)cccCmd->data->data;
-    getxtime_data->supportedModes = data & 0xFF;
-    getxtime_data->state = data>>8U & 0xFF;
-    getxtime_data->frequency = data>>16U & 0xFF;
-    getxtime_data->inaccuracy = data>>24U & 0xFF;
+    getxtime_data->supportedModes = (uint8_t)(data & 0xFFU);
+    getxtime_data->state = (uint8_t)(data>>8U & 0xFFU);
+    getxtime_data->frequency = (uint8_t)(data>>16U & 0xFFU);
+    getxtime_data->inaccuracy = (uint8_t)(data>>24U & 0xFFU);
 
     return CY_I3C_SUCCESS;
 }
@@ -7075,7 +7073,7 @@ static void TargetRespReadyStsHandle(I3C_CORE_Type *base, cy_stc_i3c_context_t *
     uint32_t timeout = MAX_I3C_TRANSACTION_TIMEOUT;
 
     respCmdPort = I3C_CORE_RESPONSE_QUEUE_PORT(base);
-    cccHeader = _FLD2VAL(I3C_CORE_TARGET_RESPONSE_QUEUE_PORT_CCC_HDR_HEADER, respCmdPort);
+    cccHeader = (uint8_t)_FLD2VAL(I3C_CORE_TARGET_RESPONSE_QUEUE_PORT_CCC_HDR_HEADER, respCmdPort);
 
     if(0UL != (respCmdPort & I3C_CORE_TARGET_RESPONSE_QUEUE_PORT_ERR_STS_Msk))
     {
@@ -7091,7 +7089,7 @@ static void TargetRespReadyStsHandle(I3C_CORE_Type *base, cy_stc_i3c_context_t *
 
     if(CY_I3C_CCC_DEFTGTS == cccHeader)
     {
-        context->deftgts_count = _FLD2VAL(I3C_CORE_TARGET_RESPONSE_QUEUE_PORT_DATA_LENGTH_LSB, respCmdPort);
+        context->deftgts_count = (uint8_t)_FLD2VAL(I3C_CORE_TARGET_RESPONSE_QUEUE_PORT_DATA_LENGTH_LSB, respCmdPort);
         if(NULL != context->cbEvents)
         {
             context->cbEvents(CY_I3C_DEFTGT_EVENT);
@@ -7167,6 +7165,10 @@ static void TargetRespReadyStsHandle(I3C_CORE_Type *base, cy_stc_i3c_context_t *
             context->ATM0Enabled = false;
             I3C->TIMING_CNT_CTRL &= ~I3C_TIMING_CNT_CTRL_CNT_ENABLE_Msk;
         }
+        else
+        {
+            /* No action required */
+        }
         return;
     }
     /* Handle the RSTACT CCC*/
@@ -7179,8 +7181,8 @@ static void TargetRespReadyStsHandle(I3C_CORE_Type *base, cy_stc_i3c_context_t *
         cccCmd.data = &payload;
         cccCmd.data->data = &(context->resetMode);
         cccCmd.data->len = 1U;
-        if (I3C_CORE_TARGET_RESPONSE_QUEUE_PORT_RX_RSP_Msk & respCmdPort){       /*rstact write command response*/
-            data  = _FLD2VAL(I3C_CORE_TARGET_RESPONSE_QUEUE_PORT_DEFINING_BYTE, respCmdPort);
+        if (0U != (I3C_CORE_TARGET_RESPONSE_QUEUE_PORT_RX_RSP_Msk & respCmdPort)){       /*rstact write command response*/
+            data  = (uint8_t)_FLD2VAL(I3C_CORE_TARGET_RESPONSE_QUEUE_PORT_DEFINING_BYTE, respCmdPort);
             if(data > (uint8_t)CY_I3C_CHIP_RESET){
                 return;
             }
@@ -7190,18 +7192,18 @@ static void TargetRespReadyStsHandle(I3C_CORE_Type *base, cy_stc_i3c_context_t *
             /* reconfiguring vendor ccc for RSTACT*/
             cccCmd.data->data = &(context->resetMode);
             cccCmd.db = 0x00U;
-            Cy_I3C_ConfigureVendorCCC(base, &cccCmd, 2U);
+            (void)Cy_I3C_ConfigureVendorCCC(base, &cccCmd, 2U);
             cccCmd.db = 0x01U;
-            Cy_I3C_ConfigureVendorCCC(base, &cccCmd, 3U);
+            (void)Cy_I3C_ConfigureVendorCCC(base, &cccCmd, 3U);
 
         }else{                                                              /*rstact read command response*/
             /* reconfiguring vendor ccc for RSTACT*/
             if(0U == _FLD2VAL(I3C_CORE_TARGET_RESPONSE_QUEUE_PORT_DEFINING_BYTE, respCmdPort)){
                 cccCmd.db = 0x00U;
-                Cy_I3C_ConfigureVendorCCC(base, &cccCmd, 2U);
+                (void)Cy_I3C_ConfigureVendorCCC(base, &cccCmd, 2U);
             }else{
                 cccCmd.db = 0x01U;
-                Cy_I3C_ConfigureVendorCCC(base, &cccCmd, 3U);
+                (void)Cy_I3C_ConfigureVendorCCC(base, &cccCmd, 3U);
             }
         }
         return;
@@ -7210,7 +7212,7 @@ static void TargetRespReadyStsHandle(I3C_CORE_Type *base, cy_stc_i3c_context_t *
     else if(CY_I3C_CCC_DEVCTRL == cccHeader)
     {
         uint8_t data[6] = {0};
-        uint8_t len = _FLD2VAL(I3C_CORE_TARGET_RESPONSE_QUEUE_PORT_DATA_LENGTH_LSB, respCmdPort);
+        uint8_t len = (uint8_t)_FLD2VAL(I3C_CORE_TARGET_RESPONSE_QUEUE_PORT_DATA_LENGTH_LSB, respCmdPort);
         if ((len == 0U) || (CY_I3C_SUCCESS != Cy_I3C_TargetGetCCCData(base, (uint8_t*)&data, len, context)))
         {
             return;
@@ -7225,7 +7227,7 @@ static void TargetRespReadyStsHandle(I3C_CORE_Type *base, cy_stc_i3c_context_t *
             isPECEnabled = (bool)(data[2] & CY_I3C_BIT(7));
         }else
         if (addrMask == MULTICAST_CMD){            /*multicast condition*/
-            if(( ( data[1]>>1 & CY_I3C_GENMASK(6U,3U) ) & addr) == ( data[1]>>1 & CY_I3C_GENMASK(6U,3U) )){
+            if(( ( ((uint32_t)data[1])>>1 & CY_I3C_GENMASK(6U,3U) ) & addr) == ( ((uint32_t)data[1])>>1 & CY_I3C_GENMASK(6U,3U) )){
                 isPECEnabled = (bool)(data[2] & CY_I3C_BIT(7));
             }
         }else
@@ -7234,6 +7236,10 @@ static void TargetRespReadyStsHandle(I3C_CORE_Type *base, cy_stc_i3c_context_t *
                 isPECEnabled = (bool)(data[2] & CY_I3C_BIT(7));
 
             }
+        }
+        else
+        {
+            /* No action required */
         }
 
         if(isPECEnabled){
@@ -7248,10 +7254,10 @@ static void TargetRespReadyStsHandle(I3C_CORE_Type *base, cy_stc_i3c_context_t *
     /* Handle the vendor CCC response*/
     else{
         cy_stc_i3c_target_ccc_resp_t cccData;
-        cccData.cmd = _FLD2VAL(I3C_CORE_TARGET_RESPONSE_QUEUE_PORT_CCC_HDR_HEADER, respCmdPort);
-        cccData.db = _FLD2VAL(I3C_CORE_TARGET_RESPONSE_QUEUE_PORT_DEFINING_BYTE, respCmdPort);
-        cccData.len = _FLD2VAL(I3C_CORE_TARGET_RESPONSE_QUEUE_PORT_DATA_LENGTH_LSB, respCmdPort);
-        cccData.rxRsp = _FLD2VAL(I3C_CORE_TARGET_RESPONSE_QUEUE_PORT_RX_RSP, respCmdPort);
+        cccData.cmd = (uint8_t)_FLD2VAL(I3C_CORE_TARGET_RESPONSE_QUEUE_PORT_CCC_HDR_HEADER, respCmdPort);
+        cccData.db = (uint8_t)_FLD2VAL(I3C_CORE_TARGET_RESPONSE_QUEUE_PORT_DEFINING_BYTE, respCmdPort);
+        cccData.len = (uint8_t)_FLD2VAL(I3C_CORE_TARGET_RESPONSE_QUEUE_PORT_DATA_LENGTH_LSB, respCmdPort);
+        cccData.rxRsp = (_FLD2VAL(I3C_CORE_TARGET_RESPONSE_QUEUE_PORT_RX_RSP, respCmdPort) != 0UL);
 
         context->cccRespEvents(&cccData);
     }
@@ -7689,7 +7695,7 @@ cy_en_i3c_status_t Cy_I3C_GetIbiPayload(I3C_CORE_Type *base, uint8_t *buffer, ui
 
     for(index = 0UL; index < wd_size; index++){
         value = I3C_CORE_IBI_QUEUE_DATA(base);
-        *((uint32_t *)buffer + buffer_index++) = value;
+        *((uint32_t *)(void *)buffer + buffer_index++) = value;
     }
     buffer_index *= 4UL;
     for(index = 0UL; index < byte_size; index++){
@@ -7737,7 +7743,7 @@ cy_en_i3c_status_t EnableIbiPayload(I3C_CORE_Type *base, uint8_t targetAddress, 
         return CY_I3C_BAD_PARAM;
     }
 
-    pos = GetI3CDevAddrPos(base, targetAddress, context);
+    pos = (uint8_t)(GetI3CDevAddrPos(base, targetAddress, context));
 
     value = Cy_I3C_ReadFromDeviceAddressTable(base, pos);
     value |= I3C_CORE_DEV_ADDR_TABLE_LOC1_IBI_WITH_DATA_Msk;
@@ -7782,7 +7788,7 @@ cy_en_i3c_status_t DisableIbiPayload(I3C_CORE_Type *base, uint8_t targetAddress,
         return CY_I3C_BAD_PARAM;
     }
 
-    pos = GetI3CDevAddrPos(base, targetAddress, context);
+    pos = (uint8_t)(GetI3CDevAddrPos(base, targetAddress, context));
 
     value = Cy_I3C_ReadFromDeviceAddressTable(base, pos);
     value &= ~I3C_CORE_DEV_ADDR_TABLE_LOC1_IBI_WITH_DATA_Msk;
@@ -7829,7 +7835,7 @@ bool CY_I3C_isIbiPayloadEnabled(I3C_CORE_Type *base, uint8_t targetAddress, cy_s
         return false;
     }
 
-    pos = GetI3CDevAddrPos(base, targetAddress, context);
+    pos = (uint8_t)(GetI3CDevAddrPos(base, targetAddress, context));
 
     value = Cy_I3C_ReadFromDeviceAddressTable(base, pos);
 

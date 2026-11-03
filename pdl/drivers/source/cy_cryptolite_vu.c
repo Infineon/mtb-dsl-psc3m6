@@ -90,7 +90,7 @@ bool Cy_Cryptolite_Vu_test_less_than(CRYPTOLITE_Type *base, cy_stc_cryptolite_de
 
 void Cy_Cryptolite_Vu_lsl (uint8_t* p_z, uint32_t word_size_z, uint8_t* p_a, uint32_t word_size_a, uint32_t bit_sh)
 {
-   uint32_t  word_sh     = bit_sh >> 5;
+   uint32_t  word_sh     = bit_sh >> 5U;
    uint32_t  bit_offset  = bit_sh & 31U;
    uint32_t* p_z_uint32  = (uint32_t *) (void *)p_z;
    uint32_t* p_a_uint32  = (uint32_t *) (void *)p_a;

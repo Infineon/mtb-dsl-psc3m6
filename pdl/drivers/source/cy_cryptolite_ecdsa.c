@@ -962,7 +962,7 @@ cy_en_cryptolite_status_t Cy_Cryptolite_ECC_Free(CRYPTOLITE_Type *base,
 * \return status code. See \ref cy_en_cryptolite_status_t.
 *
 *******************************************************************************/
-cy_en_cryptolite_status_t Cy_Cryptolite_ECC_Reset(CRYPTOLITE_Type *base,
+static cy_en_cryptolite_status_t Cy_Cryptolite_ECC_Reset(CRYPTOLITE_Type *base,
                             cy_stc_cryptolite_context_ecdsa_t *cfContext)
 {
     if(base == NULL || cfContext == NULL)

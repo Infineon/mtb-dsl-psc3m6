@@ -31,6 +31,7 @@
   <FittingRules>
     <MappingRules>
       <IpBlock name="mxs40mcpass" version="3" />
+      <IpBlock name="mxs40mcpass" version="4" />
       <Resource name="pass\.sar"/>
     </MappingRules>
   </FittingRules>
@@ -56,6 +57,7 @@
   <Parameters>
     <ParamDoc id="pdlDoc" name="Configuration Help" group="Overview" default="file:///`${cy_libs_path()}`/docs/html/group__group__hppass__sar.html" linkText="Open HPPASS SAR Documentation" visible="true" desc="Opens the Peripheral Driver Library Documentation" />
     <ParamBool id="debug" name="debug" group="Internal" default="false" visible="false" editable="false" desc="" />
+    <ParamBool id="isV4" name="isV4" group="Internal" default="`${getVersion() &gt;= 4}`" visible="`${debug}`" editable="false" desc="True for MCPASS v4: 1 CSG group / 3 slices, 32 SAR channels, no direct samplers, no sampler gain, no AFE PGA, no standalone DAC, no 3P3Z filter." />
     <ParamString id="passRsc" name="hppass Resource" group="Internal" default="pass[0]" visible="`${debug}`" editable="false" desc="" />
     <ParamBool id="passUsed" name="hppass Used" group="Internal" default="`${isBlockUsed(passRsc)}`" visible="`${debug}`" editable="false" desc="" />
     <ParamBool id="passInit" name="hppass Init" group="Internal" default="`${passUsed ? getExposedMember(passRsc, &quot;init&quot;) : &quot;false&quot;}`" visible="true" editable="false" desc="" />
@@ -163,10 +165,10 @@
       <Member name="gainCal"   value="`${gainCalibEn}`" />
       <Member name="chanId"    value="`${chanIdEn}`" />
       <Member name="aroute"    value="true" />
-      <Member name="dirSampEnMsk" value="`${toHex(dirSampEn)}`U" />
+      <Member name="dirSampEnMsk" value="`${toHex(isV4 ? 0 : dirSampEn)}`U" />
       <Member name="muxSampEnMsk" value="`${toHex(muxSampEn)}`U" />
       <Member name="holdCount" value="`${holdCount}`U" />
-      <ConfigArray name="dirSampGain" type="nested" const="false" public="true" include="true" >
+      <ConfigArray name="dirSampGain" type="nested" const="false" public="true" include="`${!isV4}`" >
         <ArrayElement value="`${dirSampUsed$idx{0} ? getExposedMember(dirSampRcs$idx{0}, &quot;gain&quot;) : odd$idx{0} ? dirPosSampUsed$idx{0} ? getExposedMember(dirPosSampRcs$idx{0}, &quot;diff&quot;) ? getExposedMember(dirPosSampRcs$idx{0}, &quot;gain&quot;) : &quot;CY_HPPASS_SAR_SAMP_GAIN_1&quot; : &quot;CY_HPPASS_SAR_SAMP_GAIN_1&quot; : &quot;CY_HPPASS_SAR_SAMP_GAIN_1&quot;}`" count="12" />
       </ConfigArray>
       <ConfigArray name="muxSampGain" type="nested" const="false" public="true" include="true" >
@@ -178,7 +180,7 @@
         <ArrayElement value="`${sampTim2}`U" />
       </ConfigArray>
       <ConfigArray name="chan" type="nested" const="false" public="true" include="true" >
-        <ArrayElement value="`${chanUsed$idx{0} ? &quot;&amp;&quot; . getExposedMember(chanRsc$idx{0}, &quot;cfgName&quot;) : &quot;NULL&quot;}`" count="36" />
+        <ArrayElement value="`${chanUsed$idx{0} ? &quot;&amp;&quot; . getExposedMember(chanRsc$idx{0}, &quot;cfgName&quot;) : &quot;NULL&quot;}`" count="36" include="`${!isV4 || ($idx{0} &lt; 32)}`" />
       </ConfigArray>
       <ConfigArray name="grp" type="nested" const="false" public="true" include="true" >
         <ArrayElement value="`${grpUsed$idx{0} ? &quot;&amp;&quot; . getExposedMember(grpRsc$idx{0}, &quot;cfgName&quot;) : &quot;NULL&quot;}`" count="8" />

@@ -807,7 +807,10 @@ cy_en_syspm_boot_mode_t Cy_SysPm_GetBootMode(void)
     resCause = SRSS_RES_CAUSE;
     resCause2 = SRSS_RES_CAUSE2;
 
-    if((resCause == 0UL) || (resCause2 == 0UL))
+    /* Warm/Cold boot can only be detected when no reset cause at all is latched.
+     * RES_CAUSE and RES_CAUSE2 record disjoint reset sources, so a genuine reset
+     * leaves one register non-zero and the other zero - both must be zero here. */
+    if((resCause == 0UL) && (resCause2 == 0UL))
     {
         switch(Cy_SysPm_GetDeepSleepMode())
         {

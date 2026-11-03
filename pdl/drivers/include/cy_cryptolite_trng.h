@@ -792,8 +792,7 @@ __STATIC_INLINE uint8_t Cy_Cryptolite_Trng_GetRoStatus(CRYPTOLITE_Type *base, cy
 __STATIC_INLINE void Cy_Cryptolite_Trng_SetRoStatus(CRYPTOLITE_Type *base,
                                                         cy_en_cryptolite_trng_ro_sel_t roSelector, uint8_t roStatus)
 {
-    CY_MISRA_DEVIATE_LINE('MISRA C-2012 Rule 10.6','enum cy_en_cryptolite_trng_ro_sel_t to uint32_t conversion intentional.');
-    uint32_t roMask = 1U << (uint32_t)roSelector;
+    uint32_t roMask = (uint32_t)1U << (uint32_t)roSelector;
     uint32_t roData = (REG_CRYPTOLITE_TRNG_CTL1(base) & ~roMask) | (((uint32_t)roStatus != 0U) ? roMask : 0U);
     REG_CRYPTOLITE_TRNG_CTL1(base) = roData;
 }

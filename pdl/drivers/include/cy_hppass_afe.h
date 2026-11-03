@@ -362,8 +362,13 @@ extern "C" {
 */
 
 #define CY_HPPASS_AFE_TRIGGER_SELECT_NUM       (15U) /**< The number Triggers available. */
+#if (CY_IP_MXS40MCPASS_VERSION >= 4u)
+#define CY_HPPASS_AFE_NUM_CONFIG_STRUCTS       (3U)  /**< The number of AFE Config structures available */
+#define CY_HPPASS_AFE_NUM_INSTANCE             (3U)  /**< The number of AFE instance available */
+#else
 #define CY_HPPASS_AFE_NUM_CONFIG_STRUCTS       (4U)  /**< The number of AFE Config structures available */
 #define CY_HPPASS_AFE_NUM_INSTANCE             (4U)  /**< The number of AFE instance available */
+#endif
 #define CY_HPPASS_AFE_CONFIG_STRUCT_VALID(confIdx)               (CY_HPPASS_AFE_NUM_CONFIG_STRUCTS > (confIdx)) /**< For validating the config struct index passed */
 #define CY_HPPASS_AFE_INDEX_VALID(afeIdx)                    (CY_HPPASS_AFE_NUM_INSTANCE > (afeIdx))        /**< For validating the AFE instance index passed */
 #define CY_HPPASS_AFE_TRIGGER_NUMBER_VALID(trigger_number)   (CY_HPPASS_AFE_TRIGGER_SELECT_NUM > (trigger_number))  /**< For validating the trigger number passed */
@@ -772,7 +777,11 @@ __STATIC_INLINE cy_en_hppass_status_t Cy_HPPASS_AFE_InputConfig(uint8_t afeIdx, 
 * \param gain
 *  Gain value. \ref cy_en_hppass_afe_gain_t
 *
+* \note This function is not available on devices without a Programmable Gain
+*       Amplifier (\ref CY_HPPASS_AFE_PGA_PRESENT is 0, e.g. MCPASS v4).
+*
 *******************************************************************************/
+#if (CY_HPPASS_AFE_PGA_PRESENT)
 __STATIC_INLINE cy_en_hppass_status_t Cy_HPPASS_AFE_GainConfig(uint8_t afeIdx, uint8_t confIdx, cy_en_hppass_afe_gain_t gain)
 {
     CY_ASSERT_L1(CY_HPPASS_AFE_INDEX_VALID(afeIdx));
@@ -780,6 +789,7 @@ __STATIC_INLINE cy_en_hppass_status_t Cy_HPPASS_AFE_GainConfig(uint8_t afeIdx, u
     CY_REG32_CLR_SET(HPPASS_AFE_CONFIG(HPPASS_BASE, afeIdx, confIdx), HPPASS_AFE_AFE_AFE_CONFIG_OPAMP_GAIN, (uint32_t)gain);
     return (cy_en_hppass_status_t)CY_HPPASS_SUCCESS;
 }
+#endif /* CY_HPPASS_AFE_PGA_PRESENT */
 
 /*******************************************************************************
 * Function Name: Cy_HPPASS_AFE_Init
@@ -823,7 +833,7 @@ __STATIC_INLINE cy_en_hppass_status_t Cy_HPPASS_AFE_Init(uint8_t afeIdx, const c
     {
         for (uint32_t i = 0UL; i < CY_HPPASS_AFE_NUM_CONFIG_STRUCTS; i++)
         {
-            result |= (cy_rslt_t)Cy_HPPASS_AFE_Config(afeIdx, i, &config->afe_gain_config[i]);
+            result |= (cy_rslt_t)Cy_HPPASS_AFE_Config(afeIdx, (uint8_t)i, &config->afe_gain_config[i]);
         }
         HPPASS_AFE_CNFGCTL(HPPASS_BASE, afeIdx) = _VAL2FLD(HPPASS_AFE_AFE_AFECONFIG_CTRL_MUX_CTRL, (uint32_t)config->config_ctl)  |
                                                   _VAL2FLD(HPPASS_AFE_AFE_AFECONFIG_CTRL_AFEMUX_CONFIG_TR_SEL, config->trigger_select);

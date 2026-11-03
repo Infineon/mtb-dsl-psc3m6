@@ -57,6 +57,11 @@
 #define _CY_PDL_SYSCLK_PPC_SECURED_LF		        (CYCFG_PPC_SECURED_SRSS_MAIN)
 #endif /* !defined(_CY_PDL_SYSCLK_PPC_SECURED_LF) */
 
+#if !defined(CYCFG_PPC_SECURED_PERI_PCLK1_MAIN)
+/* Not all devices expose a second PERI PCLK group - default to not-secured (0) when the configurator macro is absent. */
+#define CYCFG_PPC_SECURED_PERI_PCLK1_MAIN           (0)
+#endif /* !defined(CYCFG_PPC_SECURED_PERI_PCLK1_MAIN) */
+
 #if !defined(_CY_PDL_SYSCLK_PPC_SECURED_PERI_PCLK)
 #define _CY_PDL_SYSCLK_PPC_SECURED_PERI_PCLK        (CYCFG_PPC_SECURED_PERI_PCLK0_MAIN || CYCFG_PPC_SECURED_PERI_PCLK1_MAIN)
 #endif /* !defined(_CY_PDL_SYSCLK_PPC_SECURED_PERI_PCLK) */

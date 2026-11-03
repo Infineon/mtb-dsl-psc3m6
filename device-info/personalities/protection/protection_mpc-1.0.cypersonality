@@ -303,6 +303,7 @@
   <ConfigFirmware>
     <ConfigInclude value='cy_device.h' />
     <ConfigInclude value='cy_mpc.h' include='`${isBlockUsed("vres[0].memory[0]")}`' />
+    <ConfigInclude value='cy_mpc.h' include='true' guard='defined(CY_DEVICE_XDPP2XXX)' />
     <ConfigInclude value='mtb_srf.h' include='`${isBlockUsed("vres[0].memory[0]")}`' guard='defined(COMPONENT_SECURE_DEVICE) &amp;&amp; defined(COMPONENT_MW_MTB_SRF) &amp;&amp; !defined(CY_SRF_DISABLE)' />
 
     <ConfigInclude value='stdbool.h' include='`${isBlockUsed("vres[0].memory[0]")}`' public='source' />

@@ -75,7 +75,7 @@
 
 
 #if  defined (CY_IP_MXS40SSRSS) || defined (CY_IP_MXS28SRSS) || defined(CY_IP_MXS22SRSS)
-#if (CY_IP_MXS22SRSS_VERSION == 2UL)
+#if (defined (CY_IP_MXS22SRSS) && (CY_IP_MXS22SRSS_VERSION == 2UL))
 #define CY_SRSS_RES_CAUSE2_CSV_LOSS_Msk    (RSTCTL_MAIN_LV_RES_CAUSE2_RESET_CSV_HF_Msk) // INTEGRATION_SRSS20_CASE1 Found an alternative for SRSS define. Need verify
 #define CY_SRSS_RES_CAUSE2_CSV_LOSS_Pos    (RSTCTL_MAIN_LV_RES_CAUSE2_RESET_CSV_HF_Pos) // INTEGRATION_SRSS20_CASE1 Found an alternative for SRSS define. Need verify
 #define CY_SRSS_RES_CAUSE2_CSV_ERROR_Msk    (RSTCTL_MAIN_LV_RES_CAUSE2_RESET_CSV_REF_Msk) // INTEGRATION_SRSS20_CASE1 Found an alternative for SRSS define. Need verify
@@ -216,39 +216,39 @@ uint32_t Cy_SysLib_GetResetReason(void)
 #if (SRSS_POR_PRESENT)
     uint32_t value =  0UL;
 #endif
-    if(0 != _FLD2VAL(RSTCTL_MAIN_LV_RES_CAUSE_RESET_ACT_FAULT, SRSS_RES_CAUSE))
+    if(0U != _FLD2VAL(RSTCTL_MAIN_LV_RES_CAUSE_RESET_ACT_FAULT, SRSS_RES_CAUSE))
     {
         retVal |= CY_SYSLIB_RESET_ACT_FAULT;
     }
-    if(0 != _FLD2VAL(RSTCTL_MAIN_LV_RES_CAUSE_RESET_TC_DBGRESET, SRSS_RES_CAUSE))
+    if(0U != _FLD2VAL(RSTCTL_MAIN_LV_RES_CAUSE_RESET_TC_DBGRESET, SRSS_RES_CAUSE))
     {
         retVal |= CY_SYSLIB_RESET_TC_DBGRESET;
     }
-    if(0 != _FLD2VAL(RSTCTL_MAIN_LV_RES_CAUSE_RESET_SOFT, SRSS_RES_CAUSE))
+    if(0U != _FLD2VAL(RSTCTL_MAIN_LV_RES_CAUSE_RESET_SOFT, SRSS_RES_CAUSE))
     {
         retVal |= CY_SYSLIB_RESET_SOFT0;
     }
-    if(0 != _FLD2VAL(RSTCTL_MAIN_LV_RES_CAUSE_RESET_SOFT1, SRSS_RES_CAUSE))
+    if(0U != _FLD2VAL(RSTCTL_MAIN_LV_RES_CAUSE_RESET_SOFT1, SRSS_RES_CAUSE))
     {
         retVal |= CY_SYSLIB_RESET_SOFT1;
     }
-    if(0 != _FLD2VAL(RSTCTL_MAIN_LV_RES_CAUSE_RESET_SOFT2, SRSS_RES_CAUSE))
+    if(0U != _FLD2VAL(RSTCTL_MAIN_LV_RES_CAUSE_RESET_SOFT2, SRSS_RES_CAUSE))
     {
         retVal |= CY_SYSLIB_RESET_SOFT2;
     }
-    if(0 != _FLD2VAL(RSTCTL_MAIN_LV_RES_CAUSE_RESET_MCWDT0, SRSS_RES_CAUSE))
+    if(0U != _FLD2VAL(RSTCTL_MAIN_LV_RES_CAUSE_RESET_MCWDT0, SRSS_RES_CAUSE))
     {
         retVal |= CY_SYSLIB_RESET_SWWDT0;
     }
-    if(0 != _FLD2VAL(RSTCTL_MAIN_LV_RES_CAUSE_RESET_MCWDT1, SRSS_RES_CAUSE))
+    if(0U != _FLD2VAL(RSTCTL_MAIN_LV_RES_CAUSE_RESET_MCWDT1, SRSS_RES_CAUSE))
     {
         retVal |= CY_SYSLIB_RESET_SWWDT1;
     }
-    if(0 != _FLD2VAL(RSTCTL_MAIN_LV_RES_CAUSE_RESET_MCWDT2, SRSS_RES_CAUSE))
+    if(0U != _FLD2VAL(RSTCTL_MAIN_LV_RES_CAUSE_RESET_MCWDT2, SRSS_RES_CAUSE))
     {
         retVal |= CY_SYSLIB_RESET_SWWDT2;
     }
-    if(0 != _FLD2VAL(RSTCTL_MAIN_LV_RES_CAUSE_RESET_MCWDT3, SRSS_RES_CAUSE))
+    if(0U != _FLD2VAL(RSTCTL_MAIN_LV_RES_CAUSE_RESET_MCWDT3, SRSS_RES_CAUSE))
     {
         retVal |= CY_SYSLIB_RESET_SWWDT3;
     }
@@ -276,21 +276,21 @@ uint32_t Cy_SysLib_GetResetReason(void)
     }
 #if (SRSS_POR_PRESENT)
     value = _FLD2VAL(RSTCTL_MAIN_HV_RES_CAUSE_EXTEND_RESET_WDT, SRSS_RES_CAUSE_EXTEND);
-    if(0 != value)
+    if(0U != value)
     {
-        if(value & ((uint32)1 << 0))
+        if(0U != (value & ((uint32)1 << 0)))
         {
             retVal |= CY_SYSLIB_RESET_HWWDT0;
         }
-        if(value & ((uint32)1 << 1))
+        if(0U != (value & ((uint32)1 << 1)))
         {
             retVal |= CY_SYSLIB_RESET_HWWDT1;
         }
-        if(value & ((uint32)1 << 2))
+        if(0U != (value & ((uint32)1 << 2)))
         {
             retVal |= CY_SYSLIB_RESET_HWWDT2;
         }
-        if(value & ((uint32)1 << 3))
+        if(0U != (value & ((uint32)1 << 3)))
         {
             retVal |= CY_SYSLIB_RESET_HWWDT3;
         }
@@ -329,47 +329,47 @@ uint32_t Cy_SysLib_GetResetReason(void)
     }
 #endif
 #else
-    if(0 != _FLD2VAL(SRSS_RES_CAUSE_RESET_WDT, SRSS_RES_CAUSE))
+    if(0U != _FLD2VAL(SRSS_RES_CAUSE_RESET_WDT, SRSS_RES_CAUSE))
     {
         retVal |= CY_SYSLIB_RESET_HWWDT;
     }
-    if(0 != _FLD2VAL(SRSS_RES_CAUSE_RESET_ACT_FAULT, SRSS_RES_CAUSE))
+    if(0U != _FLD2VAL(SRSS_RES_CAUSE_RESET_ACT_FAULT, SRSS_RES_CAUSE))
     {
         retVal |= CY_SYSLIB_RESET_ACT_FAULT;
     }
-    if(0 != _FLD2VAL(SRSS_RES_CAUSE_RESET_DPSLP_FAULT, SRSS_RES_CAUSE))
+    if(0U != _FLD2VAL(SRSS_RES_CAUSE_RESET_DPSLP_FAULT, SRSS_RES_CAUSE))
     {
         retVal |= CY_SYSLIB_RESET_DPSLP_FAULT;
     }
-    if(0 != _FLD2VAL(SRSS_RES_CAUSE_RESET_TC_DBGRESET, SRSS_RES_CAUSE))
+    if(0U != _FLD2VAL(SRSS_RES_CAUSE_RESET_TC_DBGRESET, SRSS_RES_CAUSE))
     {
         retVal |= CY_SYSLIB_RESET_TC_DBGRESET;
     }
-    if(0 != _FLD2VAL(SRSS_RES_CAUSE_RESET_SOFT, SRSS_RES_CAUSE))
+    if(0U != _FLD2VAL(SRSS_RES_CAUSE_RESET_SOFT, SRSS_RES_CAUSE))
     {
         retVal |= CY_SYSLIB_RESET_SOFT0;
     }
-    if(0 != _FLD2VAL(SRSS_RES_CAUSE_RESET_SOFT1, SRSS_RES_CAUSE))
+    if(0U != _FLD2VAL(SRSS_RES_CAUSE_RESET_SOFT1, SRSS_RES_CAUSE))
     {
         retVal |= CY_SYSLIB_RESET_SOFT1;
     }
-    if(0 != _FLD2VAL(SRSS_RES_CAUSE_RESET_SOFT2, SRSS_RES_CAUSE))
+    if(0U != _FLD2VAL(SRSS_RES_CAUSE_RESET_SOFT2, SRSS_RES_CAUSE))
     {
         retVal |= CY_SYSLIB_RESET_SOFT2;
     }
-    if(0 != _FLD2VAL(SRSS_RES_CAUSE_RESET_MCWDT0, SRSS_RES_CAUSE))
+    if(0U != _FLD2VAL(SRSS_RES_CAUSE_RESET_MCWDT0, SRSS_RES_CAUSE))
     {
         retVal |= CY_SYSLIB_RESET_SWWDT0;
     }
-    if(0 != _FLD2VAL(SRSS_RES_CAUSE_RESET_MCWDT1, SRSS_RES_CAUSE))
+    if(0U != _FLD2VAL(SRSS_RES_CAUSE_RESET_MCWDT1, SRSS_RES_CAUSE))
     {
         retVal |= CY_SYSLIB_RESET_SWWDT1;
     }
-    if(0 != _FLD2VAL(SRSS_RES_CAUSE_RESET_MCWDT2, SRSS_RES_CAUSE))
+    if(0U != _FLD2VAL(SRSS_RES_CAUSE_RESET_MCWDT2, SRSS_RES_CAUSE))
     {
         retVal |= CY_SYSLIB_RESET_SWWDT2;
     }
-    if(0 != _FLD2VAL(SRSS_RES_CAUSE_RESET_MCWDT3, SRSS_RES_CAUSE))
+    if(0U != _FLD2VAL(SRSS_RES_CAUSE_RESET_MCWDT3, SRSS_RES_CAUSE))
     {
         retVal |= CY_SYSLIB_RESET_SWWDT3;
     }
@@ -378,7 +378,7 @@ uint32_t Cy_SysLib_GetResetReason(void)
         retVal |= CY_SYSLIB_RESET_DS_OFF_WAKEUP;
     }
 	#endif
-    #if (CY_IP_MXS22SRSS_VERSION == 2UL)
+    #if (defined (CY_IP_MXS22SRSS) && (CY_IP_MXS22SRSS_VERSION == 2UL))
     if(0U != _FLD2VAL(PWRCTL_MAIN_HV_HIBERNATE_PWR_HIBERNATE_TOKEN, SRSS_PWR_HIBERNATE)) // INTEGRATION_SRSS20_CASE1 Found an alternative for SRSS define. Need verify
     #else
     if(CY_SYSLIB_HIBERNATE_TOKEN == _FLD2VAL(SRSS_PWR_HIBERNATE_TOKEN, SRSS_PWR_HIBERNATE))
@@ -452,7 +452,7 @@ void Cy_SysLib_ClearResetReason(void)
     SRSS_RES_CAUSE_EXTEND = 0xFFFFFFFFU;
 #endif /* defined(CY_IP_MXS22SRSS) && (SRSS_POR_PRESENT) */
 
-    #if (CY_IP_MXS22SRSS_VERSION == 2UL)
+    #if (defined (CY_IP_MXS22SRSS) && (CY_IP_MXS22SRSS_VERSION == 2UL))
     if(0U != _FLD2VAL(PWRCTL_MAIN_HV_HIBERNATE_PWR_HIBERNATE_TOKEN, SRSS_PWR_HIBERNATE)) // INTEGRATION_SRSS20_CASE1 Found an alternative for SRSS define. Need verify
     #else
 	if(0U != _FLD2VAL(SRSS_PWR_HIBERNATE_TOKEN, SRSS_PWR_HIBERNATE))
@@ -462,7 +462,7 @@ void Cy_SysLib_ClearResetReason(void)
 #if CY_CPU_CORTEX_M4 && defined (CY_DEVICE_SECURE)
         CY_PRA_REG32_CLR_SET(CY_PRA_INDX_SRSS_PWR_HIBERNATE, SRSS_PWR_HIBERNATE_TOKEN, 0UL);
 #else
-    #if (CY_IP_MXS22SRSS_VERSION == 2UL)
+    #if (defined (CY_IP_MXS22SRSS) && (CY_IP_MXS22SRSS_VERSION == 2UL))
         SRSS_PWR_HIBERNATE &= ~PWRCTL_MAIN_HV_HIBERNATE_PWR_HIBERNATE_TOKEN_Msk; // INTEGRATION_SRSS20_CASE1 Found an alternative for SRSS define. Need verify
     #else
         SRSS_PWR_HIBERNATE &= ~SRSS_PWR_HIBERNATE_TOKEN_Msk;
@@ -833,13 +833,13 @@ void Cy_SysLib_ClearDSRAMWarmBootEntryStatus(void)
 #if defined (CY_IP_MXS40SSRSS)
 bool Cy_SysLib_DebugSessionActive(SRSS_Type *base)
 {
-    CY_ASSERT_L2(base);
+    CY_ASSERT_L2(NULL != base);
     return ((bool)(_FLD2VAL(SRSS_PWR_CTL_DEBUG_SESSION, base->PWR_CTL)));
 }
 
 void Cy_SysLib_DebugCtiMuxConnect(cy_syslib_debug_cti_t *base, uint32_t inTrig, uint32_t outTrig, uint8_t channel, bool enable)
 {
-    CY_ASSERT_L2(base);
+    CY_ASSERT_L2(NULL != base);
     CY_ASSERT_L2(inTrig < DEBUG_TRC_CTI_CTIINEN_COUNT);
     CY_ASSERT_L2(outTrig < DEBUG_TRC_CTI_CTIOUTEN_COUNT);
     CY_ASSERT_L2(channel < DEBUG_TRC_CTI_TR_CHANNEL_COUNT);
@@ -866,7 +866,7 @@ void Cy_SysLib_DebugCtiMuxConnect(cy_syslib_debug_cti_t *base, uint32_t inTrig, 
 #if !defined (CY_DEVICE_ACW)
 cy_en_syslib_lcs_mode_t Cy_SysLib_GetDeviceLCS(cy_syslib_lcs_data_t *base)
 {
-    CY_ASSERT_L2(base);
+    CY_ASSERT_L2(NULL != base);
 
     cy_en_syslib_lcs_mode_t lcsMode;
 
@@ -878,6 +878,22 @@ cy_en_syslib_lcs_mode_t Cy_SysLib_GetDeviceLCS(cy_syslib_lcs_data_t *base)
 #else
     lcsMode = (cy_en_syslib_lcs_mode_t)(CY_GET_REG32(base));
 #endif
+
+#if defined(CY_SFLASH_LCS_NVM_BOOTROW)
+    /* On devices with SFLASH NVM_BOOTROW support, the SECURE LCS transition
+     * is stored in SFLASH NVM_BOOTROW instead of eFUSE BOOTROW, removing the
+     * need for a 2.5V supply to blow eFUSE bits. The eFUSE BOOTROW remains at
+     * NORMAL_PROVISIONED after the SECURE transition. Read the NVM_BOOTROW
+     * SECURE bits [9:8] to detect if the device has transitioned to SECURE. */
+    if (lcsMode == CY_SYSLIB_LCS_NORMAL_PROVISIONED)
+    {
+        uint32_t nvmBootrow = SFLASH_NVM_BOOTROW;
+        if ((nvmBootrow & SFLASH_NVM_BOOTROW_SECURE_Msk) != 0UL)
+        {
+            lcsMode = CY_SYSLIB_LCS_SECURE;
+        }
+    }
+#endif /* defined(CY_SFLASH_LCS_NVM_BOOTROW) */
 
     switch (lcsMode)
     {

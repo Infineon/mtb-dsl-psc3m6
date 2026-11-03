@@ -44,11 +44,11 @@ const cy_stc_cryptolite_trng_config_t cy_cryptolite_trngDefaultConfig =
     (uint8_t)CY_CRYPTOLITE_DEF_TRNG_SAMPLE_CLOCK_DIV,   /* sampleClockDiv */
     (uint8_t)CY_CRYPTOLITE_DEF_TRNG_RED_CLOCK_DIV,      /* reducedClockDiv */
     (uint8_t)CY_CRYPTOLITE_DEF_TRNG_INIT_DELAY,         /* initDelay */
-    CY_CRYPTOLITE_DEF_TRNG_VON_NEUMANN_CORR,            /* vnCorrectorEnable */
-    CY_CRYPTOLITE_DEF_TRNG_AP_ENABLE,                   /* AP test enable */
-    CY_CRYPTOLITE_DEF_TRNG_RC_ENABLE,                   /* RC test enable */
-    CY_CRYPTOLITE_DEF_TRNG_STOP_ON_AP_DETECT,           /* stopOnAPDetect */
-    CY_CRYPTOLITE_DEF_TRNG_STOP_ON_RC_DETECT,           /* stopOnRCDetect */
+    (bool)CY_CRYPTOLITE_DEF_TRNG_VON_NEUMANN_CORR,            /* vnCorrectorEnable */
+    (bool)CY_CRYPTOLITE_DEF_TRNG_AP_ENABLE,                   /* AP test enable */
+    (bool)CY_CRYPTOLITE_DEF_TRNG_RC_ENABLE,                   /* RC test enable */
+    (bool)CY_CRYPTOLITE_DEF_TRNG_STOP_ON_AP_DETECT,           /* stopOnAPDetect */
+    (bool)CY_CRYPTOLITE_DEF_TRNG_STOP_ON_RC_DETECT,           /* stopOnRCDetect */
     CY_CRYPTOLITE_DEF_TRNG_GARO,                        /* garo31Poly */
     CY_CRYPTOLITE_DEF_TRNG_FIRO,                        /* firo31Poly */
     CY_CRYPTOLITE_DEF_TRNG_BITSTREAM_SEL,               /* monBitStreamSelect */

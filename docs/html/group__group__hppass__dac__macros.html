@@ -136,6 +136,12 @@ Macros</h2></td></tr>
 #define&#160;</td><td class="memItemRight" valign="bottom"><b>CY_HPPASS_DAC_INDEX_VALID</b>(dacIdx)&#160;&#160;&#160;(<a class="el" href="group__group__hppass__dac__macros.html#ga4c890e387719b16374260a89c086fd42">CY_HPPASS_DAC_NUM_INSTANCE</a> &gt; (dacIdx))</td></tr>
 <tr class="memdesc:gab24971d6c620c7c432295a970d5ec5c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">For validating the DAC buffer index passed. <br /></td></tr>
 <tr class="separator:gab24971d6c620c7c432295a970d5ec5c8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gadfc35c99300e3653916d5d30b153d8f5"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__group__hppass__dac__macros.html#gadfc35c99300e3653916d5d30b153d8f5">CY_HPPASS_DAC_START_TRIG_VALID</a>(sel)&#160;&#160;&#160;((uint32_t)(sel) &lt;= (uint32_t)<a class="el" href="group__group__hppass__dac__enums.html#gga91a218a284cda8e4ac6fab1acdcc0e6aaca0831d396c85744552648cd235b2f98">CY_HPPASS_DAC_TRIG_AC</a>)</td></tr>
+<tr class="memdesc:gadfc35c99300e3653916d5d30b153d8f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">For validating a DAC buffer start trigger selection.  <br /></td></tr>
+<tr class="separator:gadfc35c99300e3653916d5d30b153d8f5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga6c8bc8ab63919004d2e97e7efe9473f3"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__group__hppass__dac__macros.html#ga6c8bc8ab63919004d2e97e7efe9473f3">CY_HPPASS_DAC_UPDATE_TRIG_VALID</a>(sel)&#160;&#160;&#160;((uint32_t)(sel) &lt;= (uint32_t)<a class="el" href="group__group__hppass__dac__enums.html#gga91a218a284cda8e4ac6fab1acdcc0e6aa5828b7d108b5060d3a52544faf5ecf65">CY_HPPASS_DAC_TRIG_COMP_LVL_INV</a>)</td></tr>
+<tr class="memdesc:ga6c8bc8ab63919004d2e97e7efe9473f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">For validating a DAC buffer update trigger selection.  <br /></td></tr>
+<tr class="separator:ga6c8bc8ab63919004d2e97e7efe9473f3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Macro Definition Documentation</h2>
 <a id="ga871d1544bb4fcc5aabbfb51280ba6f21" name="ga871d1544bb4fcc5aabbfb51280ba6f21"></a>
@@ -254,6 +260,48 @@ Macros</h2></td></tr>
 
 <p>DAC buffer empty interrupt. </p>
 <p>When BUFFERED or HYSTERETIC mode is enabled, this interrupt is set when there is a DAC UPDATE trigger that transfers the buffered value(s) to active value(s) (see mode operation) and it means that the user may write new values to the buffer registers. </p>
+
+</div>
+</div>
+<a id="gadfc35c99300e3653916d5d30b153d8f5" name="gadfc35c99300e3653916d5d30b153d8f5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gadfc35c99300e3653916d5d30b153d8f5">&#9670;&#160;</a></span>CY_HPPASS_DAC_START_TRIG_VALID</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CY_HPPASS_DAC_START_TRIG_VALID</td>
+          <td>(</td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname">sel</td><td>)</td>
+          <td>&#160;&#160;&#160;((uint32_t)(sel) &lt;= (uint32_t)<a class="el" href="group__group__hppass__dac__enums.html#gga91a218a284cda8e4ac6fab1acdcc0e6aaca0831d396c85744552648cd235b2f98">CY_HPPASS_DAC_TRIG_AC</a>)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>For validating a DAC buffer start trigger selection. </p>
+<p>The start trigger accepts Disabled, TR0-TR15 and the Autonomous Controller only. </p>
+
+</div>
+</div>
+<a id="ga6c8bc8ab63919004d2e97e7efe9473f3" name="ga6c8bc8ab63919004d2e97e7efe9473f3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6c8bc8ab63919004d2e97e7efe9473f3">&#9670;&#160;</a></span>CY_HPPASS_DAC_UPDATE_TRIG_VALID</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CY_HPPASS_DAC_UPDATE_TRIG_VALID</td>
+          <td>(</td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname">sel</td><td>)</td>
+          <td>&#160;&#160;&#160;((uint32_t)(sel) &lt;= (uint32_t)<a class="el" href="group__group__hppass__dac__enums.html#gga91a218a284cda8e4ac6fab1acdcc0e6aa5828b7d108b5060d3a52544faf5ecf65">CY_HPPASS_DAC_TRIG_COMP_LVL_INV</a>)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>For validating a DAC buffer update trigger selection. </p>
+<p>The update trigger additionally accepts the DAC period divider terminal count and the (inverted) comparator output. </p>
 
 </div>
 </div>

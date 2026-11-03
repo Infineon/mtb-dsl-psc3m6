@@ -35,9 +35,17 @@
       </PhysicalResource>
     </PhysicalResource>
   </PhysicalResource>
+  <PhysicalResource ipblock="mxs40mcpass" version="4">
+    <PhysicalResource type="ac">
+      <PhysicalResource type="stt">
+        <VirtualResourceDefinition type="vstate" display_name="State $idx{0}" display_path="$display_path{1}/$display_name{1}" display_mode="DYNAMIC" count="16" />
+      </PhysicalResource>
+    </PhysicalResource>
+  </PhysicalResource>
   <FittingRules>
     <MappingRules>
       <IpBlock name="mxs40mcpass" version="3" />
+      <IpBlock name="mxs40mcpass" version="4" />
       <Resource name="pass\.ac\.stt\.vstate"/>
     </MappingRules>
   </FittingRules>
@@ -65,6 +73,7 @@
   </ExposedMembers>
   <Parameters>
     <ParamBool id="debug" name="debug" group="debug" default="false" visible="false" editable="false" desc="" />
+    <ParamBool id="isV4" name="isV4" group="Internal" default="`${getVersion() &gt;= 4}`" visible="`${debug}`" editable="false" desc="True for MCPASS v4: 1 CSG group / 3 slices, 32 SAR channels, no direct samplers, no sampler gain, no AFE PGA, no standalone DAC, no 3P3Z filter." />
     <ParamRange id="inst" name="inst" group="Internal" default="`${getInstNumber(&quot;vstate&quot;)}`" min="0" max="15" resolution="1" visible="`${debug}`" editable="false" desc="" />
     <ParamBool id="notLast" name="notLast" group="Internal" default="`${inst &lt; 15}`" visible="`${debug}`" editable="false" desc="" />
     <ParamBool id="isZero" name="isZero" group="Internal" default="`${inst eq 0}`" visible="`${debug}`" editable="false" desc="" />
@@ -132,8 +141,8 @@
     </ParamChoice>
 
     <ParamChoice id="condCsg" name="Condition" group="State Control" default="CY_HPPASS_CONDITION_CSG_0_DAC_DONE" visible="`${cond &amp;&amp; (condSrc eq CSG)}`" editable="`${cond &amp;&amp; (condSrc eq CSG)}`" desc="The State Condition">
-      <Entry name="CSG $idx DAC Slope/LUT Done" value="CY_HPPASS_CONDITION_CSG_$idx_DAC_DONE" visible="true" repeatCount="9" />
-      <Entry name="CSG $idx Comparator Trip" value="CY_HPPASS_CONDITION_CSG_$idx_COMP" visible="true" repeatCount="9" />
+      <Entry name="CSG $idx DAC Slope/LUT Done" value="CY_HPPASS_CONDITION_CSG_$idx_DAC_DONE" visible="`${!isV4 || ($idx &lt; 3)}`" repeatCount="9" />
+      <Entry name="CSG $idx Comparator Trip" value="CY_HPPASS_CONDITION_CSG_$idx_COMP" visible="`${!isV4 || ($idx &lt; 3)}`" repeatCount="9" />
     </ParamChoice>
 
     <ParamChoice id="condExt" name="Condition" group="State Control" default="CY_HPPASS_CONDITION_TRIG_0" visible="`${cond &amp;&amp; (condSrc eq EXT)}`" editable="`${cond &amp;&amp; (condSrc eq EXT)}`" desc="The State Condition">
@@ -171,16 +180,16 @@
       <ParamString id="csgSliceRsc$idx" name="csgSliceRsc$idx" group="Internal" default="pass[0].csg[0].slice[$idx]" visible="`${debug}`" editable="false" desc="" />
       <ParamBool id="csgSlice$idxUsed" name="csgSlice$idxUsed" group="Internal" default="`${isBlockUsed(csgSliceRsc$idx)}`" visible="`${debug}`" editable="false" desc="" />
 
-      <ParamBool id="csgUnlock$idx" name="Unlock" group="CSG $idx" default="`${isZero ? csgSlice$idxUsed : false}`" visible="true" editable="`${!isZero}`" desc="" />
-      <ParamBool id="csgEnable$idx" name="Enable" group="CSG $idx" default="`${isZero ? csgSlice$idxUsed : false}`" visible="`${csgUnlock$idx}`" editable="`${isZero ? false : csgUnlock$idx}`" desc="" />
-      <ParamBool id="csgDacTrig$idx" name="DAC Trigger" group="CSG $idx" default="false" visible="`${!isZero}`" editable="`${!isZero}`" desc="" />
+      <ParamBool id="csgUnlock$idx" name="Unlock" group="CSG $idx" default="`${isZero ? csgSlice$idxUsed : false}`" visible="`${!isV4 || ($idx &lt; 3)}`" editable="`${!isZero &amp;&amp; (!isV4 || ($idx &lt; 3))}`" desc="" />
+      <ParamBool id="csgEnable$idx" name="Enable" group="CSG $idx" default="`${isZero ? csgSlice$idxUsed : false}`" visible="`${csgUnlock$idx &amp;&amp; (!isV4 || ($idx &lt; 3))}`" editable="`${isZero ? false : csgUnlock$idx}`" desc="" />
+      <ParamBool id="csgDacTrig$idx" name="DAC Trigger" group="CSG $idx" default="false" visible="`${!isZero &amp;&amp; (!isV4 || ($idx &lt; 3))}`" editable="`${!isZero &amp;&amp; (!isV4 || ($idx &lt; 3))}`" desc="" />
 
       <ParamBool id="csgSlice$idxReq" name="csgSlice$idxReq" group="Internal" default="`${((condition eq CY_HPPASS_CONDITION_CSG_$idx_DAC_DONE) || (condition eq CY_HPPASS_CONDITION_CSG_$idx_COMP) || csgUnlock$idx)}`" visible="`${debug}`" editable="false" desc="" />
     </Repeat>
 
-    <ParamString id="csgUnlock" name="csgUnlock" group="CSG" default="{`${csgUnlock0}`, `${csgUnlock1}`, `${csgUnlock2}`, `${csgUnlock3}`, `${csgUnlock4}`, `${csgUnlock5}`, `${csgUnlock6}`, `${csgUnlock7}`, `${csgUnlock8}`}" visible="`${debug}`" editable="false" desc="" />
-    <ParamString id="csgEnable" name="csgEnable" group="CSG" default="{`${csgEnable0}`, `${csgEnable1}`, `${csgEnable2}`, `${csgEnable3}`, `${csgEnable4}`, `${csgEnable5}`, `${csgEnable6}`, `${csgEnable7}`, `${csgEnable8}`}" visible="`${debug}`" editable="false" desc="" />
-    <ParamString id="csgDacTrig" name="csgDacTrig" group="CSG" default="{`${csgDacTrig0}`, `${csgDacTrig1}`, `${csgDacTrig2}`, `${csgDacTrig3}`, `${csgDacTrig4}`, `${csgDacTrig5}`, `${csgDacTrig6}`, `${csgDacTrig7}`, `${csgDacTrig8}`}" visible="`${debug}`" editable="false" desc="" />
+    <ParamString id="csgUnlock" name="csgUnlock" group="CSG" default="{`${csgUnlock0}`, `${csgUnlock1}`, `${csgUnlock2}``${isV4 ? &quot;&quot; : &quot;, &quot; . csgUnlock3 . &quot;, &quot; . csgUnlock4 . &quot;, &quot; . csgUnlock5 . &quot;, &quot; . csgUnlock6 . &quot;, &quot; . csgUnlock7 . &quot;, &quot; . csgUnlock8}`}" visible="`${debug}`" editable="false" desc="" />
+    <ParamString id="csgEnable" name="csgEnable" group="CSG" default="{`${csgEnable0}`, `${csgEnable1}`, `${csgEnable2}``${isV4 ? &quot;&quot; : &quot;, &quot; . csgEnable3 . &quot;, &quot; . csgEnable4 . &quot;, &quot; . csgEnable5 . &quot;, &quot; . csgEnable6 . &quot;, &quot; . csgEnable7 . &quot;, &quot; . csgEnable8}`}" visible="`${debug}`" editable="false" desc="" />
+    <ParamString id="csgDacTrig" name="csgDacTrig" group="CSG" default="{`${csgDacTrig0}`, `${csgDacTrig1}`, `${csgDacTrig2}``${isV4 ? &quot;&quot; : &quot;, &quot; . csgDacTrig3 . &quot;, &quot; . csgDacTrig4 . &quot;, &quot; . csgDacTrig5 . &quot;, &quot; . csgDacTrig6 . &quot;, &quot; . csgDacTrig7 . &quot;, &quot; . csgDacTrig8}`}" visible="`${debug}`" editable="false" desc="" />
 
     <!-- SAR -->
     <ParamBool id="sarUnlock" name="Unlock" group="SAR ADC" default="`${isZero ? sarUsed : false}`" visible="true" editable="`${!isZero}`" desc="" />
@@ -213,7 +222,7 @@
     <DRC type="ERROR" text="The next state should be enabled and configured" condition="`${notLast &amp;&amp; (action ne CY_HPPASS_ACTION_STOP) &amp;&amp; !condBranchTrue &amp;&amp; !isBlockUsed(nextRsc)}`" >
       <FixIt action="ENABLE_BLOCK" target="`${nextRsc}`" value="" valid="true" />
     </DRC>
-    <DRC type="ERROR" text="The CSG slice $idx should be enabled and configured" condition="`${csgSlice$idxReq &amp;&amp; !isBlockUsed(csgSliceRsc$idx)}`" repeatCount="9">
+    <DRC type="ERROR" text="The CSG slice $idx should be enabled and configured" condition="`${(!isV4 || ($idx &lt; 3)) &amp;&amp; csgSlice$idxReq &amp;&amp; !isBlockUsed(csgSliceRsc$idx)}`" repeatCount="9">
       <FixIt action="ENABLE_BLOCK" target="`${csgSliceRsc$idx}`" value="hppass_csg_slice-1.0" valid="true" />
     </DRC>
     <DRC type="ERROR" text="The SAR Sequencer Group $idx should be enabled and configured" condition="`${sarGrp$idxReq &amp;&amp; !isBlockUsed(sarGrpRsc$idx)}`" repeatCount="8">
@@ -232,7 +241,7 @@
       <FixIt action="ENABLE_BLOCK" target="`${trigInRsc$idx}`" value="hppass_in_trig-1.0" valid="true" />
     </DRC>
     <DRC type="ERROR" text="The CSG slice $idx DAC should have AC selected as source for Start or Update Trigger parameters"
-         condition="`${(csgDacTrig$idx &amp;&amp; isBlockUsed(csgSliceRsc$idx)) ? ((getExposedMember(csgSliceRsc$idx, &quot;dacTrigStartSel&quot;) ne &quot;CY_HPPASS_DAC_START_AC&quot;) &amp;&amp;
+         condition="`${((!isV4 || ($idx &lt; 3)) &amp;&amp; csgDacTrig$idx &amp;&amp; isBlockUsed(csgSliceRsc$idx)) ? ((getExposedMember(csgSliceRsc$idx, &quot;dacTrigStartSel&quot;) ne &quot;CY_HPPASS_DAC_START_AC&quot;) &amp;&amp;
                                                                               (getExposedMember(csgSliceRsc$idx, &quot;dacTrigUpdateSel&quot;) ne &quot;CY_HPPASS_DAC_UPDATE_AC&quot;)): false}`" repeatCount="9">
       <FixIt action="SET_PARAM" target="`${csgSliceRsc$idx . &quot;.dacTrigStartSel&quot;}`" value="CY_HPPASS_DAC_START_AC" valid="`${getExposedMember(csgSliceRsc$idx, &quot;dacHwStart&quot;)}`" />
       <FixIt action="SET_PARAM" target="`${csgSliceRsc$idx . &quot;.dacTrigUpdateSel&quot;}`" value="CY_HPPASS_DAC_UPDATE_AC" valid="true" />

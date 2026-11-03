@@ -168,12 +168,89 @@ extern "C" {
 /** The AC Timer Table size */
 #define CY_HPPASS_AC_STT_SIZE       (16U)
 
-/** The number of CSG slices */
+/**
+* \addtogroup group_hppass_capabilities
+* \{
+* The HPPASS capability macros describe which sub-blocks and how many instances
+* of each sub-block are implemented by the MCPASS IP variant present on the
+* device. They are used across the HPPASS driver to size configuration
+* structures, bound validation and to compile out APIs for absent hardware.
+*
+* MCPASS v4 is not a superset of MCPASS v3: it removes the DAC, the 3P3Z
+* hardware filter, the direct samplers and the PGA, reduces the SAR channel
+* count and the AFE instance count, and implements a single CSG group.
+*/
+
+/** DAC block presence: 1 when the device implements DAC instances */
+#if (CY_IP_MXS40MCPASS_VERSION >= 4u)
+#define CY_HPPASS_DAC_PRESENT           (0U)
+#elif (CY_IP_MXS40MCPASS_VERSION >= 3u)
+#define CY_HPPASS_DAC_PRESENT           (1U)
+#else
+#define CY_HPPASS_DAC_PRESENT           (0U)
+#endif
+
+/** 3P3Z hardware filter presence: 1 when the device implements 3P3Z filters */
+#if (CY_IP_MXS40MCPASS_VERSION >= 4u)
+#define CY_HPPASS_HWFILT3P3Z_PRESENT    (0U)
+#elif (CY_IP_MXS40MCPASS_VERSION >= 3u)
+#define CY_HPPASS_HWFILT3P3Z_PRESENT    (1U)
+#else
+#define CY_HPPASS_HWFILT3P3Z_PRESENT    (0U)
+#endif
+
+/** AFE block presence: 1 when the device implements AFE (OpAmp) instances */
 #if (CY_IP_MXS40MCPASS_VERSION >= 3u)
+#define CY_HPPASS_AFE_PRESENT           (1U)
+#else
+#define CY_HPPASS_AFE_PRESENT           (0U)
+#endif
+
+/** AFE PGA presence: 1 when the AFE OpAmp implements a programmable gain stage */
+#if (CY_IP_MXS40MCPASS_VERSION >= 4u)
+#define CY_HPPASS_AFE_PGA_PRESENT       (0U)
+#elif (CY_IP_MXS40MCPASS_VERSION >= 3u)
+#define CY_HPPASS_AFE_PGA_PRESENT       (1U)
+#else
+#define CY_HPPASS_AFE_PGA_PRESENT       (0U)
+#endif
+
+/** Sampler gain presence: 1 when the SAR implements the SAMP_GAIN register */
+#if (CY_IP_MXS40MCPASS_VERSION >= 4u)
+#define CY_HPPASS_SAR_SAMP_GAIN_PRESENT (0U)
+#else
+#define CY_HPPASS_SAR_SAMP_GAIN_PRESENT (1U)
+#endif
+
+/** Separate SAR ADC clock presence: 1 when the SAR has a dedicated ADC clock.
+* When 0, the SAR is clocked from clk_hf and no ADC clock setup is performed.
+*/
+#if (CY_IP_MXS40MCPASS_VERSION >= 4u)
+#define CY_HPPASS_ADC_CLOCK_PRESENT     (0U)
+#else
+#define CY_HPPASS_ADC_CLOCK_PRESENT     (1U)
+#endif
+
+/** The number of CSG groups */
+#if (CY_IP_MXS40MCPASS_VERSION >= 4u)
+#define CY_HPPASS_CSG_GRP_NUM       (1UL)
+#elif (CY_IP_MXS40MCPASS_VERSION >= 3u)
+#define CY_HPPASS_CSG_GRP_NUM       (3UL)
+#endif
+
+/** The number of CSG slices per CSG group */
+#define CY_HPPASS_CSG_GRP_SLICE_NUM (3UL)
+
+/** The number of CSG slices */
+#if (CY_IP_MXS40MCPASS_VERSION >= 4u)
+#define CY_HPPASS_CSG_NUM           (3UL)
+#elif (CY_IP_MXS40MCPASS_VERSION >= 3u)
 #define CY_HPPASS_CSG_NUM           (9UL)
 #else
 #define CY_HPPASS_CSG_NUM           (5UL)
 #endif
+
+/** \} group_hppass_capabilities */
 
 /** The number of the sampler muxes */
 #define CY_HPPASS_SAR_MUX_NUM       (4U)
@@ -235,13 +312,13 @@ extern "C" {
 #endif /* CY_IP_MXS40MCPASS_VERSION >= 3u */
 
 #define CY_HPPASS_DIVSTCLK_VALID(divStClk)          ((256U >= (divStClk)) && (0U < (divStClk)))
-#define CY_HPPASS_ACGPIOOUTEN_VALID(acGpioOutEn)    (0U == ((acGpioOutEn) & ((uint8_t) ~(CY_HPPASS_GPIO_OUT_0 | \
+#define CY_HPPASS_ACGPIOOUTEN_VALID(acGpioOutEn)    (0U == (((uint32_t)(acGpioOutEn)) & ((uint8_t) ~(CY_HPPASS_GPIO_OUT_0 | \
                                                                                          CY_HPPASS_GPIO_OUT_1 | \
                                                                                          CY_HPPASS_GPIO_OUT_2 | \
                                                                                          CY_HPPASS_GPIO_OUT_3 | \
                                                                                          CY_HPPASS_GPIO_OUT_4))))
 
-#define CY_HPPASS_GPIOOUT_VALID(gpioOutMsk)         (0U == ((gpioOutMsk) & ((uint8_t) ~(CY_HPPASS_GPIO_OUT_0 | \
+#define CY_HPPASS_GPIOOUT_VALID(gpioOutMsk)         (0U == (((uint32_t)(gpioOutMsk)) & ((uint8_t) ~(CY_HPPASS_GPIO_OUT_0 | \
                                                                                         CY_HPPASS_GPIO_OUT_1 | \
                                                                                         CY_HPPASS_GPIO_OUT_2 | \
                                                                                         CY_HPPASS_GPIO_OUT_3 | \

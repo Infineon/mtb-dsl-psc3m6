@@ -84,6 +84,7 @@
       <Entry name="TR13" value="CY_HPPASS_DAC_TRIG_TR13" visible="true" />
       <Entry name="TR14" value="CY_HPPASS_DAC_TRIG_TR14" visible="true" />
       <Entry name="TR15" value="CY_HPPASS_DAC_TRIG_TR15" visible="true" />
+      <Entry name="DAC Divider" value="CY_HPPASS_DAC_TRIG_PERIOD_TC" visible="true" />
     </ParamChoice>
 
     <!-- Mode Configuration -->
@@ -117,9 +118,11 @@
     <ParamRange id="valueB" name="Value B" group="DAC Values" default="0" min="0" max="4095" resolution="1" visible="true" editable="true" desc="DAC Value B (12-bit)" />
 
     <!-- Update Period -->
-    <ParamRange id="updatePeriodInteger" name="Update Period Integer" group="Update Period" default="100" min="0" max="4095" resolution="1" visible="true" editable="true" desc="Integer part (count = 1 + value, range 1-4096)" />
+    <ParamBool id="dacPeriodEn" name="dacPeriodEn" group="Internal" default="`${(updateTriggerSelect eq CY_HPPASS_DAC_TRIG_PERIOD_TC)}`" visible="`${debug}`" editable="false" desc="DAC period divider is used as the update trigger source" />
 
-    <ParamRange id="updatePeriodFractional" name="Update Period Fractional" group="Update Period" default="0" min="0" max="31" resolution="1" visible="true" editable="true" desc="Fractional part (range 0-31/32)" />
+    <ParamRange id="updatePeriodInteger" name="Update Period Integer" group="Update Period" default="100" min="0" max="4095" resolution="1" visible="`${dacPeriodEn}`" editable="`${dacPeriodEn}`" desc="Integer part (count = 1 + value, range 1-4096)" />
+
+    <ParamRange id="updatePeriodFractional" name="Update Period Fractional" group="Update Period" default="0" min="0" max="31" resolution="1" visible="`${dacPeriodEn}`" editable="`${dacPeriodEn}`" desc="Fractional part (range 0-31/32)" />
 
     <!-- FIFO Configuration -->
     <ParamChoice id="fifoAccessMode" name="FIFO Access Mode" group="FIFO" default="0" visible="`${mode eq CY_HPPASS_DAC_BUF_MODE_FIFO}`" editable="true" desc="FIFO access mode configuration">

@@ -944,7 +944,10 @@ __STATIC_INLINE uint32_t Cy_RTC_ConvertDayOfWeek(uint32_t day, uint32_t month, u
     if (month < CY_RTC_MARCH)
     {
         month = CY_RTC_MONTHS_PER_YEAR + month;
-        year--;
+        if (year > 0UL)
+        {
+            year--;
+        }
     }
 
     /* Calculates Day of Week using Zeller's congruence algorithms */

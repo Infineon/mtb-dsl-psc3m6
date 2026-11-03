@@ -28,7 +28,7 @@ var searchData=
   ['update_25',['update',['../group__group__hppass__csg__data__structures.html#a1192918c65df8c3f38d9d0f90b3f8e2d',1,'cy_stc_hppass_dac_t']]],
   ['update_5fsync_5fevent_5fconfig_26',['update_sync_event_config',['../group__group__tcpwm__data__structures__motif.html#ab547415314c935e39441a2896a504d41',1,'cy_stc_multi_channel_output_config_t']]],
   ['updateperiodfractional_27',['updatePeriodFractional',['../group__group__hppass__dac__data__structures.html#a56d38f58388c06f64a0deb718a428e2b',1,'cy_stc_hppass_dac_buf_config_t']]],
-  ['updateperiodinteger_28',['updatePeriodInteger',['../group__group__hppass__dac__data__structures.html#a7224cb10561bf0dc0c21ae1f8314cdef',1,'cy_stc_hppass_dac_buf_config_t']]],
+  ['updateperiodinteger_28',['updatePeriodInteger',['../group__group__hppass__dac__data__structures.html#a53e9d21a942fab906e589b2e8eb11d4d',1,'cy_stc_hppass_dac_buf_config_t']]],
   ['updatetriggerselect_29',['updateTriggerSelect',['../group__group__hppass__dac__data__structures.html#aa2afe84b7405ebc3de692012cc419152',1,'cy_stc_hppass_dac_buf_config_t']]],
   ['upperlimit_30',['upperLimit',['../group__group__sysclk__clk__lf__structs.html#a6ccf9178288336750977feff15f2d1e6',1,'cy_stc_clklf_csv_manual_config_t::upperLimit()'],['../group__group__sysclk__clk__hf__structs.html#aef2268b682f6262f275c8caaf0df41c0',1,'cy_stc_clkhf_csv_manual_config_t::upperLimit()']]],
   ['usb_5fclk_5fen_31',['USB_CLK_EN',['../structUSBFS__USBDEV__Type.html#aa8af6540c8c6d0d6945d7ee312375db3',1,'USBFS_USBDEV_Type']]],

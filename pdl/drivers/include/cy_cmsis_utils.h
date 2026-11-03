@@ -121,11 +121,11 @@ static inline void Cy_MPU_Init(const cy_stc_mpu_config_t* region_config, uint8_t
         uint8_t access_permissions = 0u;
         if (false == region_config[i].require_privileged)
         {
-            access_permissions |= 1u << 0;
+            access_permissions |= 1u << 0U;
         }
         if (false == region_config[i].writable)
         {
-            access_permissions |= 1u << 1;
+            access_permissions |= 1u << 1U;
         }
         uint32_t rbarValue = ((region_config[i].base_addr & MPU_RBAR_BASE_Msk)                                // Set the base address'
                            | ((region_config[i].shareable << MPU_RBAR_SH_Pos) & MPU_RBAR_SH_Msk)              // Set Shareability (SH)

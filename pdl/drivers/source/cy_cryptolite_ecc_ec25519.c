@@ -343,7 +343,6 @@ cy_en_cryptolite_status_t Cy_Cryptolite_EC25519_MakePrivateKey(CRYPTOLITE_Type *
     /* NULL parameters checking */
      if ((base != NULL) && (privateKey != NULL))
     {
-        result = CY_CRYPTOLITE_NOT_SUPPORTED;
         eccDp = Cy_Cryptolite_EC25519_GetCurveParams(curveID);
 
         if (eccDp != NULL)
@@ -360,6 +359,10 @@ cy_en_cryptolite_status_t Cy_Cryptolite_EC25519_MakePrivateKey(CRYPTOLITE_Type *
                 if (GetRandomDataFunc( randomDataInfo, (uint8_t *)keyRegPtr, bytesize ) != 0)
                 {
                     result = CY_CRYPTOLITE_HW_ERROR;
+                }
+                else
+                {
+                    result = CY_CRYPTOLITE_SUCCESS;
                 }
             }
             else
@@ -380,8 +383,7 @@ cy_en_cryptolite_status_t Cy_Cryptolite_EC25519_MakePrivateKey(CRYPTOLITE_Type *
 
                 while ((randomsize > 0) && (CY_CRYPTOLITE_SUCCESS == result))
                 {
-                    CY_MISRA_DEVIATE_LINE('MISRA C-2012 Rule 11.3','Intentional pointer type conversion');
-                    result = Cy_Cryptolite_Trng_ReadData(base, (uint32_t *)temp_ptr);
+                    result = Cy_Cryptolite_Trng_ReadData(base, (uint32_t *)(void *)temp_ptr);
                     temp_ptr += 4u;
                     randomsize -= 4;
 
@@ -422,8 +424,6 @@ cy_en_cryptolite_status_t Cy_Cryptolite_EC25519_MakePrivateKey(CRYPTOLITE_Type *
                 pd_ptr[31] |= 0x40u;
 
                 Cy_Cryptolite_Vu_memcpy ((void *)keyRemap, p_key, bytesize);
-
-                result = CY_CRYPTOLITE_SUCCESS;
             }
         }
         else

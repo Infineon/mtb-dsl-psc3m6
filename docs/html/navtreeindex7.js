@@ -1,5 +1,6 @@
 var NAVTREEINDEX7 =
 {
+"group__group__hal__spi.html#gabf7d1b275787ea669058a25d5bea783e":[2,0,1,10,11],
 "group__group__hal__spi.html#gac7012d47f3054e7b3e207531e08351db":[2,0,1,10,2],
 "group__group__hal__spi.html#gacd34ff8b2db7e9ebdc33c5a2ade404d6":[2,0,1,10,15],
 "group__group__hal__spi.html#gga5518960186b11f881c436e4706ccef08a4aa8f18a35a7df76ba911f0777fcfbab":[2,0,1,10,3,1],
@@ -248,6 +249,5 @@ var NAVTREEINDEX7 =
 "group__group__hppass__ac__functions.html#gac55d15867c2bd040e826a87bf4e6c69e":[2,1,7,0,2,0],
 "group__group__hppass__ac__functions.html#gaec00f468edc0706ae7dcb46c86332caa":[2,1,7,0,2,5],
 "group__group__hppass__ac__functions.html#gaefc5f954ffaee6506067cac368393d33":[2,1,7,0,2,1],
-"group__group__hppass__ac__functions.html#gafe3a52cfc422239331c798f8b992ee19":[2,1,7,0,2,4],
-"group__group__hppass__ac__macros.html":[2,1,7,0,3]
+"group__group__hppass__ac__functions.html#gafe3a52cfc422239331c798f8b992ee19":[2,1,7,0,2,4]
 };

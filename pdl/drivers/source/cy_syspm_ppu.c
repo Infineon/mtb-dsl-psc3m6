@@ -128,7 +128,7 @@ cy_en_syspm_status_t cy_pd_ppu_set_power_mode(struct ppu_v1_reg *ppu, uint32_t m
 
     cy_en_syspm_status_t status = CY_SYSPM_INVALID_STATE;
     CY_ASSERT(ppu != NULL);
-    CY_ASSERT(mode < PPU_V1_MODE_COUNT);
+    CY_ASSERT(mode < (uint32_t)PPU_V1_MODE_COUNT);
 
     (void)ppu_v1_dynamic_enable(ppu, (enum ppu_v1_mode) mode); /* Suppress a compiler warning about unused return value */
     status = CY_SYSPM_SUCCESS;
@@ -187,7 +187,7 @@ cy_en_syspm_status_t cy_pd_ppu_set_static_power_mode(struct ppu_v1_reg *ppu, uin
 
     cy_en_syspm_status_t status = CY_SYSPM_INVALID_STATE;
     CY_ASSERT(ppu != NULL);
-    CY_ASSERT(mode < PPU_V1_MODE_COUNT);
+    CY_ASSERT(mode < (uint32_t)PPU_V1_MODE_COUNT);
 
     (void)ppu_v1_set_power_mode(ppu, (enum ppu_v1_mode) mode); /* Suppress a compiler warning about unused return value */
     status = CY_SYSPM_SUCCESS;

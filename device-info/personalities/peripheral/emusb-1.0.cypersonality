@@ -136,6 +136,8 @@
 
     <ParamString id="usbDivSource" name="usbDivSource" group="Internal" default="`${modeIsDevice ? getBlockFromSignal(&quot;clock_dev_brs[0]&quot;) : 0}`" visible="false" editable="false" desc="Source divider of Clock (Bus Reset)" />
     <ParamBool id="usbDivOk" name="usbDivOk" group="Internal" default="`${hasConnection(&quot;clock_dev_brs&quot;, 0) &amp;&amp; isBlockUsed(usbDivSource)}`" visible="false" editable="false" desc="Checks whether there is a divider connected and enabled." />
+    <ParamString id="usbDivType" name="usbDivType" group="Internal" default="`${usbDivOk ? getExposedMember(usbDivSource, &quot;type&quot;) : &quot;&quot;}`" visible="`${debug}`" editable="false" desc="Type of the divider connected to Clock (Bus Reset)." />
+    <ParamBool id="usbDivIs8Bit" name="usbDivIs8Bit" group="Internal" default="`${usbDivType eq &quot;CY_SYSCLK_DIV_8_BIT&quot;}`" visible="`${debug}`" editable="false" desc="Checks whether the connected divider is an 8-bit divider." />
     <ParamString id="usbDivDst" name="usbDivDst" group="Internal" default="`${ipBlockMxs40susbfs ? &quot;PCLK_USB0_CLOCK_DEV_BRS&quot; : &quot;PCLK_USB_CLOCK_DEV_BRS&quot;}`" visible="false" editable="false" desc="Generates divider connection define." />
     <ParamRange id="checkDivFreq" name="Check periclk" group="Internal" default="`${modeIsDevice ? getExposedMember(usbDivSource, &quot;frequency&quot;) : 0}`" min="0" max="400000000" resolution="1" visible="false" editable="false" desc="Divider value for Clock (Bus Reset)" />
     <ParamRange id="checkDivAccur" name="Check periclk" group="Internal" default="`${modeIsDevice ? getExposedMember(usbDivSource, &quot;accuracy&quot;) : 0}`" min="0" max="100" resolution="0.01" visible="false" editable="false" desc="Divider accuracy of Clock (Bus Reset)" />
@@ -187,6 +189,8 @@
     <DRC type="ERROR" text="Clock (Bus Reset) does not meet the requirements. The clock accuracy must be +/- 0.25 %." condition="`${divCalcResult eq 2}`" paramId="frequencyInfo">
     </DRC>
     <DRC type="ERROR" text="Clock (Bus Reset) does not meet the requirements. This frequency cannot be generated in the required range [99750-100250] Hz" condition="`${divCalcResult eq 1}`" paramId="frequencyInfo">
+    </DRC>
+    <DRC type="ERROR" text="Clock (Bus Reset) does not meet the requirements. The connected 8-bit divider cannot generate the required 100 kHz frequency. Select a 16-bit, 16.5-bit or 24.5-bit divider instead." condition="`${usbDivOk &amp;&amp; usbDivIs8Bit &amp;&amp; !usbRstDiv8}`" paramId="frequencyInfo">
     </DRC>
     <DRC type="ERROR" text="USB Data plus signal (USBDP) must be always connected" condition="`${!usbDpIsConnected}`" paramId="`${ipBlockMxs40susbfs ? &quot;usb_dp_pad[0]&quot; : &quot;usbdp_pad&quot;}`">
     </DRC>

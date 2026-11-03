@@ -842,131 +842,131 @@ typedef enum{
 #define CY_SYSPM_SR_LP_COUNT_LIMIT_MAX              (0x1FUL)
 
 /**  Macro to validate the device sub-system */
-#define CY_SYSPM_IS_DEVICE_SUB_SYSTEM_VALID(value)    ((value) <= CY_SYSPM_DEVICE_SUB_SYSTEM_MAX)
+#define CY_SYSPM_IS_DEVICE_SUB_SYSTEM_VALID(value)    ((uint32_t)(value) <= (uint32_t)CY_SYSPM_DEVICE_SUB_SYSTEM_MAX)
 
 /**  Macro to validate MCU profiles in the device sub-system */
-#define CY_SYSPM_IS_DEVICE_MCU_PROFILE_VALID(value)    ((value) <= CY_SYSPM_DEVICE_MCU_PROFILE_MAX)
+#define CY_SYSPM_IS_DEVICE_MCU_PROFILE_VALID(value)    ((uint32_t)(value) <= (uint32_t)CY_SYSPM_DEVICE_MCU_PROFILE_MAX)
 
 /**  Macro to validate BT profiles in the device sub-system */
-#define CY_SYSPM_IS_DEVICE_BT_PROFILE_VALID(value)    ((value) <= CY_SYSPM_DEVICE_BT_PROFILE_MAX)
+#define CY_SYSPM_IS_DEVICE_BT_PROFILE_VALID(value)    ((uint32_t)(value) <= (uint32_t)CY_SYSPM_DEVICE_BT_PROFILE_MAX)
 
 /**  Macro to validate parameters in Cy_SysPm_PMUConfigure() */
-#define CY_SYSPM_IS_PMU_BGCHOPDELAY_VALID(delay)    ((delay) <= CY_SYSPM_BG_CHOP_DELAY_128US)
+#define CY_SYSPM_IS_PMU_BGCHOPDELAY_VALID(delay)    ((uint32_t)(delay) <= (uint32_t)CY_SYSPM_BG_CHOP_DELAY_128US)
 
 /** Macro to validate parameters in Cy_SysPm_CLDOConfigure() */
-#define CY_SYSPM_IS_CLDO_BYPASS_THRESHOLD_VALID(threshold)   ((threshold) <= CY_SYSPM_CLDO_BYP_THRESHOLD_150MV)
+#define CY_SYSPM_IS_CLDO_BYPASS_THRESHOLD_VALID(threshold)   ((uint32_t)(threshold) <= (uint32_t)CY_SYSPM_CLDO_BYP_THRESHOLD_150MV)
 
 /** Macro to validate parameters in Cy_SysPm_CLDOConfigure() */
-#define CY_SYSPM_IS_CLDO_BYPASS_OFFSET_VALID(offset)   ((offset) <= CY_SYSPM_CLDO_BYP_OFFSET_150MV)
+#define CY_SYSPM_IS_CLDO_BYPASS_OFFSET_VALID(offset)   ((uint32_t)(offset) <= (uint32_t)CY_SYSPM_CLDO_BYP_OFFSET_150MV)
 
 /** Macro to validate parameters in Cy_SysPm_CLDOConfigure() */
-#define CY_SYSPM_IS_CLDO_FALLING_BYPASS_THRESHOLD_VALID(threshold)   ((threshold) <= CY_SYSPM_SR_VOLTAGE_1_06V)
+#define CY_SYSPM_IS_CLDO_FALLING_BYPASS_THRESHOLD_VALID(threshold)   ((uint32_t)(threshold) <= (uint32_t)CY_SYSPM_SR_VOLTAGE_1_06V)
 
 /** Macro to validate parameters in Cy_SysPm_PALDOConfigure() */
-#define CY_SYSPM_IS_PALDO_INRUSH_VALID(config)   ((config) <= CY_SYSPM_PALDO_INRUSH_3)
+#define CY_SYSPM_IS_PALDO_INRUSH_VALID(config)   ((uint32_t)(config) <= (uint32_t)CY_SYSPM_PALDO_INRUSH_3)
 
 /** Macro to validate parameters in Cy_SysPm_BTLDOConfigure() */
-#define CY_SYSPM_IS_BTLDO_INRUSH_VALID(config)   ((config) <= CY_SYSPM_BTLDO_INRUSH_3)
+#define CY_SYSPM_IS_BTLDO_INRUSH_VALID(config)   ((uint32_t)(config) <= (uint32_t)CY_SYSPM_BTLDO_INRUSH_3)
 
 /** Macro to validate parameters in Cy_SysPm_SRConfigure() */
-#define CY_SYSPM_IS_SR_SS_ADJUST_VALID(time)   ((time) <= CY_SYSPM_SR_SS_TIME_XXUS)
+#define CY_SYSPM_IS_SR_SS_ADJUST_VALID(time)   ((uint32_t)(time) <= (uint32_t)CY_SYSPM_SR_SS_TIME_XXUS)
 
 /** Macro to validate parameters in Cy_SysPm_SRConfigure() */
-#define CY_SYSPM_IS_SR_LP_IPEAK_VALID(threshold)   ((threshold) <= CY_SYSPM_SR_LP_IPEAK_200MA)
+#define CY_SYSPM_IS_SR_LP_IPEAK_VALID(threshold)   ((uint32_t)(threshold) <= (uint32_t)CY_SYSPM_SR_LP_IPEAK_200MA)
 
 /** Macro to validate parameters in Cy_SysPm_SRConfigure() */
-#define CY_SYSPM_IS_SR_PWM_RAMPGEN_AMPLITUDE_VALID(amplitude)   ((amplitude) <= CY_SYSPM_SR_PWM_RAMP_VOLT_7)
+#define CY_SYSPM_IS_SR_PWM_RAMPGEN_AMPLITUDE_VALID(amplitude)   ((uint32_t)(amplitude) <= (uint32_t)CY_SYSPM_SR_PWM_RAMP_VOLT_7)
 
 /** Macro to validate parameters in Cy_SysPm_SRConfigure() */
-#define CY_SYSPM_IS_SR_R1_VALUE_VALID(r1Value)   ((r1Value) <= CY_SYSPM_SR_R1_2250K)
+#define CY_SYSPM_IS_SR_R1_VALUE_VALID(r1Value)   ((uint32_t)(r1Value) <= (uint32_t)CY_SYSPM_SR_R1_2250K)
 
 /** Macro to validate parameters in Cy_SysPm_SRConfigure() */
-#define CY_SYSPM_IS_SR_C2_VALUE_VALID(c2Value)   ((c2Value) <= CY_SYSPM_SR_C2_8PF)
+#define CY_SYSPM_IS_SR_C2_VALUE_VALID(c2Value)   ((uint32_t)(c2Value) <= (uint32_t)CY_SYSPM_SR_C2_8PF)
 
 /** Macro to validate parameters in Cy_SysPm_SRConfigure() */
-#define CY_SYSPM_IS_SR_ZCD_TRIM_VALID(threshold)   ((threshold) <= CY_SYSPM_SR_ZEROCURRENT_THRESHOLD_60MA)
+#define CY_SYSPM_IS_SR_ZCD_TRIM_VALID(threshold)   ((uint32_t)(threshold) <= (uint32_t)CY_SYSPM_SR_ZEROCURRENT_THRESHOLD_60MA)
 
 /** Macro to validate parameters in Cy_SysPm_SRConfigure() */
-#define CY_SYSPM_IS_SR_OCD_LIMIT_VALID(threshold)   ((threshold) <= CY_SYSPM_SR_OVERCURRENT_THRESHOLD_1_25A)
+#define CY_SYSPM_IS_SR_OCD_LIMIT_VALID(threshold)   ((uint32_t)(threshold) <= (uint32_t)CY_SYSPM_SR_OVERCURRENT_THRESHOLD_1_25A)
 
 /** Macro to validate parameters in Cy_SysPm_SRConfigure() */
-#define CY_SYSPM_IS_SR_OCD_BLANKTIME_VALID(time)   ((time) <= CY_SYSPM_SR_OVERCURRENT_BLANKTIME_16_0NS)
+#define CY_SYSPM_IS_SR_OCD_BLANKTIME_VALID(time)   ((uint32_t)(time) <= (uint32_t)CY_SYSPM_SR_OVERCURRENT_BLANKTIME_16_0NS)
 
 /** Macro to validate parameters in Cy_SysPm_SRConfigure() */
-#define CY_SYSPM_IS_SR_LP_VREF_HIGH_VOLTAGE_OFFSET_VALID(offset)   ((offset) <= CY_SYSPM_SR_LP_VREF_HIGH_VOLT_OFFSET_PLUS_70MV)
+#define CY_SYSPM_IS_SR_LP_VREF_HIGH_VOLTAGE_OFFSET_VALID(offset)   ((uint32_t)(offset) <= (uint32_t)CY_SYSPM_SR_LP_VREF_HIGH_VOLT_OFFSET_PLUS_70MV)
 
 /** Macro to validate parameters in Cy_SysPm_SRConfigure() */
-#define CY_SYSPM_IS_SR_LP_COUNT_LIMIT_VALID(count)   ((count) <= CY_SYSPM_SR_LP_COUNT_LIMIT_MAX)
+#define CY_SYSPM_IS_SR_LP_COUNT_LIMIT_VALID(count)   ((uint32_t)(count) <= (uint32_t)CY_SYSPM_SR_LP_COUNT_LIMIT_MAX)
 
 /** Macro to validate parameters in Cy_SysPm_SRConfigure() */
-#define CY_SYSPM_IS_SR_STAGGER_ON_OFF_DELAY_VALID(delay)   ((delay) <= CY_SYSPM_SR_STG_ON_OFF_DELAY_3NS)
+#define CY_SYSPM_IS_SR_STAGGER_ON_OFF_DELAY_VALID(delay)   ((uint32_t)(delay) <= (uint32_t)CY_SYSPM_SR_STG_ON_OFF_DELAY_3NS)
 
 /** Macro to validate parameters in Cy_SysPm_SRConfigure() */
-#define CY_SYSPM_IS_SR_GATE_DRIVE_STRENGTH_VALID(driveStrength)   ((driveStrength) <= CY_SYSPM_SR_DRV_STR_2X)
+#define CY_SYSPM_IS_SR_GATE_DRIVE_STRENGTH_VALID(driveStrength)   ((uint32_t)(driveStrength) <= (uint32_t)CY_SYSPM_SR_DRV_STR_2X)
 
 /** Macro to validate parameters in Cy_SysPm_SRConfigure() */
-#define CY_SYSPM_IS_SR_NOL_OFF_DELAY_VALID(delay)   ((delay) <= CY_SYSPM_SR_NOL_OFF_DELAY_7NS)
+#define CY_SYSPM_IS_SR_NOL_OFF_DELAY_VALID(delay)   ((uint32_t)(delay) <= (uint32_t)CY_SYSPM_SR_NOL_OFF_DELAY_7NS)
 
 /** Macro to validate parameters in Cy_SysPm_SRConfigure() */
-#define CY_SYSPM_IS_SR_NOL_OFF_DELAY_VALID(delay)   ((delay) <= CY_SYSPM_SR_NOL_OFF_DELAY_7NS)
+#define CY_SYSPM_IS_SR_NOL_OFF_DELAY_VALID(delay)   ((uint32_t)(delay) <= (uint32_t)CY_SYSPM_SR_NOL_OFF_DELAY_7NS)
 
 #if defined (SRSS_PMU_CLDO_PRESENT) && (SRSS_PMU_CLDO_PRESENT == 1)
 /** Macro to validate parameters in Cy_SysPm_CLDOSetVoltage() */
-#define CY_SYSPM_IS_CLDO_INDEX_VALID(index)   ((index) <= CY_SYSPM_CLDO_INDEX_LP)
+#define CY_SYSPM_IS_CLDO_INDEX_VALID(index)   ((uint32_t)(index) <= (uint32_t)CY_SYSPM_CLDO_INDEX_LP)
 
 /** Macro to validate parameters in Cy_SysPm_CLDOSetVoltage() */
-#define CY_SYSPM_IS_CLDO_VOLTAGE_VALID(voltage)   ((voltage) <= CY_SYSPM_CLDO_VOLTAGE_1_01V)
+#define CY_SYSPM_IS_CLDO_VOLTAGE_VALID(voltage)   ((uint32_t)(voltage) <= (uint32_t)CY_SYSPM_CLDO_VOLTAGE_1_01V)
 #endif // defined (SRSS_PMU_CLDO_PRESENT) && (SRSS_PMU_CLDO_PRESENT == 1)
 
 #if defined (SRSS_PMU_PALDO_PRESENT) && (SRSS_PMU_PALDO_PRESENT == 1)
 /** Macro to validate parameters in Cy_SysPm_PALDOSetVoltage() */
-#define CY_SYSPM_IS_PALDO_CONTROL_VALID(control)   ((control) <= CY_SYSPM_PALDO_DEFAULT)
+#define CY_SYSPM_IS_PALDO_CONTROL_VALID(control)   ((uint32_t)(control) <= (uint32_t)CY_SYSPM_PALDO_DEFAULT)
 #endif //defined (SRSS_PMU_PALDO_PRESENT) && (SRSS_PMU_PALDO_PRESENT == 1)
 
 /** Macro to validate parameters in Cy_SysPm_PALDOSetVoltage() and Cy_SysPm_BTLDOSetVoltage() */
-#define CY_SYSPM_IS_HVLDO_VOLTAGE_VALID(voltage)   ((voltage) <= CY_SYSPM_HVLDO_VOLTAGE_3_300V)
+#define CY_SYSPM_IS_HVLDO_VOLTAGE_VALID(voltage)   ((uint32_t)(voltage) <= (uint32_t)CY_SYSPM_HVLDO_VOLTAGE_3_300V)
 
 #if defined (SRSS_PMU_BTLDO_PRESENT) && (SRSS_PMU_BTLDO_PRESENT == 1)
 /** Macro to validate parameters in Cy_SysPm_BTLDOSetVoltage() */
-#define CY_SYSPM_IS_BTLDO_CONTROL_VALID(control)   ((control) <= CY_SYSPM_BTLDO_DEFAULT)
+#define CY_SYSPM_IS_BTLDO_CONTROL_VALID(control)   ((uint32_t)(control) <= (uint32_t)CY_SYSPM_BTLDO_DEFAULT)
 #endif // defined (SRSS_PMU_BTLDO_PRESENT) && (SRSS_PMU_BTLDO_PRESENT == 1)
 /** Macro to validate parameters in Cy_SysPm_SRSetVoltage() */
-#define CY_SYSPM_IS_SR_INDEX_VALID(index)   ((index) <= CY_SYSPM_SR_INDEX_RF_2)
+#define CY_SYSPM_IS_SR_INDEX_VALID(index)   ((uint32_t)(index) <= (uint32_t)CY_SYSPM_SR_INDEX_RF_2)
 
 /** Macro to validate parameters in Cy_SysPm_SRSetVoltage() */
-#define CY_SYSPM_IS_SR_VOLTAGE_VALID(voltage)   ((voltage) <= CY_SYSPM_SR_VOLTAGE_1_06V)
+#define CY_SYSPM_IS_SR_VOLTAGE_VALID(voltage)   ((uint32_t)(voltage) <= (uint32_t)CY_SYSPM_SR_VOLTAGE_1_06V)
 
 /** Macro to validate parameters in Cy_SysPm_SRFrequencyControlConfigure() */
-#define CY_SYSPM_IS_SR_FREQUENCY_CONTROL_VALID(control)   ((control) <= CY_SYSPM_SR_FREQ_DEFAULT)
+#define CY_SYSPM_IS_SR_FREQUENCY_CONTROL_VALID(control)   ((uint32_t)(control) <= (uint32_t)CY_SYSPM_SR_FREQ_DEFAULT)
 
 /** Macro to validate parameters in Cy_SysPm_SRFrequencyControlConfigure() */
-#define CY_SYSPM_IS_SR_MAINCOMP_HYST_VALID(hysteresis)   ((hysteresis) <= CY_SYSPM_SR_MAINCOMP_HYST_2_5)
+#define CY_SYSPM_IS_SR_MAINCOMP_HYST_VALID(hysteresis)   ((uint32_t)(hysteresis) <= (uint32_t)CY_SYSPM_SR_MAINCOMP_HYST_2_5)
 
 /** Macro to validate parameters in Cy_SysPm_SRFrequencyControlConfigure() */
-#define CY_SYSPM_IS_SR_LPCOMP_HYST_VALID(hysteresis)   ((hysteresis) <= CY_SYSPM_SR_LPCOMP_HYST_5_2)
+#define CY_SYSPM_IS_SR_LPCOMP_HYST_VALID(hysteresis)   ((uint32_t)(hysteresis) <= (uint32_t)CY_SYSPM_SR_LPCOMP_HYST_5_2)
 
 /** Macro to validate parameters in Cy_SysPm_SRThresholdConfigure() */
-#define CY_SYSPM_IS_SR_LOAD_CURRENT_THRESHOLD_VALID(threshold)   ((threshold) <= CY_SYSPM_SR_LOAD_CURRENT_THRESHOLD_315MA)
+#define CY_SYSPM_IS_SR_LOAD_CURRENT_THRESHOLD_VALID(threshold)   ((uint32_t)(threshold) <= (uint32_t)CY_SYSPM_SR_LOAD_CURRENT_THRESHOLD_315MA)
 
 /** Macro to validate the SR Target Mode */
-#define CY_SYSPM_IS_SR_TARGET_MODE_VALID(mode)          (((mode) == CY_SYSPM_SR_TARGET_LP_LOW_SIDE_ONLY) || \
-                                                         ((mode) == CY_SYSPM_SR_TARGET_LP_HIGH_LOW_REGULATION)  || \
-                                                         ((mode) == CY_SYSPM_SR_TARGET_HP_LPPFM_ONLY) || \
-                                                         ((mode) == CY_SYSPM_SR_TARGET_HP_AUTO_PFM_PWM)  || \
-                                                         ((mode) == CY_SYSPM_SR_TARGET_HP_PFM_ONLY)  || \
-                                                         ((mode) == CY_SYSPM_SR_TARGET_HP_PWM_ONLY))
+#define CY_SYSPM_IS_SR_TARGET_MODE_VALID(mode)          (((uint32_t)(mode) == (uint32_t)CY_SYSPM_SR_TARGET_LP_LOW_SIDE_ONLY) || \
+                                                         ((uint32_t)(mode) == (uint32_t)CY_SYSPM_SR_TARGET_LP_HIGH_LOW_REGULATION)  || \
+                                                         ((uint32_t)(mode) == (uint32_t)CY_SYSPM_SR_TARGET_HP_LPPFM_ONLY) || \
+                                                         ((uint32_t)(mode) == (uint32_t)CY_SYSPM_SR_TARGET_HP_AUTO_PFM_PWM)  || \
+                                                         ((uint32_t)(mode) == (uint32_t)CY_SYSPM_SR_TARGET_HP_PFM_ONLY)  || \
+                                                         ((uint32_t)(mode) == (uint32_t)CY_SYSPM_SR_TARGET_HP_PWM_ONLY))
 
 /** Macro to validate parameters in Cy_SysPm_PMUVoltageSenseControlConfigure() */
-#define CY_SYSPM_IS_RLADDER_MUX_SELECT_VALID(value)   ((value) <= CY_SYSPM_RLADDER_MUX_SELECT_BTLDO)
+#define CY_SYSPM_IS_RLADDER_MUX_SELECT_VALID(value)   ((uint32_t)(value) <= (uint32_t)CY_SYSPM_RLADDER_MUX_SELECT_BTLDO)
 
 /** Macro to validate parameters in Cy_SysPm_SRTrimConfigure() */
-#define CY_SYSPM_IS_SR_PWM_PFM_TRIM_VALID(trim)   ((trim) <= CY_SYSPM_SR_PWM_PFM_TRIM_15)
+#define CY_SYSPM_IS_SR_PWM_PFM_TRIM_VALID(trim)   ((uint32_t)(trim) <= (uint32_t)CY_SYSPM_SR_PWM_PFM_TRIM_15)
 
 /** Macro to validate parameters in Cy_SysPm_SRTrimConfigure() */
-#define CY_SYSPM_IS_SR_LPPFM_TRIM_VALID(trim)   ((trim) <= CY_SYSPM_SR_LPPFM_TRIM_15)
+#define CY_SYSPM_IS_SR_LPPFM_TRIM_VALID(trim)   ((uint32_t)(trim) <= (uint32_t)CY_SYSPM_SR_LPPFM_TRIM_15)
 
 /** Macro to validate parameters in Cy_SysPm_SRTrimConfigure() */
-#define CY_SYSPM_IS_SR_LP_TRIM_VALID(trim)   ((trim) <= CY_SYSPM_SR_LP_TRIM_31)
+#define CY_SYSPM_IS_SR_LP_TRIM_VALID(trim)   ((uint32_t)(trim) <= (uint32_t)CY_SYSPM_SR_LP_TRIM_31)
 
 /** \} group_syspm_regb_macros */
 
@@ -1319,13 +1319,13 @@ __STATIC_INLINE cy_en_syspm_cldo_voltage_t Cy_SysPm_CLDOGetVoltage(void)
 {
     cy_en_syspm_cldo_voltage_t cldo_vout = CY_SYSPM_CLDO_VOLTAGE_INVALID;
 
-    if (0 == _FLD2VAL(PMU_AUX_PWR_READ_CLDO_CLDO_BYPASS, SRSS_PWR_READ_CLDO) &&
-        0 == _FLD2VAL(PMU_AUX_PWR_READ_CLDO_CLDO_BYPASS_NMOS, SRSS_PWR_READ_CLDO))
+    if (0U == _FLD2VAL(PMU_AUX_PWR_READ_CLDO_CLDO_BYPASS, SRSS_PWR_READ_CLDO) &&
+        0U == _FLD2VAL(PMU_AUX_PWR_READ_CLDO_CLDO_BYPASS_NMOS, SRSS_PWR_READ_CLDO))
         {
             /* The value is only correct if CLDO is in regulation (not bypass)
 			   and the lowest value is 0.70V, hence requires the adjustment */
             cldo_vout = (cy_en_syspm_cldo_voltage_t)
-			(_FLD2VAL(PMU_AUX_PWR_READ_CLDO_CLDO_VOUT, SRSS_PWR_READ_CLDO) + CY_SYSPM_CLDO_VOLTAGE_0_70V);
+			(_FLD2VAL(PMU_AUX_PWR_READ_CLDO_CLDO_VOUT, SRSS_PWR_READ_CLDO) + (uint32_t)CY_SYSPM_CLDO_VOLTAGE_0_70V);
         }
     return cldo_vout;
 }
@@ -1502,14 +1502,14 @@ __STATIC_INLINE cy_en_syspm_sr_voltage_t Cy_SysPm_SRGetVoltage(void)
 *
 * Configures the Switching Regulator Frequency Control
 *
-* \param type
+* \param control
 * SR Frequency Control type, \ref cy_en_syspm_sr_frequency_control_type_t
 *
 * \param srFreqParam
 * SR Frequency parameters to be set \ref cy_stc_syspm_sr_freq_params_t
 *
 *******************************************************************************/
-void Cy_SysPm_SRFrequencyControlConfigure(cy_en_syspm_sr_frequency_control_type_t type, cy_stc_syspm_sr_freq_params_t *srFreqParam);
+void Cy_SysPm_SRFrequencyControlConfigure(cy_en_syspm_sr_frequency_control_type_t control, cy_stc_syspm_sr_freq_params_t *srFreqParam);
 
 /*******************************************************************************
 * Function Name: Cy_SysPm_SRFrequencyPriorityConfigure

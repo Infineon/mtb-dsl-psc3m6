@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<View xmlns="http://cypress.com/xsd/cystudioview_v1">
+<View xmlns="http://cypress.com/xsd/cystudioview_v2">
   <Parameters>
     <Param name="PERI0_MMIO0_TARGETS" value="cpuss[0];mxsramc[0];mxpromc[0];flashc[0];mxcm33[0];mxipc[0];mxfault[0];srss[0];crypto[0];cordic[0];debug600[0]"/>
     <Param name="PERI0_MMIO1_TARGETS" value="ioss[0];lpcomp[0].comp[0];lpcomp[0].comp[1]"/>
@@ -44,4 +44,5 @@
       </Includes>
     </Profile>
   </Profiles>
+  <CustomData location="mmio_groups.cydata"/>
 </View>

@@ -10,6 +10,5 @@ var group__group__hppass__afe__functions =
     [ "Cy_HPPASS_AFE_ConfigSelect", "group__group__hppass__afe__functions.html#gaab546d3dd93da501cefe5d594302daaa", null ],
     [ "Cy_HPPASS_AFE_TriggerConfigSelect", "group__group__hppass__afe__functions.html#ga278af5ec6f68c9834ee57432eaec38ef", null ],
     [ "Cy_HPPASS_AFE_InputConfig", "group__group__hppass__afe__functions.html#ga2c67e1f38a451da2349544693b15249f", null ],
-    [ "Cy_HPPASS_AFE_GainConfig", "group__group__hppass__afe__functions.html#ga77e8fc4d81b2a6eb45d6a8e19b1a06b4", null ],
     [ "Cy_HPPASS_AFE_Init", "group__group__hppass__afe__functions.html#gafe9783bc9aa3a95e46741ae602ccf0f3", null ]
 ];

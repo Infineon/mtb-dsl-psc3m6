@@ -98,8 +98,8 @@
     <!-- Source clock frequency -->
     <ParamRange  id="sourceFreq" name="sourceFrequency" group="Internal" default="`${!error ? getExposedMember(sourceClockRsc, &quot;frequency&quot;) : 0}`" min="0" max="400000000" resolution="1" visible="false" editable="false" desc="" />
     <ParamString id="accuracy" name="accuracy" group="General" default="`${!error ? getExposedMember(sourceClockRsc, &quot;accuracy&quot;) : 0}`" visible="false" editable="false" desc="" />
-    <ParamString id="sourceFreqInfoV1" name="Source Clock V1" group="Internal" default="`${getInstNumber(&quot;group&quot;) eq 0 ? &quot;CLK_HF0&quot; : &quot;CLK_HF1&quot;}` (`${formatFrequency(sourceFreq,accuracy)}`)" visible="false" editable="false" desc="Source clock frequency" />
-    <ParamString id="sourceFreqInfoV2" name="Source Clock V2" group="Internal" default="`${hasBlock(&quot;peri[1]&quot;) ? (getInstNumber(&quot;peri&quot;) eq 0 ?
+    <ParamString id="sourceClockNameV1" name="Source Clock Name V1" group="Internal" default="`${getInstNumber(&quot;group&quot;) eq 0 ? &quot;CLK_HF0&quot; : &quot;CLK_HF1&quot;}`" visible="false" editable="false" desc="Name of the source clock that drives this peripheral clock group" />
+    <ParamString id="sourceClockNameV2" name="Source Clock Name V2" group="Internal" default="`${hasBlock(&quot;peri[1]&quot;) ? (getInstNumber(&quot;peri&quot;) eq 0 ?
                                                                                               (getInstNumber(&quot;group&quot;) eq 0 ? &quot;CLK_HF0&quot; :
                                                                                                getInstNumber(&quot;group&quot;) eq 1 ? &quot;CLK_HF10&quot; :
                                                                                                getInstNumber(&quot;group&quot;) eq 2 ? &quot;CLK_HF9&quot; :
@@ -132,10 +132,15 @@
                                                                                                getInstNumber(&quot;group&quot;) eq 4 ? &quot;CLK_HF2&quot; :
                                                                                                getInstNumber(&quot;group&quot;) eq 5 ? &quot;CLK_HF3&quot; :
                                                                                                getInstNumber(&quot;group&quot;) eq 6 ? &quot;CLK_HF4&quot; :
-                                                                                               &quot;CLK_HF0&quot;))}`  (`${formatFrequency(sourceFreq,accuracy)}`)" visible="false" editable="false" desc="Source clock frequency" />
-    <ParamString id="sourceFreqInfoV3" name="Source Clock V3" group="Internal" default="`${getInstNumber(&quot;group&quot;) eq 0 ? &quot;CLK_PERI&quot; : &quot;CLK_HF2&quot;}` (`${formatFrequency(sourceFreq,accuracy)}`)" visible="false" editable="false" desc="Source clock frequency" />
+                                                                                               &quot;CLK_HF0&quot;))}`" visible="false" editable="false" desc="Name of the source clock that drives this peripheral clock group" />
+    <ParamString id="sourceClockNameV3" name="Source Clock Name V3" group="Internal" default="`${getInstNumber(&quot;group&quot;) eq 0 ? &quot;CLK_PERI&quot; : &quot;CLK_HF2&quot;}`" visible="false" editable="false" desc="Name of the source clock that drives this peripheral clock group" />
 
-    <ParamString id="sourceFreqInfo" name="Source Clock" group="General" default="`${&quot;mxsperi&quot; eq getIpBlockName() ? (getVersion() eq 1 ? sourceFreqInfoV1 : sourceFreqInfoV2) : sourceFreqInfoV3}`" visible="true" editable="false" desc="Source clock frequency" />
+    <!-- Friendly name of the source clock that drives this peripheral clock group.
+         Derived from the same per-peri/group/version mapping as sourceClockRsc, so the
+         source-not-enabled DRC can report it without hardcoding per-group strings. -->
+    <ParamString id="sourceClockName" name="Source Clock Name" group="Internal" default="`${&quot;mxsperi&quot; eq getIpBlockName() ? (getVersion() eq 1 ? sourceClockNameV1 : sourceClockNameV2) : sourceClockNameV3}`" visible="false" editable="false" desc="Name of the source clock that drives this peripheral clock group" />
+
+    <ParamString id="sourceFreqInfo" name="Source Clock" group="General" default="`${sourceClockName}` (`${formatFrequency(sourceFreq,accuracy)}`)" visible="true" editable="false" desc="Source clock frequency" />
     <!-- Get the peripheral clock divider type, width and number -->
     <ParamChoice id="type" name="Divider type" group="Internal" default="`${getBlockType(2)}`" visible="false" editable="false" desc="">
       <Entry name="div_8"    value="div_8"    visible="true" />
@@ -173,7 +178,7 @@
 
     <ParamString id="periHwCAT1D" name="Peri HW macro for CAT1D" group="General" default="CYHAL_CLOCK_BLOCK`${getInstNumber(&quot;peri&quot;)}`_PERIPHERAL`${getInstNumber(&quot;group&quot;)}`_`${typeApiConstHal}`" visible="false" editable="false" desc="Peri HW macro for CAT1D" />
 
-    <ParamString id="periHwCAT1ABC" name="Peri HW macro for PSoC,B,C" group="General" default="CYHAL_CLOCK_BLOCK_PERIPHERAL`${getInstNumber(&quot;group&quot;)}`_`${typeApiConstHal}`" visible="false" editable="false" desc="Peri HW macro for PSoC,B,C" />
+    <ParamString id="periHwCAT1ABC" name="Peri HW macro for PSOC,B,C" group="General" default="CYHAL_CLOCK_BLOCK_PERIPHERAL`${getInstNumber(&quot;group&quot;)}`_`${typeApiConstHal}`" visible="false" editable="false" desc="Peri HW macro for PSOC,B,C" />
 
     <ParamString id="clockSel" name="clockSel" group="Internal" default="`${typeApiConst}`, `${number}`U" visible="false" editable="false" desc="Divider type and number" />
 
@@ -183,76 +188,13 @@
   </Parameters>
 
   <DRCs>
-    <DRC type="ERROR" text="CLK_HF1 clock is not enabled" condition="`${!isBlockUsed(&quot;srss[0].clock[0].hfclk[1]&quot;) &amp;&amp; (getInstNumber(&quot;peri&quot;) eq 0) &amp;&amp; (getInstNumber(&quot;group&quot;)  &gt; 0) &amp;&amp; (&quot;mxsperi&quot; eq getIpBlockName()) &amp;&amp; (getVersion() eq 1)}`" >
-      <FixIt action="ENABLE_BLOCK" target="`${&quot;srss[0].clock[0].hfclk[1]&quot;}`" value="" valid="true" />
-    </DRC>
-
-    <DRC type="ERROR" text="CLK_HF1 clock is not enabled" condition="`${!isBlockUsed(&quot;srss[0].clock[0].hfclk[1]&quot;) &amp;&amp; hasBlock(&quot;peri[1]&quot;) &amp;&amp; (getInstNumber(&quot;peri&quot;) eq 0) &amp;&amp; (getInstNumber(&quot;group&quot;) eq 7) &amp;&amp; (&quot;mxsperi&quot; eq getIpBlockName()) &amp;&amp; (getVersion() eq 2)}`" >
-      <FixIt action="ENABLE_BLOCK" target="`${&quot;srss[0].clock[0].hfclk[1]&quot;}`" value="" valid="true" />
-    </DRC>
-    <DRC type="ERROR" text="CLK_HF1 clock is not enabled" condition="`${!isBlockUsed(&quot;srss[0].clock[0].hfclk[1]&quot;) &amp;&amp; (getInstNumber(&quot;peri&quot;) eq 1) &amp;&amp; (getInstNumber(&quot;group&quot;) eq 0) &amp;&amp; (&quot;mxsperi&quot; eq getIpBlockName()) &amp;&amp; (getVersion() eq 2)}`" >
-      <FixIt action="ENABLE_BLOCK" target="`${&quot;srss[0].clock[0].hfclk[1]&quot;}`" value="" valid="true" />
-    </DRC>
-
-    <DRC type="ERROR" text="CLK_HF1 clock is not enabled" condition="`${!isBlockUsed(&quot;srss[0].clock[0].hfclk[1]&quot;) &amp;&amp; !hasBlock(&quot;peri[1]&quot;) &amp;&amp; (getInstNumber(&quot;peri&quot;) eq 0) &amp;&amp; (getInstNumber(&quot;group&quot;) eq 1) &amp;&amp; (&quot;mxsperi&quot; eq getIpBlockName()) &amp;&amp; (getVersion() eq 2)}`" >
-      <FixIt action="ENABLE_BLOCK" target="`${&quot;srss[0].clock[0].hfclk[1]&quot;}`" value="" valid="true" />
-    </DRC>
-
-    <DRC type="ERROR" text="CLK_HF1 clock is not enabled" condition="`${!isBlockUsed(&quot;srss[0].clock[0].hfclk[1]&quot;) &amp;&amp; !hasBlock(&quot;peri[1]&quot;) &amp;&amp; (getInstNumber(&quot;peri&quot;) eq 0) &amp;&amp; (getInstNumber(&quot;group&quot;) eq 3) &amp;&amp; (&quot;mxsperi&quot; eq getIpBlockName()) &amp;&amp; (getVersion() eq 2)}`" >
-      <FixIt action="ENABLE_BLOCK" target="`${&quot;srss[0].clock[0].hfclk[1]&quot;}`" value="" valid="true" />
-    </DRC>
-
-    <DRC type="ERROR" text="CLK_HF2 clock is not enabled" condition="`${!isBlockUsed(&quot;srss[0].clock[0].hfclk[2]&quot;) &amp;&amp; !hasBlock(&quot;peri[1]&quot;) &amp;&amp; (getInstNumber(&quot;peri&quot;) eq 0) &amp;&amp; (getInstNumber(&quot;group&quot;) eq 4) &amp;&amp; (&quot;mxsperi&quot; eq getIpBlockName()) &amp;&amp; (getVersion() eq 2)}`" >
-      <FixIt action="ENABLE_BLOCK" target="`${&quot;srss[0].clock[0].hfclk[2]&quot;}`" value="" valid="true" />
-    </DRC>
-
-    <DRC type="ERROR" text="CLK_HF3 clock is not enabled" condition="`${!isBlockUsed(&quot;srss[0].clock[0].hfclk[3]&quot;) &amp;&amp; !hasBlock(&quot;peri[1]&quot;) &amp;&amp; (getInstNumber(&quot;peri&quot;) eq 0) &amp;&amp; (getInstNumber(&quot;group&quot;) eq 5) &amp;&amp; (&quot;mxsperi&quot; eq getIpBlockName()) &amp;&amp; (getVersion() eq 2)}`" >
-      <FixIt action="ENABLE_BLOCK" target="`${&quot;srss[0].clock[0].hfclk[3]&quot;}`" value="" valid="true" />
-    </DRC>
-
-    <DRC type="ERROR" text="CLK_HF4 clock is not enabled" condition="`${!isBlockUsed(&quot;srss[0].clock[0].hfclk[4]&quot;) &amp;&amp; !hasBlock(&quot;peri[1]&quot;) &amp;&amp; (getInstNumber(&quot;peri&quot;) eq 0) &amp;&amp; (getInstNumber(&quot;group&quot;) eq 6) &amp;&amp; (&quot;mxsperi&quot; eq getIpBlockName()) &amp;&amp; (getVersion() eq 2)}`" >
-      <FixIt action="ENABLE_BLOCK" target="`${&quot;srss[0].clock[0].hfclk[4]&quot;}`" value="" valid="true" />
-    </DRC>
-
-    <DRC type="ERROR" text="CLK_HF5 clock is not enabled" condition="`${!isBlockUsed(&quot;srss[0].clock[0].hfclk[5]&quot;) &amp;&amp; hasBlock(&quot;peri[1]&quot;) &amp;&amp; (getInstNumber(&quot;peri&quot;) eq 0) &amp;&amp; (getInstNumber(&quot;group&quot;) eq 3) &amp;&amp; (&quot;mxsperi&quot; eq getIpBlockName()) &amp;&amp; (getVersion() eq 2)}`" >
-      <FixIt action="ENABLE_BLOCK" target="`${&quot;srss[0].clock[0].hfclk[5]&quot;}`" value="" valid="true" />
-    </DRC>
-    <DRC type="ERROR" text="CLK_HF5 clock is not enabled" condition="`${!isBlockUsed(&quot;srss[0].clock[0].hfclk[5]&quot;) &amp;&amp; (getInstNumber(&quot;peri&quot;) eq 1) &amp;&amp; (getInstNumber(&quot;group&quot;) eq 2) &amp;&amp; (&quot;mxsperi&quot; eq getIpBlockName()) &amp;&amp; (getVersion() eq 2)}`" >
-      <FixIt action="ENABLE_BLOCK" target="`${&quot;srss[0].clock[0].hfclk[5]&quot;}`" value="" valid="true" />
-    </DRC>
-
-    <DRC type="ERROR" text="CLK_HF6 clock is not enabled" condition="`${!isBlockUsed(&quot;srss[0].clock[0].hfclk[6]&quot;) &amp;&amp; hasBlock(&quot;peri[1]&quot;) &amp;&amp; (getInstNumber(&quot;peri&quot;) eq 0) &amp;&amp; (getInstNumber(&quot;group&quot;) eq 4) &amp;&amp; (&quot;mxsperi&quot; eq getIpBlockName()) &amp;&amp; (getVersion() eq 2)}`" >
-      <FixIt action="ENABLE_BLOCK" target="`${&quot;srss[0].clock[0].hfclk[6]&quot;}`" value="" valid="true" />
-    </DRC>
-    <DRC type="ERROR" text="CLK_HF6 clock is not enabled" condition="`${!isBlockUsed(&quot;srss[0].clock[0].hfclk[6]&quot;) &amp;&amp; (getInstNumber(&quot;peri&quot;) eq 1) &amp;&amp; (getInstNumber(&quot;group&quot;) eq 3) &amp;&amp; (&quot;mxsperi&quot; eq getIpBlockName()) &amp;&amp; (getVersion() eq 2)}`" >
-      <FixIt action="ENABLE_BLOCK" target="`${&quot;srss[0].clock[0].hfclk[6]&quot;}`" value="" valid="true" />
-    </DRC>
-
-    <DRC type="ERROR" text="CLK_HF7 clock is not enabled" condition="`${!isBlockUsed(&quot;srss[0].clock[0].hfclk[7]&quot;) &amp;&amp; hasBlock(&quot;srss[0].clock[0].hfclk[7]&quot;) &amp;&amp; (getInstNumber(&quot;peri&quot;) eq 1) &amp;&amp; (getInstNumber(&quot;group&quot;) eq 1) &amp;&amp; (&quot;mxsperi&quot; eq getIpBlockName()) &amp;&amp; (getVersion() eq 2)}`" >
-      <FixIt action="ENABLE_BLOCK" target="`${&quot;srss[0].clock[0].hfclk[7]&quot;}`" value="" valid="true" />
-    </DRC>
-
-    <DRC type="ERROR" text="CLK_HF9 clock is not enabled" condition="`${!isBlockUsed(&quot;srss[0].clock[0].hfclk[9]&quot;) &amp;&amp; hasBlock(&quot;srss[0].clock[0].hfclk[9]&quot;) &amp;&amp; (getInstNumber(&quot;peri&quot;) eq 0) &amp;&amp; (getInstNumber(&quot;group&quot;) eq 2) &amp;&amp; (&quot;mxsperi&quot; eq getIpBlockName()) &amp;&amp; (getVersion() eq 2)}`" >
-      <FixIt action="ENABLE_BLOCK" target="`${&quot;srss[0].clock[0].hfclk[9]&quot;}`" value="" valid="true" />
-    </DRC>
-
-    <DRC type="ERROR" text="CLK_HF10 clock is not enabled" condition="`${!isBlockUsed(&quot;srss[0].clock[0].hfclk[10]&quot;) &amp;&amp; hasBlock(&quot;peri[1]&quot;) &amp;&amp; (getInstNumber(&quot;peri&quot;) eq 0) &amp;&amp; (getInstNumber(&quot;group&quot;) eq 1) &amp;&amp; (&quot;mxsperi&quot; eq getIpBlockName()) &amp;&amp; (getVersion() eq 2)}`" >
-      <FixIt action="ENABLE_BLOCK" target="`${&quot;srss[0].clock[0].hfclk[10]&quot;}`" value="" valid="true" />
-    </DRC>
-    <DRC type="ERROR" text="CLK_HF10 clock is not enabled" condition="`${!isBlockUsed(&quot;srss[0].clock[0].hfclk[10]&quot;) &amp;&amp; hasBlock(&quot;peri[1]&quot;) &amp;&amp; (getInstNumber(&quot;peri&quot;) eq 0) &amp;&amp; (getInstNumber(&quot;group&quot;) eq 5) &amp;&amp; (&quot;mxsperi&quot; eq getIpBlockName()) &amp;&amp; (getVersion() eq 2)}`" >
-      <FixIt action="ENABLE_BLOCK" target="`${&quot;srss[0].clock[0].hfclk[10]&quot;}`" value="" valid="true" />
-    </DRC>
-
-    <DRC type="ERROR" text="CLK_HF11 clock is not enabled" condition="`${!isBlockUsed(&quot;srss[0].clock[0].hfclk[11]&quot;) &amp;&amp; hasBlock(&quot;srss[0].clock[0].hfclk[11]&quot;) &amp;&amp; (getInstNumber(&quot;peri&quot;) eq 0) &amp;&amp; (getInstNumber(&quot;group&quot;) eq 8) &amp;&amp; (&quot;mxsperi&quot; eq getIpBlockName()) &amp;&amp; (getVersion() eq 2)}`" >
-      <FixIt action="ENABLE_BLOCK" target="`${&quot;srss[0].clock[0].hfclk[11]&quot;}`" value="" valid="true" />
-    </DRC>
-
-    <DRC type="ERROR" text="CLK_HF13 clock is not enabled" condition="`${!isBlockUsed(&quot;srss[0].clock[0].hfclk[13]&quot;) &amp;&amp; hasBlock(&quot;srss[0].clock[0].hfclk[13]&quot;) &amp;&amp; (getInstNumber(&quot;peri&quot;) eq 0) &amp;&amp; ((getInstNumber(&quot;group&quot;) eq 6) || (getInstNumber(&quot;group&quot;) eq 9)) &amp;&amp; (&quot;mxsperi&quot; eq getIpBlockName()) &amp;&amp; (getVersion() eq 2)}`" >
-      <FixIt action="ENABLE_BLOCK" target="`${&quot;srss[0].clock[0].hfclk[13]&quot;}`" value="" valid="true" />
-    </DRC>
-
-    <DRC type="ERROR" text="CLK_HF2 clock is not enabled" condition="`${!isBlockUsed(&quot;srss[0].clock[0].hfclk[2]&quot;) &amp;&amp; hasBlock(&quot;srss[0].clock[0].hfclk[2]&quot;) &amp;&amp; (getInstNumber(&quot;group&quot;) &gt; 0) &amp;&amp; (&quot;mxperi_ver3&quot; eq getIpBlockName())}`" >
-      <FixIt action="ENABLE_BLOCK" target="`${&quot;srss[0].clock[0].hfclk[2]&quot;}`" value="" valid="true" />
+    <!-- Single parameter-driven DRC: sourceClockRsc already resolves the correct source
+         clock (CLK_HFn / CLK_PERI) for this peripheral group across all peri/group/version
+         combinations, and srcNotUsed is true when that source clock block is not enabled.
+         The error text and FixIt target are derived from those params, so no per-group
+         hardcoded clock names or resource paths are needed. -->
+    <DRC type="ERROR" text="`${sourceClockName}` clock is not enabled" condition="`${srcNotUsed}`" >
+      <FixIt action="ENABLE_BLOCK" target="`${sourceClockRsc}`" value="" valid="true" />
     </DRC>
   </DRCs>
 

@@ -15,7 +15,6 @@ var group__group__hppass__sar__functions =
     [ "Cy_HPPASS_SAR_ClearHoldViolationStatus", "group__group__hppass__sar__functions.html#gae62232436fd4a7b10910f45f69b026fd", null ],
     [ "Cy_HPPASS_SAR_SetHoldViolationCnt", "group__group__hppass__sar__functions.html#ga9fd436201ef4ead2ec1083f83c8feff4", null ],
     [ "Cy_HPPASS_SAR_GetHoldViolationCnt", "group__group__hppass__sar__functions.html#ga81b1f81695eda9439c95a19486e84664", null ],
-    [ "Cy_HPPASS_SAR_SetSampGain", "group__group__hppass__sar__functions.html#ga527c93903f6bfafd586252ebc79b17e6", null ],
     [ "Cy_HPPASS_SAR_SetTempSensorCurrent", "group__group__hppass__sar__functions.html#ga1ac70409790506a22b8ae995c272a435", null ],
     [ "Cy_HPPASS_TEMP_Calc", "group__group__hppass__sar__functions.html#ga4420794c1cddb01ece39b03b198dd6d9", null ],
     [ "Cy_HPPASS_SAR_TempAdjust", "group__group__hppass__sar__functions.html#gaa82b6b618ee2eeca83afe839c6354b3a", null ],

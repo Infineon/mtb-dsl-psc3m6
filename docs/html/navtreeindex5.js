@@ -1,5 +1,6 @@
 var NAVTREEINDEX5 =
 {
+"group__group__hal__adc.html#gaf81e53ff86c18a67d12cdecf48c956e6":[2,0,1,0,3],
 "group__group__hal__adc.html#gafd064a4a48805b2da412ab0ea15bccc4":[2,0,1,0,10],
 "group__group__hal__adc.html#gga9fc1fe40bcf282a2ca7e4ce7a47bef63a07e095cc4d4a5b30a26c062b7a1994fe":[2,0,1,0,1,4],
 "group__group__hal__adc.html#gga9fc1fe40bcf282a2ca7e4ce7a47bef63a327712171228fe0a3844c9b125ee2470":[2,0,1,0,1,1],
@@ -248,6 +249,5 @@ var NAVTREEINDEX5 =
 "group__group__hal__impl__hw__types.html#structmtb__hal__nvm__t":[2,0,3,5,5],
 "group__group__hal__impl__hw__types.html#structmtb__hal__rtc__configurator__t":[2,0,3,5,7],
 "group__group__hal__impl__hw__types.html#structmtb__hal__rtc__t":[2,0,3,5,6],
-"group__group__hal__impl__hw__types.html#structmtb__hal__syspm__callback__data__t":[2,0,3,5,8],
-"group__group__hal__impl__hw__types.html#unionmtb__hal__comp__configurator__t_8____unnamed5____":[2,0,3,5,11]
+"group__group__hal__impl__hw__types.html#structmtb__hal__syspm__callback__data__t":[2,0,3,5,8]
 };

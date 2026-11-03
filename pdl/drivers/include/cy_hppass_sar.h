@@ -193,14 +193,20 @@ extern "C" {
 /** \endcond */
 
 #define CY_HPPASS_SAR_GRP_NUM           (8U)  /**< The number of Sequencer Groups */
-#if (CY_IP_MXS40MCPASS_VERSION >= 3u)
+#if (CY_IP_MXS40MCPASS_VERSION >= 4u)
+#define CY_HPPASS_SAR_CHAN_NUM          (32U) /**< The number of channels */
+#elif (CY_IP_MXS40MCPASS_VERSION >= 3u)
 #define CY_HPPASS_SAR_CHAN_NUM          (36U) /**< The number of channels */
 #else
 #define CY_HPPASS_SAR_CHAN_NUM          (28U) /**< The number of channels */
 #endif
 #define CY_HPPASS_SAR_SAMP_TIME_NUM     (3U)  /**< The number of sample timers */
 #define CY_HPPASS_SAR_LIMIT_NUM         (8U)  /**< The number of limit crossing detection blocks */
+#if (CY_IP_MXS40MCPASS_VERSION >= 4u)
+#define CY_HPPASS_SAR_DIR_SAMP_NUM      (0U)  /**< The number of the direct samplers (not implemented) */
+#else
 #define CY_HPPASS_SAR_DIR_SAMP_NUM      (12U) /**< The number of the direct samplers */
+#endif
 #define CY_HPPASS_SAR_MUX_SAMP_NUM      (4U)  /**< The number of the muxed samplers */
 #define CY_HPPASS_SAMP_GAIN_WIDTH       (2U)  /**< The width in bits of each sampler gain field in the SAMP_GAIN register */
 #define CY_HPPASS_FIR_NUM               (2U)  /**< The number of FIR filters */
@@ -668,7 +674,7 @@ extern "C" {
 #define CY_HPPASS_LEVEL_VALID(mode, level)  ((0U < level) && (((CY_HPPASS_FIFO_1_32 == mode) ? 32U : \
                                                               ((CY_HPPASS_FIFO_2_16 == mode) ? 16U : 8U)) >= level))
 
-#define CY_HPPASS_TRIGMSK_VALID(trigMsk)    (0U == ((trigMsk) & ((uint8_t) ~(CY_HPPASS_FIFO_0_TRIG | \
+#define CY_HPPASS_TRIGMSK_VALID(trigMsk)    (0U == (((uint32_t)(trigMsk)) & ((uint8_t) ~(CY_HPPASS_FIFO_0_TRIG | \
                                                                              CY_HPPASS_FIFO_1_TRIG | \
                                                                              CY_HPPASS_FIFO_2_TRIG | \
                                                                              CY_HPPASS_FIFO_3_TRIG))))
@@ -1063,6 +1069,7 @@ typedef struct
                                      *   16/160MHz = 100ns. The default value for this field is 30 counts
                                      *   (3us at 160MHz).
                                      */
+#if (CY_HPPASS_SAR_DIR_SAMP_NUM > 0U)
     cy_en_hppass_sar_samp_gain_t dirSampGain[CY_HPPASS_SAR_DIR_SAMP_NUM];   /**< The array of the direct sampler gain
                                                                              *   settings. For the odd samplers which
                                                                              *   are used as a pseudo-differential
@@ -1070,6 +1077,7 @@ typedef struct
                                                                              *   in the correspondent even positive
                                                                              *   sampler.
                                                                              */
+#endif /* CY_HPPASS_SAR_DIR_SAMP_NUM > 0U */
     cy_en_hppass_sar_samp_gain_t muxSampGain[CY_HPPASS_SAR_MUX_SAMP_NUM];   /**< The array of the muxed sampler gain
                                                                              *   settings. For the odd samplers which
                                                                              *   are used as a pseudo-differential
@@ -1532,7 +1540,7 @@ __STATIC_INLINE void Cy_HPPASS_SAR_ClearHoldViolationStatus(uint8_t holdViolatio
 __STATIC_INLINE void Cy_HPPASS_SAR_SetHoldViolationCnt(uint16_t cnt)
 {
     CY_ASSERT_L2(CY_HPPASS_SAR_GROUP_HOLD_CNT_VALID(cnt));
-    HPPASS_SAR_GROUP_HOLD_CNT(HPPASS_BASE) = (uint32_t)cnt - 1UL;
+    HPPASS_SAR_GROUP_HOLD_CNT(HPPASS_BASE) = ((uint32_t)cnt > 0UL) ? ((uint32_t)cnt - 1UL) : 0UL;
 }
 
 
@@ -1556,6 +1564,7 @@ __STATIC_INLINE uint16_t Cy_HPPASS_SAR_GetHoldViolationCnt(void)
 }
 
 
+#if (CY_HPPASS_SAR_SAMP_GAIN_PRESENT)
 /*******************************************************************************
 * Function Name: Cy_HPPASS_SAR_SetSampGain
 ****************************************************************************//**
@@ -1583,6 +1592,7 @@ __STATIC_INLINE void Cy_HPPASS_SAR_SetSampGain(uint8_t sampIdx, cy_en_hppass_sar
     reg |= (uint32_t)gain << (sampIdx * CY_HPPASS_SAMP_GAIN_WIDTH);
     HPPASS_SAR_SAMP_GAIN(HPPASS_BASE) = reg;
 }
+#endif /* CY_HPPASS_SAR_SAMP_GAIN_PRESENT */
 
 
 /*******************************************************************************
@@ -2474,9 +2484,6 @@ __STATIC_INLINE cy_en_hppass_status_t Cy_HPPASS_FIFO_Config(const cy_stc_hppass_
 {
     cy_en_hppass_status_t result = Cy_HPPASS_SAR_CondBusyCheck();
 
-    CY_ASSERT_L3(CY_HPPASS_MODE_VALID(fifoCfg->mode));
-    CY_ASSERT_L2(CY_HPPASS_TRIGMSK_VALID(fifoCfg->trigMsk));
-
     if (CY_HPPASS_SUCCESS == result)
     {
         if (NULL == fifoCfg)
@@ -2485,6 +2492,9 @@ __STATIC_INLINE cy_en_hppass_status_t Cy_HPPASS_FIFO_Config(const cy_stc_hppass_
         }
         else
         {
+            CY_ASSERT_L3(CY_HPPASS_MODE_VALID(fifoCfg->mode));
+            CY_ASSERT_L2(CY_HPPASS_TRIGMSK_VALID(fifoCfg->trigMsk));
+
             HPPASS_MMIO_FIFO_CFG(HPPASS_BASE) = _VAL2FLD(HPPASS_MMIO_FIFO_CFG_SEL, fifoCfg->mode) |
                                                 _VAL2FLD(HPPASS_MMIO_FIFO_CFG_FIFO_TR_EN, fifoCfg->trigMsk);
 

@@ -75,9 +75,8 @@ static HSIOM_PRT_V1_Type *Cy_Gpio_GetHsiomPortBase(GPIO_PRT_Type *base)
     ((CY_IP_MXSMIF_VERSION == 5) || (CY_IP_MXSMIF_VERSION == 6) || (CY_IP_MXSMIF_VERSION == 7))
     if (CY_GPIO_IS_SMIF_GPIO(base))
     {
-        uint32_t smifCoreOffset = ((void *)base >= (void *)CY_GPIO_SMIF_INST1_PRT0) ? CY_GPIO_SMIF_INST_OFFSET : 0UL;
-        portNum = ((uint32_t)base - CY_SMIF_GPIO_BASE - smifCoreOffset) / CY_GPIO_SMIF_PRT_SECTION_SIZE;
-        baseHSIOM = (HSIOM_PRT_V1_Type *)(CY_SMIF_HSIOM_BASE + (CY_GPIO_SMIF_HSIOM_PRT_SECTION_SIZE * portNum) + smifCoreOffset);
+        portNum = ((uint32_t)(base) - CY_SMIF_GPIO_BASE(base) ) / CY_GPIO_SMIF_PRT_SECTION_SIZE;
+        baseHSIOM = (HSIOM_PRT_V1_Type*)(CY_SMIF_HSIOM_BASE(base) + (CY_GPIO_SMIF_HSIOM_PRT_SECTION_SIZE * portNum));
     }
 #endif
 
@@ -274,7 +273,7 @@ __STATIC_INLINE void Cy_GPIO_IOSS_Write(CY_GPIO_IOSS_PRT_Type *base, uint32_t pi
     if (CY_GPIO_IS_SMIF_GPIO(base))
     {
         /* SMIF GPIO ports: OUT_SET/OUT_CLR are not functional */
-        Cy_GPIO_WriteDirectOut((GPIO_PRT_Type*)base, pinNum, value);
+        Cy_GPIO_WriteDirectOut((GPIO_PRT_Type*)(void*)base, pinNum, value);
     }
     else
 #endif
@@ -428,23 +427,23 @@ static cy_en_gpio_status_t Cy_Gpio_PinInitIoss(CY_GPIO_IOSS_PRT_Type *base, uint
 
 #if ((defined (IOSS_HSIOM_HSIOM_SEC_PORT_NR) && (IOSS_HSIOM_HSIOM_SEC_PORT_NR != 0)) || \
      (defined (CPUSS_CM33_0_SECEXT_PRESENT)  && (CPUSS_CM33_0_SECEXT_PRESENT  != 0)))
-    Cy_GPIO_SetHSIOM_SecPin((GPIO_PRT_Type *)base, pinNum, CY_GPIO_HSIOM_SECURE_ACCESS);
+    Cy_GPIO_SetHSIOM_SecPin((GPIO_PRT_Type *)(void *)base, pinNum, CY_GPIO_HSIOM_SECURE_ACCESS);
 #endif
 
-    Cy_Gpio_SetHsiom((GPIO_PRT_Type *)base, pinNum, config->hsiom);
+    Cy_Gpio_SetHsiom((GPIO_PRT_Type *)(void *)base, pinNum, config->hsiom);
     Cy_GPIO_IOSS_SetSlewRate(base, pinNum, config->slewRate);
     Cy_GPIO_IOSS_SetDriveSel(base, pinNum, config->driveSel);
     Cy_GPIO_IOSS_SetDriveMode(base, pinNum, config->driveMode);
     Cy_GPIO_IOSS_SetVtrip(base, pinNum, config->vtrip);
 
 #if defined (CY_IP_MXS22IOSS)
-    Cy_GPIO_SetPullupResistance((GPIO_PRT_Type *)base, pinNum, config->pullUpRes);
+    Cy_GPIO_SetPullupResistance((GPIO_PRT_Type *)(void *)base, pinNum, config->pullUpRes);
 #endif /* CY_IP_MXS22IOSS, */
 
     /* SIO configuration - present on IOSS ports that have CFG_SIO register */
     {
-        uint32_t tempReg = GPIO_PRT_CFG_SIO((GPIO_PRT_Type *)base) & ~(CY_GPIO_SIO_PIN_MASK);
-        GPIO_PRT_CFG_SIO((GPIO_PRT_Type *)base) = tempReg | (((config->vregEn & CY_GPIO_VREG_EN_MASK)
+        uint32_t tempReg = GPIO_PRT_CFG_SIO((GPIO_PRT_Type *)(void *)base) & ~(CY_GPIO_SIO_PIN_MASK);
+        GPIO_PRT_CFG_SIO((GPIO_PRT_Type *)(void *)base) = tempReg | (((config->vregEn & CY_GPIO_VREG_EN_MASK)
                                      | ((config->ibufMode & CY_GPIO_IBUF_MASK) << CY_GPIO_IBUF_SHIFT)
                                      | ((config->vtripSel & CY_GPIO_VTRIP_SEL_MASK) << CY_GPIO_VTRIP_SEL_SHIFT)
                                      | ((config->vrefSel & CY_GPIO_VREF_SEL_MASK) << CY_GPIO_VREF_SEL_SHIFT)
@@ -460,7 +459,7 @@ static cy_en_gpio_status_t Cy_Gpio_PinInitIoss(CY_GPIO_IOSS_PRT_Type *base, uint
 #if ((defined (IOSS_HSIOM_HSIOM_SEC_PORT_NR) && (IOSS_HSIOM_HSIOM_SEC_PORT_NR != 0)) || \
      (defined (CPUSS_CM33_0_SECEXT_PRESENT)  && (CPUSS_CM33_0_SECEXT_PRESENT  != 0)))
     CY_ASSERT_L2(CY_GPIO_IS_HSIOM_SEC_VALID(config->nonSec));
-    Cy_GPIO_SetHSIOM_SecPin((GPIO_PRT_Type *)base, pinNum, config->nonSec);
+    Cy_GPIO_SetHSIOM_SecPin((GPIO_PRT_Type *)(void *)base, pinNum, config->nonSec);
 #endif
 
     return CY_GPIO_SUCCESS;
@@ -469,7 +468,7 @@ static cy_en_gpio_status_t Cy_Gpio_PinInitIoss(CY_GPIO_IOSS_PRT_Type *base, uint
 static cy_en_gpio_status_t Cy_Gpio_PortInitIoss(CY_GPIO_IOSS_PRT_Type *base,
                                                  const cy_stc_gpio_prt_config_t *config)
 {
-    HSIOM_PRT_V1_Type *baseHSIOM = Cy_Gpio_GetHsiomPortBase((GPIO_PRT_Type *)base);
+    HSIOM_PRT_V1_Type *baseHSIOM = Cy_Gpio_GetHsiomPortBase((GPIO_PRT_Type *)(void *)base);
 
     base->CFG_SLEW_EXT   = config->cfgSlew;
     base->CFG_DRIVE_EXT0 = config->cfgDriveSel0;
@@ -484,7 +483,7 @@ static cy_en_gpio_status_t Cy_Gpio_PortInitIoss(CY_GPIO_IOSS_PRT_Type *base,
     base->OUT = config->out;
 
     /* SIO configuration - present on IOSS ports that have CFG_SIO register */
-    GPIO_PRT_CFG_SIO((GPIO_PRT_Type *)base) = config->cfgSIO;
+    GPIO_PRT_CFG_SIO((GPIO_PRT_Type *)(void *)base) = config->cfgSIO;
 
 
     return CY_GPIO_SUCCESS;
@@ -608,7 +607,7 @@ cy_en_gpio_status_t Cy_GPIO_Pin_Init(GPIO_PRT_Type *base, uint32_t pinNum, const
     #if (defined(CY_IP_MXS22IOSS) && (CY_IP_MXS22IOSS)) || (defined(CY_IP_MXS40SIOSS) && (CY_IP_MXS40SIOSS))
         if (CY_GPIO_IS_IOSS_GPIO(base))
         {
-            return Cy_Gpio_PinInitIoss((CY_GPIO_IOSS_PRT_Type *)base, pinNum, config);
+            return Cy_Gpio_PinInitIoss((CY_GPIO_IOSS_PRT_Type *)(void *)base, pinNum, config);
         }
     #endif
     #if defined (CY_IP_IOCL) && (CY_IP_IOCL)
@@ -729,20 +728,11 @@ cy_en_gpio_status_t Cy_GPIO_Port_Init(GPIO_PRT_Type* base, const cy_stc_gpio_prt
         baseHSIOM = (HSIOM_PRT_V1_Type*)(CY_HSIOM_BASE + (HSIOM_PRT_SECTION_SIZE * portNum));
         (void)baseHSIOM; /* May be unused on platforms dispatching to IOCL/IOSS helpers */
 
-    #if defined (CY_IP_MXSMIF) && ((CY_IP_MXSMIF_VERSION == 5) || (CY_IP_MXSMIF_VERSION == 6))
+    #if defined (CY_IP_MXSMIF) && ((CY_IP_MXSMIF_VERSION == 5) || (CY_IP_MXSMIF_VERSION == 6) || (CY_IP_MXSMIF_VERSION == 7))
         if (CY_GPIO_IS_SMIF_GPIO(base))
         {
-            uint32_t smif_core_offset = ((void *)base >= (void *)SMIF_INST1_PRT0) ? SMIF_INST_OFFSET : 0U;
-            portNum = ((uint32_t)(base) - CY_SMIF_GPIO_BASE - smif_core_offset) / SMIF_CORE_SMIF_GPIO_SMIF_PRT_SECTION_SIZE;
-            baseHSIOM = (HSIOM_PRT_V1_Type*)(CY_SMIF_HSIOM_BASE + (SMIF_CORE_SMIF_HSIOM_SMIF_PRT_SECTION_SIZE * portNum) + smif_core_offset);
-        }
-    #endif
-    #if defined (CY_IP_MXSMIF) && (CY_IP_MXSMIF_VERSION == 7)
-        if (CY_GPIO_IS_SMIF_GPIO(base))
-        {
-            uint32_t smif_core_offset = ((void *)base >= (void *)SMIF_INST1_PRT0) ? SMIF_INST_OFFSET : 0U;
-            portNum = ((uint32_t)(base) - CY_SMIF_GPIO_BASE - smif_core_offset) / SMIF_SMIF_GPIO_SMIF_PRT_SECTION_SIZE;
-            baseHSIOM = (HSIOM_PRT_V1_Type*)(CY_SMIF_HSIOM_BASE + (SMIF_SMIF_HSIOM_SMIF_PRT_SECTION_SIZE * portNum) + smif_core_offset);
+            portNum = ((uint32_t)(base) - CY_SMIF_GPIO_BASE(base) ) / CY_GPIO_SMIF_PRT_SECTION_SIZE;
+            baseHSIOM = (HSIOM_PRT_V1_Type*)(CY_SMIF_HSIOM_BASE(base) + (CY_GPIO_SMIF_HSIOM_PRT_SECTION_SIZE * portNum));
         }
     #endif
 
@@ -775,20 +765,11 @@ cy_en_gpio_status_t Cy_GPIO_Port_Init(GPIO_PRT_Type* base, const cy_stc_gpio_prt
 
         baseSecHSIOM = (HSIOM_SECURE_PRT_Type*)(CY_HSIOM_SECURE_BASE + (HSIOM_SECURE_PRT_SECTION_SIZE * portNum));
 
-#if defined (CY_IP_MXSMIF) && ((CY_IP_MXSMIF_VERSION == 5) || (CY_IP_MXSMIF_VERSION == 6))
-    if (CY_GPIO_IS_SMIF_GPIO(base))
-    {
-        uint32_t smif_core_offset = ((void *)base >= (void *)SMIF_INST1_PRT0) ? SMIF_INST_OFFSET : 0U;
-        portNum = ((uint32_t)(base) - CY_SMIF_GPIO_BASE - smif_core_offset) / SMIF_CORE_SMIF_GPIO_SMIF_PRT_SECTION_SIZE;
-        baseSecHSIOM = (HSIOM_SECURE_PRT_Type*)(CY_SMIF_SECURE_HSIOM_BASE + (SMIF_CORE_SMIF_HSIOM_SMIF_SECURE_PRT_SECTION_SIZE * portNum) + smif_core_offset);
-    }
-#endif /* CY_IP_MXSMIF, CY_IP_MXSMIF_VERSION */
-#if defined (CY_IP_MXSMIF) && (CY_IP_MXSMIF_VERSION == 7)
+#if defined (CY_IP_MXSMIF) && ((CY_IP_MXSMIF_VERSION == 5) || (CY_IP_MXSMIF_VERSION == 6) || (CY_IP_MXSMIF_VERSION == 7))
         if (CY_GPIO_IS_SMIF_GPIO(base))
         {
-            uint32_t smif_core_offset = ((void *)base >= (void *)SMIF_INST1_PRT0) ? SMIF_INST_OFFSET : 0U;
-            portNum = ((uint32_t)(base) - CY_SMIF_GPIO_BASE - smif_core_offset) / SMIF_SMIF_GPIO_SMIF_PRT_SECTION_SIZE;
-            baseSecHSIOM = (HSIOM_SECURE_PRT_Type*)(CY_SMIF_SECURE_HSIOM_BASE + (SMIF_SMIF_HSIOM_SMIF_SECURE_PRT_SECTION_SIZE * portNum) + smif_core_offset);
+            portNum = ((uint32_t)(base) - CY_SMIF_GPIO_BASE(base) ) / CY_GPIO_SMIF_PRT_SECTION_SIZE;
+            baseSecHSIOM = (HSIOM_SECURE_PRT_Type*)(CY_SMIF_SECURE_HSIOM_BASE(base) + (CY_GPIO_SMIF_HSIOM_SEC_PRT_SECTION_SIZE * portNum));
         }
 #endif
 
@@ -867,7 +848,7 @@ cy_en_gpio_status_t Cy_GPIO_Port_Init(GPIO_PRT_Type* base, const cy_stc_gpio_prt
     #if (defined(CY_IP_MXS22IOSS) && (CY_IP_MXS22IOSS)) || (defined(CY_IP_MXS40SIOSS) && (CY_IP_MXS40SIOSS))
         if (CY_GPIO_IS_IOSS_GPIO(base))
         {
-            return Cy_Gpio_PortInitIoss((CY_GPIO_IOSS_PRT_Type *)base, config);
+            return Cy_Gpio_PortInitIoss((CY_GPIO_IOSS_PRT_Type *)(void *)base, config);
         }
     #endif
     #if defined (CY_IP_IOCL) && (CY_IP_IOCL)
@@ -950,8 +931,8 @@ void Cy_GPIO_Pin_FastInit(GPIO_PRT_Type* base, uint32_t pinNum, uint32_t driveMo
 #if (defined(CY_IP_MXS22IOSS) && (CY_IP_MXS22IOSS)) || (defined(CY_IP_MXS40SIOSS) && (CY_IP_MXS40SIOSS))
     if (CY_GPIO_IS_IOSS_GPIO(base))
     {
-        Cy_GPIO_IOSS_Write((CY_GPIO_IOSS_PRT_Type *)base, pinNum, outVal);
-        Cy_GPIO_IOSS_SetDriveMode((CY_GPIO_IOSS_PRT_Type *)base, pinNum, driveMode);
+        Cy_GPIO_IOSS_Write((CY_GPIO_IOSS_PRT_Type *)(void *)base, pinNum, outVal);
+        Cy_GPIO_IOSS_SetDriveMode((CY_GPIO_IOSS_PRT_Type *)(void *)base, pinNum, driveMode);
     }
     else
 #endif
@@ -1180,20 +1161,11 @@ void Cy_GPIO_Port_Deinit(GPIO_PRT_Type* base)
     portNum = ((uint32_t)(base) - CY_GPIO_BASE) / GPIO_PRT_SECTION_SIZE;
     baseHSIOM = (HSIOM_PRT_V1_Type*)(CY_HSIOM_BASE + (HSIOM_PRT_SECTION_SIZE * portNum));
 
-#if defined (CY_IP_MXSMIF) && ((CY_IP_MXSMIF_VERSION == 5) || (CY_IP_MXSMIF_VERSION == 6))
+#if defined (CY_IP_MXSMIF) && ((CY_IP_MXSMIF_VERSION == 5) || (CY_IP_MXSMIF_VERSION == 6) || (CY_IP_MXSMIF_VERSION == 7))
     if (CY_GPIO_IS_SMIF_GPIO(base))
     {
-        uint32_t smif_core_offset = ((void *)base >= (void *)SMIF_INST1_PRT0) ? SMIF_INST_OFFSET : 0U;
-        portNum = ((uint32_t)(base) - CY_SMIF_GPIO_BASE - smif_core_offset) / SMIF_CORE_SMIF_GPIO_SMIF_PRT_SECTION_SIZE;
-        baseHSIOM = (HSIOM_PRT_V1_Type*)(CY_SMIF_HSIOM_BASE + (SMIF_CORE_SMIF_HSIOM_SMIF_PRT_SECTION_SIZE * portNum) + smif_core_offset);
-    }
-#endif
-#if defined (CY_IP_MXSMIF) && (CY_IP_MXSMIF_VERSION == 7)
-    if (CY_GPIO_IS_SMIF_GPIO(base))
-    {
-        uint32_t smif_core_offset = ((void *)base >= (void *)SMIF_INST1_PRT0) ? SMIF_INST_OFFSET : 0U;
-        portNum = ((uint32_t)(base) - CY_SMIF_GPIO_BASE - smif_core_offset) / SMIF_SMIF_GPIO_SMIF_PRT_SECTION_SIZE;
-        baseHSIOM = (HSIOM_PRT_V1_Type*)(CY_SMIF_HSIOM_BASE + (SMIF_SMIF_HSIOM_SMIF_PRT_SECTION_SIZE * portNum) + smif_core_offset);
+        portNum = ((uint32_t)(base) - CY_SMIF_GPIO_BASE(base) ) / CY_GPIO_SMIF_PRT_SECTION_SIZE;
+        baseHSIOM = (HSIOM_PRT_V1_Type*)(CY_SMIF_HSIOM_BASE(base) + (CY_GPIO_SMIF_HSIOM_PRT_SECTION_SIZE * portNum));
     }
 #endif
 
@@ -1202,20 +1174,11 @@ void Cy_GPIO_Port_Deinit(GPIO_PRT_Type* base)
     HSIOM_SECURE_PRT_Type *baseSecHSIOM;
     baseSecHSIOM = (HSIOM_SECURE_PRT_Type*)(CY_HSIOM_SECURE_BASE + (HSIOM_SECURE_PRT_SECTION_SIZE * portNum));
 
-#if defined (CY_IP_MXSMIF) && ((CY_IP_MXSMIF_VERSION == 5) || (CY_IP_MXSMIF_VERSION == 6))
+#if defined (CY_IP_MXSMIF) && ((CY_IP_MXSMIF_VERSION == 5) || (CY_IP_MXSMIF_VERSION == 6) || (CY_IP_MXSMIF_VERSION == 7))
     if (CY_GPIO_IS_SMIF_GPIO(base))
     {
-        uint32_t smif_core_offset = ((void *)base >= (void *)SMIF_INST1_PRT0) ? SMIF_INST_OFFSET : 0U;
-        portNum = ((uint32_t)(base) - CY_SMIF_GPIO_BASE - smif_core_offset) / SMIF_CORE_SMIF_GPIO_SMIF_PRT_SECTION_SIZE;
-        baseSecHSIOM = (HSIOM_SECURE_PRT_Type*)(CY_SMIF_SECURE_HSIOM_BASE + (SMIF_CORE_SMIF_HSIOM_SMIF_SECURE_PRT_SECTION_SIZE * portNum) + smif_core_offset);
-    }
-#endif
-#if defined (CY_IP_MXSMIF) && (CY_IP_MXSMIF_VERSION == 7)
-    if (CY_GPIO_IS_SMIF_GPIO(base))
-    {
-        uint32_t smif_core_offset = ((void *)base >= (void *)SMIF_INST1_PRT0) ? SMIF_INST_OFFSET : 0U;
-        portNum = ((uint32_t)(base) - CY_SMIF_GPIO_BASE - smif_core_offset) / SMIF_SMIF_GPIO_SMIF_PRT_SECTION_SIZE;
-        baseSecHSIOM = (HSIOM_SECURE_PRT_Type*)(CY_SMIF_SECURE_HSIOM_BASE + (SMIF_SMIF_HSIOM_SMIF_SECURE_PRT_SECTION_SIZE * portNum) + smif_core_offset);
+        portNum = ((uint32_t)(base) - CY_SMIF_GPIO_BASE(base) ) / CY_GPIO_SMIF_PRT_SECTION_SIZE;
+        baseSecHSIOM = (HSIOM_SECURE_PRT_Type*)(CY_SMIF_SECURE_HSIOM_BASE(base) + (CY_GPIO_SMIF_HSIOM_SEC_PRT_SECTION_SIZE * portNum));
     }
 #endif
 
@@ -1307,7 +1270,7 @@ void Cy_GPIO_Port_Deinit(GPIO_PRT_Type* base)
     #if (defined(CY_IP_MXS22IOSS) && (CY_IP_MXS22IOSS)) || (defined(CY_IP_MXS40SIOSS) && (CY_IP_MXS40SIOSS))
     if (CY_GPIO_IS_IOSS_GPIO(base))
     {
-        CY_GPIO_IOSS_PRT_Type *smifBase = (CY_GPIO_IOSS_PRT_Type *)base;
+        CY_GPIO_IOSS_PRT_Type *smifBase = (CY_GPIO_IOSS_PRT_Type *)(void *)base;
         smifBase->OUT            = CY_GPIO_PRT_DEINIT;
         smifBase->CFG            = CY_GPIO_PRT_DEINIT;
         smifBase->CFG_IN         = CY_GPIO_PRT_DEINIT;
@@ -1387,20 +1350,11 @@ void Cy_GPIO_SetHSIOM(GPIO_PRT_Type* base, uint32_t pinNum, en_hsiom_sel_t value
     portNum = ((uint32_t)(base) - CY_GPIO_BASE) / GPIO_PRT_SECTION_SIZE;
     portAddrHSIOM = (HSIOM_PRT_V1_Type*)(CY_HSIOM_BASE + (HSIOM_PRT_SECTION_SIZE * portNum));
 
-#if defined (CY_IP_MXSMIF) && ((CY_IP_MXSMIF_VERSION == 5) || (CY_IP_MXSMIF_VERSION == 6))
+#if defined (CY_IP_MXSMIF) && ((CY_IP_MXSMIF_VERSION == 5) || (CY_IP_MXSMIF_VERSION == 6) || (CY_IP_MXSMIF_VERSION == 7))
     if (CY_GPIO_IS_SMIF_GPIO(base))
     {
-        uint32_t smif_core_offset = ((void *)base >= (void *)SMIF_INST1_PRT0) ? SMIF_INST_OFFSET : 0U;
-        portNum = ((uint32_t)(base) - CY_SMIF_GPIO_BASE - smif_core_offset) / SMIF_CORE_SMIF_GPIO_SMIF_PRT_SECTION_SIZE;
-        portAddrHSIOM = (HSIOM_PRT_V1_Type*)(CY_SMIF_HSIOM_BASE + (SMIF_CORE_SMIF_HSIOM_SMIF_PRT_SECTION_SIZE * portNum) + smif_core_offset);
-    }
-#endif
-#if defined (CY_IP_MXSMIF) && (CY_IP_MXSMIF_VERSION == 7)
-    if (CY_GPIO_IS_SMIF_GPIO(base))
-    {
-        uint32_t smif_core_offset = ((void *)base >= (void *)SMIF_INST1_PRT0) ? SMIF_INST_OFFSET : 0U;
-        portNum = ((uint32_t)(base) - CY_SMIF_GPIO_BASE - smif_core_offset) / SMIF_SMIF_GPIO_SMIF_PRT_SECTION_SIZE;
-        portAddrHSIOM = (HSIOM_PRT_V1_Type*)(CY_SMIF_HSIOM_BASE + (SMIF_SMIF_HSIOM_SMIF_PRT_SECTION_SIZE * portNum) + smif_core_offset);
+        portNum = ((uint32_t)(base) - CY_SMIF_GPIO_BASE(base) ) / CY_GPIO_SMIF_PRT_SECTION_SIZE;
+        portAddrHSIOM = (HSIOM_PRT_V1_Type*)(CY_SMIF_HSIOM_BASE(base) + (CY_GPIO_SMIF_HSIOM_PRT_SECTION_SIZE * portNum));
     }
 #endif
 
@@ -1560,20 +1514,11 @@ en_hsiom_sel_t Cy_GPIO_GetHSIOM(GPIO_PRT_Type* base, uint32_t pinNum)
     portNum = ((uint32_t)(base) - CY_GPIO_BASE) / GPIO_PRT_SECTION_SIZE;
     portAddrHSIOM = (HSIOM_PRT_V1_Type*)(CY_HSIOM_BASE + (HSIOM_PRT_SECTION_SIZE * portNum));
 
-#if defined (CY_IP_MXSMIF) && ((CY_IP_MXSMIF_VERSION == 5) || (CY_IP_MXSMIF_VERSION == 6))
+#if defined (CY_IP_MXSMIF) && ((CY_IP_MXSMIF_VERSION == 5) || (CY_IP_MXSMIF_VERSION == 6) || (CY_IP_MXSMIF_VERSION == 7))
     if (CY_GPIO_IS_SMIF_GPIO(base))
     {
-        uint32_t smif_core_offset = ((void *)base >= (void *)SMIF_INST1_PRT0) ? SMIF_INST_OFFSET : 0U;
-        portNum = ((uint32_t)(base) - CY_SMIF_GPIO_BASE - smif_core_offset) / SMIF_CORE_SMIF_GPIO_SMIF_PRT_SECTION_SIZE;
-        portAddrHSIOM = (HSIOM_PRT_V1_Type*)(CY_SMIF_HSIOM_BASE + (SMIF_CORE_SMIF_HSIOM_SMIF_PRT_SECTION_SIZE * portNum) + smif_core_offset);
-    }
-#endif
-#if defined (CY_IP_MXSMIF) && (CY_IP_MXSMIF_VERSION == 7)
-    if (CY_GPIO_IS_SMIF_GPIO(base))
-    {
-        uint32_t smif_core_offset = ((void *)base >= (void *)SMIF_INST1_PRT0) ? SMIF_INST_OFFSET : 0U;
-        portNum = ((uint32_t)(base) - CY_SMIF_GPIO_BASE - smif_core_offset) / SMIF_SMIF_GPIO_SMIF_PRT_SECTION_SIZE;
-        portAddrHSIOM = (HSIOM_PRT_V1_Type*)(CY_SMIF_HSIOM_BASE + (SMIF_SMIF_HSIOM_SMIF_PRT_SECTION_SIZE * portNum) + smif_core_offset);
+        portNum = ((uint32_t)(base) - CY_SMIF_GPIO_BASE(base) ) / CY_GPIO_SMIF_PRT_SECTION_SIZE;
+        portAddrHSIOM = (HSIOM_PRT_V1_Type*)(CY_SMIF_HSIOM_BASE(base) + (CY_GPIO_SMIF_HSIOM_PRT_SECTION_SIZE * portNum));
     }
 #endif
 

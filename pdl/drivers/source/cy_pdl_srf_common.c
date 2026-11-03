@@ -29,7 +29,7 @@
 #if !defined(COMPONENT_SECURE_DEVICE) && (CY_PDL_ENABLE_SECURE_AWARE)
 cy_rslt_t _Cy_PDL_Invoke_SRF(cy_pdl_invoke_srf_args* args)
 {
-    cy_rslt_t result = CY_PDL_SRF_SUCCESS;
+    cy_rslt_t result = (cy_rslt_t)CY_PDL_SRF_SUCCESS;
     uint8_t inVec_cnt = 1;
     uint8_t outVec_cnt = 1;
     size_t pool_max_input_len = 0;
@@ -40,7 +40,7 @@ cy_rslt_t _Cy_PDL_Invoke_SRF(cy_pdl_invoke_srf_args* args)
     mtb_srf_output_ns_t* output = (mtb_srf_output_ns_t*)(args->outVec[0].base);
 
     input->request.module_id = MTB_SRF_MODULE_PDL;
-    input->request.submodule_id = args->submodule_id;
+    input->request.submodule_id = (uint8_t)args->submodule_id;
     input->request.op_id = args->op_id;
 
     input->request.base = args->base;
@@ -51,13 +51,13 @@ cy_rslt_t _Cy_PDL_Invoke_SRF(cy_pdl_invoke_srf_args* args)
     {
         if((args->input_len > pool_max_input_len) || (args->output_len > pool_max_output_len))
         {
-            result = CY_PDL_SRF_BAD_PARAM;
+            result = (cy_rslt_t)CY_PDL_SRF_BAD_PARAM;
         }
         else
         {
             if(args->input_base != NULL)
             {
-                memcpy(&(input->input_values[0]), args->input_base, args->input_len);
+                (void)memcpy(&(input->input_values[0]), args->input_base, args->input_len);
                 input->len = args->input_len;
             }
             else
@@ -79,18 +79,18 @@ cy_rslt_t _Cy_PDL_Invoke_SRF(cy_pdl_invoke_srf_args* args)
             /* inVec[0] and outVec[0] are addressed above - this leaves two vector slots remaining.
             * Copy up to two of each for inVec[1,2] and outVec[1,2].
             * We do not test that ioVec count < MAX, as the SRF will already perform this check */
-            for(uint8_t i = 0; i < (MTB_SRF_MAX_IOVEC - 2); ++i)
+            for(uint8_t i = 0; i < (MTB_SRF_MAX_IOVEC - 2U); ++i)
             {
                 if(args->invec_bases != NULL && args->invec_bases[i] != NULL)
                 {
-                    args->inVec[i + 1].base = args->invec_bases[i];
-                    args->inVec[i + 1].len = args->invec_sizes[i];
+                    args->inVec[i + 1U].base = args->invec_bases[i];
+                    args->inVec[i + 1U].len = args->invec_sizes[i];
                     ++inVec_cnt;
                 }
                 if(args->outvec_bases != NULL && args->outvec_bases[i] != NULL)
                 {
-                    args->outVec[i + 1].base = args->outvec_bases[i];
-                    args->outVec[i + 1].len = args->outvec_sizes[i];
+                    args->outVec[i + 1U].base = args->outvec_bases[i];
+                    args->outVec[i + 1U].len = args->outvec_sizes[i];
                     ++outVec_cnt;
                 }
             }

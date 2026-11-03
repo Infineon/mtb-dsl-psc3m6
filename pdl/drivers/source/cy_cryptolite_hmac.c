@@ -36,9 +36,6 @@ extern "C" {
 #if (CRYPTOLITE_SHA_PRESENT == 1)
 #if defined(CY_CRYPTOLITE_CFG_HMAC_C) && defined(CY_CRYPTOLITE_CFG_SHA2_256_ENABLED)
 
-CY_MISRA_DEVIATE_BLOCK_START('MISRA C-2012 Directive 4.7', 3, \
-'Coverity does not seem to allow return of a error status without a check.')
-
 /*****************************************************************************
 * Cy_Cryptolite_Hmac_Sha256_Init
 ******************************************************************************
@@ -72,7 +69,12 @@ cy_en_cryptolite_status_t Cy_Cryptolite_Hmac_Sha256_Init(CRYPTOLITE_Type *base,
     /*Init SHA 256*/
     status = Cy_Cryptolite_Sha256_Init( base, &cfContext->ctx_sha256);
 
-    return status;
+    if ((uint32_t)CY_CRYPTOLITE_SUCCESS != (uint32_t)status)
+    {
+        return status;
+    }
+
+    return CY_CRYPTOLITE_SUCCESS;
 }
 
 /*******************************************************************************
@@ -186,6 +188,11 @@ cy_en_cryptolite_status_t Cy_Cryptolite_Hmac_Sha256_Start(CRYPTOLITE_Type *base,
         if (CY_CRYPTOLITE_SUCCESS == status)
         {
             status = Cy_Cryptolite_Sha256_Update (base, ipadPtrTmp, blockSizeTmp, &cfContext->ctx_sha256);
+
+            if ((uint32_t)CY_CRYPTOLITE_SUCCESS != (uint32_t)status)
+            {
+                return status;
+            }
         }
     }
 
@@ -242,7 +249,12 @@ cy_en_cryptolite_status_t Cy_Cryptolite_Hmac_Sha256_Update(CRYPTOLITE_Type *base
     /* Append a message */
     status = Cy_Cryptolite_Sha256_Update (base,  message, messageSize, &cfContext->ctx_sha256);
 
-    return status;
+    if ((uint32_t)CY_CRYPTOLITE_SUCCESS != (uint32_t)status)
+    {
+        return status;
+    }
+
+    return CY_CRYPTOLITE_SUCCESS;
 }
 
 /*******************************************************************************
@@ -313,6 +325,11 @@ cy_en_cryptolite_status_t Cy_Cryptolite_Hmac_Sha256_Finish(CRYPTOLITE_Type *base
         if (CY_CRYPTOLITE_SUCCESS == status)
         {
             status = Cy_Cryptolite_Sha256_Finish (base, hmac, &cfContext->ctx_sha256);
+
+            if ((uint32_t)CY_CRYPTOLITE_SUCCESS != (uint32_t)status)
+            {
+                return status;
+            }
         }
     }
 
@@ -340,6 +357,7 @@ cy_en_cryptolite_status_t Cy_Cryptolite_Hmac_Sha256_Free(CRYPTOLITE_Type *base,
                                     cy_stc_cryptolite_context_hmac_sha256_t *cfContext)
 {
     uint32_t i;
+    cy_en_cryptolite_status_t status;
 
     /* Input parameters verification */
     if (NULL != cfContext)
@@ -355,7 +373,12 @@ cy_en_cryptolite_status_t Cy_Cryptolite_Hmac_Sha256_Free(CRYPTOLITE_Type *base,
         cfContext->digestsize = 0;
 
         /*Clear hash context*/
-        (void)Cy_Cryptolite_Sha256_Free (base, &cfContext->ctx_sha256);
+        status = Cy_Cryptolite_Sha256_Free (base, &cfContext->ctx_sha256);
+
+        if ((uint32_t)CY_CRYPTOLITE_SUCCESS != (uint32_t)status)
+        {
+            return status;
+        }
     }
 
     return CY_CRYPTOLITE_SUCCESS;
@@ -428,7 +451,6 @@ cy_en_cryptolite_status_t Cy_Cryptolite_Hmac_Sha256_Run(CRYPTOLITE_Type *base,
 
     return status;
 }
-CY_MISRA_BLOCK_END('MISRA C-2012 Directive 4.7')
 
 #endif
 #endif /* CY_CRYPTOLITE_CFG_HMAC_C */

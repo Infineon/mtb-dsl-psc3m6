@@ -31,6 +31,7 @@
   <FittingRules>
     <MappingRules>
     <IpBlock name="mxs40mcpass" version="3" />
+    <IpBlock name="mxs40mcpass" version="4" />
     <Resource name="pass\.ac"/>
     </MappingRules>
   </FittingRules>

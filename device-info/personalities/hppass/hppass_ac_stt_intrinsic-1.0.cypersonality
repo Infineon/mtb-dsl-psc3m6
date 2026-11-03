@@ -31,6 +31,7 @@
   <FittingRules>
     <MappingRules>
       <IpBlock name="mxs40mcpass" version="3" />
+      <IpBlock name="mxs40mcpass" version="4" />
       <Resource name="pass\.ac\.stt"/>
     </MappingRules>
   </FittingRules>
@@ -40,6 +41,7 @@
   </ExposedMembers>
   <Parameters>
     <ParamString id="cfgName" name="cfgName" group="Internal" default="`${INST_NAME}`_config" visible="false" editable="false" desc="" />
+        <ParamBool id="isV4" name="isV4" group="Internal" default="`${getVersion() &gt;= 4}`" visible="false" editable="false" desc="True for MCPASS v4: 1 CSG group / 3 slices." />
     <Repeat count="16">
       <ParamString id="stateRsc$idx" name="stateRsc$idx" group="Internal" default="pass[0].ac[0].stt[0].vstate[$idx]" visible="false" editable="false" desc="" />
       <ParamBool id="stateUsed$idx" name="stateUsed$idx" group="Internal" default="`${isBlockUsed(stateRsc$idx)}`" visible="false" editable="false" desc="" />
@@ -73,9 +75,9 @@
         <Member name="count" value="`${stateUsed$idx ? getExposedMember(stateRsc$idx, &quot;count&quot;) : 0}`U" />
         <Member name="gpioOutUnlock" value="`${stateUsed$idx ? getExposedMember(stateRsc$idx, &quot;doutUnlock&quot;) : false}`" />
         <Member name="gpioOutMsk" value="`${stateUsed$idx ? getExposedMember(stateRsc$idx, &quot;dout&quot;) : 0}`U" />
-        <Member name="csgUnlock" value="`${stateUsed$idx ? getExposedMember(stateRsc$idx, &quot;csgUnlock&quot;) : &quot;{false, false, false, false, false, false, false, false, false}&quot;}`" />
-        <Member name="csgEnable" value="`${stateUsed$idx ? getExposedMember(stateRsc$idx, &quot;csgEnable&quot;) : &quot;{false, false, false, false, false, false, false, false, false}&quot;}`" />
-        <Member name="csgDacTrig" value="`${stateUsed$idx ? getExposedMember(stateRsc$idx, &quot;csgDacTrig&quot;) : &quot;{false, false, false, false, false, false, false, false, false}&quot;}`" />
+        <Member name="csgUnlock" value="`${stateUsed$idx ? getExposedMember(stateRsc$idx, &quot;csgUnlock&quot;) : (isV4 ? &quot;{false, false, false}&quot; : &quot;{false, false, false, false, false, false, false, false, false}&quot;)}`" />
+        <Member name="csgEnable" value="`${stateUsed$idx ? getExposedMember(stateRsc$idx, &quot;csgEnable&quot;) : (isV4 ? &quot;{false, false, false}&quot; : &quot;{false, false, false, false, false, false, false, false, false}&quot;)}`" />
+        <Member name="csgDacTrig" value="`${stateUsed$idx ? getExposedMember(stateRsc$idx, &quot;csgDacTrig&quot;) : (isV4 ? &quot;{false, false, false}&quot; : &quot;{false, false, false, false, false, false, false, false, false}&quot;)}`" />
         <Member name="sarUnlock" value="`${stateUsed$idx ? getExposedMember(stateRsc$idx, &quot;sarUnlock&quot;) : false}`" />
         <Member name="sarEnable" value="`${stateUsed$idx ? getExposedMember(stateRsc$idx, &quot;sarEnable&quot;) : false}`" />
         <Member name="sarGrpMsk" value="`${stateUsed$idx ? getExposedMember(stateRsc$idx, &quot;sarGrp&quot;) : 0}`U" />

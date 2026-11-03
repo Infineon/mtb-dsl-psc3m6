@@ -179,10 +179,8 @@ extern "C" {
 #define CY_HPPASS_CSG_LUT_NUM       (2UL)
 #endif
 
-#if (CY_IP_MXS40MCPASS_VERSION >= 3u)
-/** The number of CSG groups (v3 only) */
-#define CY_HPPASS_CSG_GRP_NUM       (3UL)
-#endif /* CY_IP_MXS40MCPASS_VERSION >= 3u */
+/* CY_HPPASS_CSG_GRP_NUM and CY_HPPASS_CSG_GRP_SLICE_NUM are defined in
+ * cy_hppass_ac.h together with the rest of the HPPASS capability macros. */
 
 /** The number of CSG LUT data entries */
 #define CY_HPPASS_CSG_LUT_SIZE      (128UL)
@@ -851,7 +849,7 @@ __STATIC_INLINE void Cy_HPPASS_DAC_SetPeriod(uint8_t sliceIdx, cy_stc_hppass_dac
 
     HPPASS_CSG_SLICE_DAC_PERIOD(HPPASS_BASE, sliceIdx) =
             _VAL2FLD(HPPASS_CSG_SLICE_DAC_PERIOD_PERIOD_FRAC, period.frac) |
-            _VAL2FLD(HPPASS_CSG_SLICE_DAC_PERIOD_PERIOD_INT, (uint32_t)period.intg - 1UL);
+            _VAL2FLD(HPPASS_CSG_SLICE_DAC_PERIOD_PERIOD_INT, ((uint32_t)period.intg > 0UL) ? ((uint32_t)period.intg - 1UL) : 0UL);
 }
 
 
@@ -1042,7 +1040,7 @@ __STATIC_INLINE void Cy_HPPASS_DAC_SetSlopeValues(uint8_t sliceIdx, uint16_t sta
 
     /* Set DAC step value */
     CY_REG32_CLR_SET(HPPASS_CSG_SLICE_DAC_CFG(HPPASS_BASE, sliceIdx),
-        HPPASS_CSG_SLICE_DAC_CFG_DAC_STEP, (uint32_t)step - 1UL);
+        HPPASS_CSG_SLICE_DAC_CFG_DAC_STEP, ((uint32_t)step > 0UL) ? ((uint32_t)step - 1UL) : 0UL);
 
     /* Set start value into DAC VAL_A buffer */
     HPPASS_CSG_SLICE_DAC_VAL_A(HPPASS_BASE, sliceIdx) =
@@ -1088,7 +1086,7 @@ __STATIC_INLINE void Cy_HPPASS_DAC_SetLutAddress(uint8_t sliceIdx, uint8_t start
 
     /* Set DAC step value */
     CY_REG32_CLR_SET(HPPASS_CSG_SLICE_DAC_CFG(HPPASS_BASE, sliceIdx),
-        HPPASS_CSG_SLICE_DAC_CFG_DAC_STEP, (uint32_t)step - 1UL);
+        HPPASS_CSG_SLICE_DAC_CFG_DAC_STEP, ((uint32_t)step > 0UL) ? ((uint32_t)step - 1UL) : 0UL);
 
     /* Set start value into DAC VAL_A buffer */
     HPPASS_CSG_SLICE_DAC_VAL_A(HPPASS_BASE, sliceIdx) =

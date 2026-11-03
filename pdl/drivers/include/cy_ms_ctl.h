@@ -197,7 +197,7 @@ typedef enum
 
 /** \} group_ms_ctl_enums */
 
-#if ((CY_IP_MXS22RRAMC_VERSION == 2) && ((CY_IP_MXS22RRAMC_VERSION_MINOR == 0) || (CY_IP_MXS22RRAMC_VERSION_MINOR == 1)))
+#if (defined (CY_IP_MXS22RRAMC) && (CY_IP_MXS22RRAMC_VERSION == 2) && ((CY_IP_MXS22RRAMC_VERSION_MINOR == 0) || (CY_IP_MXS22RRAMC_VERSION_MINOR == 1)))
 /** \cond INTERNAL */
 
 /*******************************************************************************

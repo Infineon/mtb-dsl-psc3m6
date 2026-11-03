@@ -74,7 +74,11 @@ static const uint8_t cy_hppass_sampgain_table[] = {1U, 3U, 6U, 12U};    /* The l
 #define CY_HPPASS_SARVREF_VALID(vref)               ((CY_HPPASS_SAR_VREF_VDDA == (vref)) || \
                                                      (CY_HPPASS_SAR_VREF_EXT  == (vref)))
 
-#define CY_HPPASS_DIRSAMP_VALUE_VALID(dirSampEnMsk) (0U == ((dirSampEnMsk) & ((uint16_t) ~(CY_HPPASS_SAR_DIRECT_SAMP_0 | \
+#if (CY_HPPASS_SAR_DIR_SAMP_NUM == 0U)
+/* Direct samplers are not implemented - the enable mask must be zero. */
+#define CY_HPPASS_DIRSAMP_VALUE_VALID(dirSampEnMsk) (0U == (dirSampEnMsk))
+#else
+#define CY_HPPASS_DIRSAMP_VALUE_VALID(dirSampEnMsk) (0U == (((uint32_t)(dirSampEnMsk)) & ((uint16_t) ~(CY_HPPASS_SAR_DIRECT_SAMP_0 | \
                                                                                            CY_HPPASS_SAR_DIRECT_SAMP_1 | \
                                                                                            CY_HPPASS_SAR_DIRECT_SAMP_2 | \
                                                                                            CY_HPPASS_SAR_DIRECT_SAMP_3 | \
@@ -86,8 +90,9 @@ static const uint8_t cy_hppass_sampgain_table[] = {1U, 3U, 6U, 12U};    /* The l
                                                                                            CY_HPPASS_SAR_DIRECT_SAMP_9 | \
                                                                                            CY_HPPASS_SAR_DIRECT_SAMP_10 | \
                                                                                            CY_HPPASS_SAR_DIRECT_SAMP_11))))
+#endif /* CY_HPPASS_SAR_DIR_SAMP_NUM == 0U */
 
-#define CY_HPPASS_MUXSAMP_VALUE_VALID(muxSampEnMsk) (0U == ((muxSampEnMsk) & ((uint8_t) ~(CY_HPPASS_SAR_MUXED_SAMP_0 | \
+#define CY_HPPASS_MUXSAMP_VALUE_VALID(muxSampEnMsk) (0U == (((uint32_t)(muxSampEnMsk)) & ((uint8_t) ~(CY_HPPASS_SAR_MUXED_SAMP_0 | \
                                                                                           CY_HPPASS_SAR_MUXED_SAMP_1 | \
                                                                                           CY_HPPASS_SAR_MUXED_SAMP_2 | \
                                                                                           CY_HPPASS_SAR_MUXED_SAMP_3))))
@@ -117,12 +122,18 @@ cy_en_hppass_status_t Cy_HPPASS_SAR_Init(const cy_stc_hppass_sar_t * sarCfg)
 
         /* Copy SAR ADC calibration default values from SFLASH */
 #if defined(SFLASH_SAR_CALOFFST_0_25C)
+#if (CY_IP_MXS40MCPASS_VERSION >= 4u)
+        /* MCPASS v4: a single CALOFFST register holds all four sampler offsets;
+         * CALGAINC/CALGAINF are not implemented. */
+        HPPASS_SAR_CALOFFST(HPPASS_BASE, 0U) = SFLASH_SAR_CALOFFST_0_25C;
+#else
         HPPASS_SAR_CALOFFST(HPPASS_BASE, 0U) = SFLASH_SAR_CALOFFST_0_25C;
         HPPASS_SAR_CALOFFST(HPPASS_BASE, 1U) = SFLASH_SAR_CALOFFST_1_25C;
         HPPASS_SAR_CALOFFST(HPPASS_BASE, 2U) = SFLASH_SAR_CALOFFST_2_25C;
         HPPASS_SAR_CALOFFST(HPPASS_BASE, 3U) = SFLASH_SAR_CALOFFST_3_25C;
         HPPASS_SAR_CALGAINC(HPPASS_BASE) = SFLASH_SAR_CALGAINC;
         HPPASS_SAR_CALGAINF(HPPASS_BASE) = SFLASH_SAR_CALGAINF;
+#endif /* CY_IP_MXS40MCPASS_VERSION >= 4u */
 #endif /* defined(SFLASH_SAR_CALOFFST_0_25C) */
 
 #if ((CY_IP_MXS40MCPASS_VERSION == 1u) && (CY_IP_MXS40MCPASS_VERSION_MINOR == 0u))
@@ -133,8 +144,10 @@ cy_en_hppass_status_t Cy_HPPASS_SAR_Init(const cy_stc_hppass_sar_t * sarCfg)
 #endif
 
         bool error = false;
+#if (CY_HPPASS_SAR_SAMP_GAIN_PRESENT)
         uint32_t dirSampGain = 0UL;
         uint32_t muxSampGain = 0UL;
+#endif /* CY_HPPASS_SAR_SAMP_GAIN_PRESENT */
 
         CY_ASSERT_L3(CY_HPPASS_MUXMODE_VALID(sarCfg->muxMode[0U]));
         CY_ASSERT_L3(CY_HPPASS_MUXMODE_VALID(sarCfg->muxMode[1U]));
@@ -165,6 +178,7 @@ cy_en_hppass_status_t Cy_HPPASS_SAR_Init(const cy_stc_hppass_sar_t * sarCfg)
                                        _VAL2FLD(HPPASS_SAR_CFG_CTRL_STARTUP_CAL_GAIN_EN, CY_HPPASS_BOOL_TO_UINT(sarCfg->gainCal)) |
                                        _VAL2FLD(HPPASS_SAR_CFG_CTRL_CHAN_ID_EN, CY_HPPASS_BOOL_TO_UINT(sarCfg->chanId));
 
+#if (CY_HPPASS_SAR_SAMP_GAIN_PRESENT)
         for (uint8_t i = 0U; i < CY_HPPASS_SAR_DIR_SAMP_NUM; i++)
         {
             dirSampGain |= (uint32_t)sarCfg->dirSampGain[i] << (i * CY_HPPASS_SAMP_GAIN_WIDTH);
@@ -176,6 +190,7 @@ cy_en_hppass_status_t Cy_HPPASS_SAR_Init(const cy_stc_hppass_sar_t * sarCfg)
         }
 
         HPPASS_SAR_SAMP_GAIN(HPPASS_BASE) = dirSampGain | (muxSampGain << (CY_HPPASS_SAR_DIR_SAMP_NUM * CY_HPPASS_SAMP_GAIN_WIDTH));
+#endif /* CY_HPPASS_SAR_SAMP_GAIN_PRESENT */
 
         CY_ASSERT_L2(CY_HPPASS_DIRSAMP_VALUE_VALID(sarCfg->dirSampEnMsk));
         CY_ASSERT_L2(CY_HPPASS_MUXSAMP_VALUE_VALID(sarCfg->muxSampEnMsk));
@@ -265,7 +280,9 @@ void Cy_HPPASS_SAR_DeInit(void)
     HPPASS_SAR_CTRL(HPPASS_BASE) = CY_HPPASS_SAR_DEINIT;
     HPPASS_SAR_AROUTE_CTRL_MODE(HPPASS_BASE) = HPPASS_SAR_CFG_AROUTE_CTRL_MODE_TEMPSENSE_ENABLED_Msk |
                                                HPPASS_SAR_CFG_AROUTE_CTRL_MODE_AROUTE_ENABLED_Msk;
+#if (CY_HPPASS_SAR_SAMP_GAIN_PRESENT)
     HPPASS_SAR_SAMP_GAIN(HPPASS_BASE) = CY_HPPASS_SAR_DEINIT;
+#endif /* CY_HPPASS_SAR_SAMP_GAIN_PRESENT */
     HPPASS_SAR_SAMP_EN(HPPASS_BASE) = CY_HPPASS_SAR_DEINIT;
     HPPASS_SAR_GROUP_HOLD_CNT(HPPASS_BASE) = CY_HPPASS_SAR_GROUP_HOLD_CNT_DEINIT;
 
@@ -417,12 +434,14 @@ void Cy_HPPASS_SAR_TempAdjust(int16_t temp, uint16_t vRef)
 
     HPPASS_SAR_CALOFFST(HPPASS_BASE, 0UL) = Cy_HPPASS_SAR_Offset_Calc(tempLoc, refLoc,
                                             SFLASH_SAR_CALOFFST_0_N40C, SFLASH_SAR_CALOFFST_0_125C);
+#if (CY_IP_MXS40MCPASS_VERSION < 4u)
     HPPASS_SAR_CALOFFST(HPPASS_BASE, 1UL) = Cy_HPPASS_SAR_Offset_Calc(tempLoc, refLoc,
                                             SFLASH_SAR_CALOFFST_1_N40C, SFLASH_SAR_CALOFFST_1_125C);
     HPPASS_SAR_CALOFFST(HPPASS_BASE, 2UL) = Cy_HPPASS_SAR_Offset_Calc(tempLoc, refLoc,
                                             SFLASH_SAR_CALOFFST_2_N40C, SFLASH_SAR_CALOFFST_2_125C);
     HPPASS_SAR_CALOFFST(HPPASS_BASE, 3UL) = Cy_HPPASS_SAR_Offset_Calc(tempLoc, refLoc,
                                             SFLASH_SAR_CALOFFST_3_N40C, SFLASH_SAR_CALOFFST_3_125C);
+#endif /* CY_IP_MXS40MCPASS_VERSION < 4u */
 #else
     (void) temp;
     (void) vRef;
@@ -536,9 +555,11 @@ static void getChanConfig(chan_config_t* cfg)
     #define MUX_SAMP_WIDTH  (4U)    /* v1: 4 virtual channels per muxed sampler */
 #endif
     #define SAMPGAIN_MASK   (3UL)
+#if (CY_HPPASS_SAR_SAMP_GAIN_PRESENT)
     uint8_t  sampIdx = (CY_HPPASS_SAR_DIR_SAMP_NUM > (uint16_t)cfg->idx) ? cfg->idx : (((cfg->idx - CY_HPPASS_SAR_DIR_SAMP_NUM) / MUX_SAMP_WIDTH) + CY_HPPASS_SAR_DIR_SAMP_NUM);
     uint32_t sampGain_Pos = CY_HPPASS_SAMP_GAIN_WIDTH * (uint32_t)sampIdx;
     uint32_t sampGain_Msk = SAMPGAIN_MASK << sampGain_Pos;
+#endif /* CY_HPPASS_SAR_SAMP_GAIN_PRESENT */
 
     cfg->avg  = (uint16_t)_FLD2VAL(HPPASS_SAR_CFG_CHAN_CFG_AVG_SEL, HPPASS_SAR_CHAN_CFG(HPPASS_BASE, cfg->idx));
     cfg->sign = _FLD2BOOL(HPPASS_SAR_CFG_CHAN_CFG_SIGNED,          HPPASS_SAR_CHAN_CFG(HPPASS_BASE, cfg->idx));
@@ -554,7 +575,12 @@ static void getChanConfig(chan_config_t* cfg)
     }
 #endif /* CY_IP_MXS40MCPASS_VERSION >= 3u */
 
+#if (CY_HPPASS_SAR_SAMP_GAIN_PRESENT)
     cfg->gain = cy_hppass_sampgain_table[_FLD2VAL(sampGain, HPPASS_SAR_SAMP_GAIN(HPPASS))];
+#else
+    /* MCPASS v4 has no per-sampler programmable gain - the gain is fixed at 1x. */
+    cfg->gain = cy_hppass_sampgain_table[0U];
+#endif /* CY_HPPASS_SAR_SAMP_GAIN_PRESENT */
 
     /* Calculate the offset for the SAR ADC channel */
     if (!cfg->sign && cfg->diff)

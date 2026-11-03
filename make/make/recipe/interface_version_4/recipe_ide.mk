@@ -32,13 +32,8 @@ MTB_RECIPE__IDE_SUPPORTED:=eclipse vscode uvision5 ewarm8
 _MTB_RECIPE__IDE_EXPORT_INTERFACE_VERSION=interface_version_4
 _MTB_RECIPE__IDE_RECIPE_DIR:=$(MTB_TOOLS__RECIPE_DIR)/make/recipe/$(_MTB_RECIPE__IDE_EXPORT_INTERFACE_VERSION)
 
-# signercombinermkgen keys MTB_COMBINE_SIGN_*_HEX_FILES by APPNAME,
-# but recipe_ide_common.mk looks it up by folder name (_MTB_RECIPE__IDE_PRJ_DIR_NAME).
-# When they differ (renamed folder), the CS block is silently skipped.
-# Create a folder-keyed alias before the include; no-op when folder == APPNAME.
-_MTB_RECIPE__PRE_INCLUDE_DIR_NAME:=$(notdir $(realpath $(MTB_TOOLS__PRJ_DIR)))
-ifeq ($(MTB_COMBINE_SIGN_$(_MTB_RECIPE__PRE_INCLUDE_DIR_NAME)_HEX_FILES),)
-MTB_COMBINE_SIGN_$(_MTB_RECIPE__PRE_INCLUDE_DIR_NAME)_HEX_FILES:=$(MTB_COMBINE_SIGN_$(APPNAME)_HEX_FILES)
+ifneq (,$(filter KitProg3 JLink,$(_MTB_RECIPE__PROGRAM_INTERFACE_SUBDIR)))
+_MTB_RECIPE__HIDE_ADVANCED_PROGRAM:=false
 endif
 include $(_MTB_RECIPE__IDE_RECIPE_DIR)/recipe_ide_common.mk
 
@@ -110,6 +105,18 @@ ifeq ($(MTB_COMBINE_SIGN_$(_MTB_RECIPE__IDE_PRJ_DIR_NAME)_HEX_FILES),)
 	$(call mtb__file_append,$(_MTB_RECIPE__IDE_TEMPLATE_META_DATA_FILE),TEMPLATE_REPLACE=$(_MTB_RECIPE__IDE_RECIPE_DIR)/Proj/any=.mtbLaunchConfigs)
 	$(call mtb__file_append,$(_MTB_RECIPE__IDE_TEMPLATE_META_DATA_FILE),TEMPLATE_REPLACE=$(_MTB_RECIPE__ECLIPSE_SINGLE_CORE_PROJ_DIR)=.mtbLaunchConfigs)
 endif
+# Advanced Programming (mtb-programmer). Flash applications only — there is nothing
+# to program for a RAM application.
+ifneq (ram,$(APPTYPE))
+ifneq (,$(filter KitProg3 JLink,$(_MTB_RECIPE__PROGRAM_INTERFACE_SUBDIR)))
+	$(call mtb__file_append,$(_MTB_RECIPE__IDE_TEMPLATE_META_DATA_FILE),TEMPLATE_REPLACE=$(_MTB_RECIPE__IDE_RECIPE_DIR)/Proj/advanced=.mtbLaunchConfigs)
+ifneq (,$(_MTB_RECIPE__IS_MULTI_CORE_APPLICATION))
+ifneq (,$(_MTB_RECIPE__IS_FIRST_PRJ))
+	$(call mtb__file_append,$(_MTB_RECIPE__IDE_TEMPLATE_META_DATA_FILE),TEMPLATE_REPLACE=$(_MTB_RECIPE__IDE_RECIPE_DIR)/App/advanced=../.mtbLaunchConfigs)
+endif
+endif
+endif
+endif
 
 recipe_eclipse_text_replacement_data_file:
 	$(call mtb__file_write,$(_MTB_RECIPE__IDE_TEXT_DATA_FILE),&&_MTB_RECIPE__JLINK_CFG&&=$(_MTB_RECIPE__JLINK_DEVICE_CFG))
@@ -168,10 +175,6 @@ recipe_vscode_text_replacement_data_file:
 	$(call mtb__file_append,$(_MTB_RECIPE__IDE_TEXT_DATA_FILE),&&_MTB_RECIPE__DBG_CERTIFICATE_APPLICATION_PATH&&=$(CY_DBG_CERTIFICATE_PATH_APPLICATION))
 	$(call mtb__file_append,$(_MTB_RECIPE__IDE_TEXT_DATA_FILE),&&_MTB_RECIPE__FAMILY_NAME&&=$(_MTB_RECIPE__DEVICE_DIE))
 	$(call mtb__file_append,$(_MTB_RECIPE__IDE_TEXT_DATA_FILE),&&_MTB_RECIPE__PREBUILT_SECURE_APP&&=$(_MTB_RECIPE__PREBUILT_SECURE_APP))
-	$(call mtb__file_append,$(_MTB_RECIPE__IDE_TEXT_DATA_FILE),&&_MTB_RECIPE__READ_STATIC_SECT&&=$(_MTB_RECIPE__READ_STATIC_SECT))
-	$(call mtb__file_append,$(_MTB_RECIPE__IDE_TEXT_DATA_FILE),&&_MTB_RECIPE__VSCODE_PROGRAM_STATIC_SECT_CMD&&=$(_MTB_RECIPE__VSCODE_PROGRAM_STATIC_SECT_CMD))
-	$(call mtb__file_append,$(_MTB_RECIPE__IDE_TEXT_DATA_FILE),&&_MTB_RECIPE__RESTORE_STATIC_SECT&&=$(_MTB_RECIPE__RESTORE_STATIC_SECT))
-	$(call mtb__file_append,$(_MTB_RECIPE__IDE_TEXT_DATA_FILE),&&_MTB_RECIPE__VSCODE_JLINK_PROGRAM_STATIC_SECT&&=restore $(_MTB_RECIPE__VSCODE_STATIC_SECTION) binary $(SS_START_LMA))
 	$(call mtb__file_append,$(_MTB_RECIPE__IDE_TEXT_DATA_FILE),&&_PRJ_NAME&&=$(APPNAME))
 	$(call mtb__file_append,$(_MTB_RECIPE__IDE_TEXT_DATA_FILE),&&_MTB_RECIPE__OPENOCD_TARGET_VAR&&=$(_MTB_RECIPE__OPENOCD_TARGET_VAR))
 	$(call mtb__file_append,$(_MTB_RECIPE__IDE_TEXT_DATA_FILE),&&_MTB_RECIPE__TARGET_PROCESSOR_NAME&&=$(MTB_RECIPE__CORE_NAME))
@@ -292,11 +295,6 @@ _MTB_RECIPE__VSCODE_CS_TASKS_JSON:=$(_MTB_RECIPE__IDE_CORE_SCRIPT_DIR)/vscode/ta
 _MTB_RECIPE__VSCODE_CS_LAUNCH_JSON:=$(_MTB_RECIPE__IDE_TEMPLATE_DIR)/vscode/$(MTB_RECIPE__CORE)/$(_MTB_RECIPE__IDE_TEMPLATE_SUBDIR)/$(_MTB_RECIPE__PROGRAM_INTERFACE_SUBDIR)/launch_combine_sign.json
 
 _MTB_RECIPE__ECLIPSE_COMBINE_SIGN_META_DATA_FILE=$(MTB_TOOLS__OUTPUT_CONFIG_DIR)/eclipse_combine_sign_meta_data.txt
-ifneq (,$(_MTB_RECIPE__IS_MULTI_CORE_APPLICATION))
-_MTB_RECIPE__ECLIPSE_CS_DST_BASE_NAME:=.mtbLaunchConfigs/$(_MTB_RECIPE__ECLIPSE_APPLICATION_NAME).&&MTB_COMBINE_SIGN_&&IDX&&_CONFIG_NAME&&
-else
-_MTB_RECIPE__ECLIPSE_CS_DST_BASE_NAME:=.mtbLaunchConfigs/$(_MTB_RECIPE__ECLIPSE_APPLICATION_NAME)
-endif
 
 eclipse_generate: MTB_CORE__EXPORT_CMDLINE += -metadata $(_MTB_RECIPE__ECLIPSE_COMBINE_SIGN_META_DATA_FILE)
 eclipse_generate: recipe_eclipse_combine_sign_meta

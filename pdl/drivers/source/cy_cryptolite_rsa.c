@@ -175,8 +175,7 @@ static uint32_t Cy_Cryptolite_Vu_Get_Msb_Bit(cy_stc_cryptolite_context_rsa_t *cf
 
    exp_byte_align_size =  CY_CRYPTOLITE_BYTE_SIZE_OF_BITS(exp_bit_size);
    exp_word_align_size = VU_BITS_TO_WORDS(exp_bit_size);
-   CY_MISRA_DEVIATE_LINE('MISRA C-2012 Rule 11.3','Intentional pointer type conversion');
-   uint32_t * exp_ptr = (uint32_t *)cfContext->p_buffer;
+   uint32_t * exp_ptr = (uint32_t *)(void *)cfContext->p_buffer;
 
    Cy_Cryptolite_Vu_clr ((uint8_t*) exp_ptr, VU_BYTES_TO_WORDS(CY_CRYPTOLITE_RSA_BUFFER_SIZE));
    Cy_Cryptolite_Setnumber((uint8_t *)exp_ptr, p_z, exp_byte_align_size);

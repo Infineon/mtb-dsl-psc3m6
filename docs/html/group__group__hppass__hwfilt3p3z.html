@@ -121,7 +121,32 @@ Glossary</h1>
 <li>y(out)=LimMax, LimMax &lt;= y(n)</li>
 </ul>
 <p>The 3-Pole/ 3-Zero (3P3Z) Compensator is the digital implementation of the analog type III controller. It is a filter that introduces a specific gain and phase boost into the system by considering three poles and three zeroes.</p>
-<p>The 3P3Z is implementing a fixed-point structure with 24bits coefficient registers, in which 1 bit is for the sign, remaining for the fractional value. Input to 3p3z filter is a 16 bit value. Output from 3p3z filter is a fixed-point 24 bit value. Coefficients are also fixed-point 24 bit values, ranged between 1 and -1. If any x coefficient is greater than 1 then divide all the x coefficients by 2 and add 1 to scaleCX to match the reduced value. <a class="el" href="group__group__hppass__hwfilt3p3z__structures.html#structcy__stc__hppass__hwfilt3p3z__config__t">cy_stc_hppass_hwfilt3p3z_config_t</a> If any y coefficient is greater than 1 then divide all the y coefficients by 2 and add 1 to scaleCY to match the reduced value. <a class="el" href="group__group__hppass__hwfilt3p3z__structures.html#structcy__stc__hppass__hwfilt3p3z__config__t">cy_stc_hppass_hwfilt3p3z_config_t</a> All the Y coefficients must swap the sign: if it is a negative value, it should be converted to positive, and if it is positive, it should be converted to negative. This is to numerically solve Transfer Function equation. dataOutOffset is direct addition to the output value. dataOutOffset will also contain the same number of fractional bits as actual output. <a class="el" href="group__group__hppass__hwfilt3p3z__structures.html#structcy__stc__hppass__hwfilt3p3z__config__t">cy_stc_hppass_hwfilt3p3z_config_t</a> gIn is mainly for amplifying the output. maximum supported value is 3 ie the output will be left shifted by 3. <a class="el" href="group__group__hppass__hwfilt3p3z__structures.html#structcy__stc__hppass__hwfilt3p3z__config__t">cy_stc_hppass_hwfilt3p3z_config_t</a> gOut is mainly to scale down. output is right shifted by the gOut value. <a class="el" href="group__group__hppass__hwfilt3p3z__structures.html#structcy__stc__hppass__hwfilt3p3z__config__t">cy_stc_hppass_hwfilt3p3z_config_t</a></p>
+<p>The 3P3Z is implementing a fixed-point structure with 24bits coefficient registers, in which 1 bit is for the sign, remaining for the fractional value. Input to 3p3z filter is a 16 bit value. Output from 3p3z filter is a fixed-point 24 bit value.</p>
+<p>Data path connections:</p><ul>
+<li>In <a class="el" href="group__group__hppass__hwfilt3p3z__enums.html#gga197032df3bc997f36cdfb3a9070daa6aa02e19f838ab71d336a34fae3946aab25">CY_AHB_IF</a> mode, the CPU writes the selected DATA_IN register through the AHB interface.</li>
+<li>In <a class="el" href="group__group__hppass__hwfilt3p3z__enums.html#gga197032df3bc997f36cdfb3a9070daa6aacaa768590aae7263223ed3c0fac0d401">CY_DATA_PATH</a> mode, a selected SAR ADC channel feeds the ADC filter, whose result is connected to DATA_IN1 through the register-slave datapath.</li>
+<li>On supported MXS40 devices, ADC filter outputs are mapped to HWFILT3P3Z SS0/SS1 instances through the REGs Master IF. HWFILT3P3Z outputs are mapped through the REGs Master IF to compatible TCPWM/PWM SS0/SS1 counters.</li>
+<li>Writing DATA_IN0 or DATA_IN1 starts processing when the corresponding trigger is enabled.</li>
+<li>The completed filter result is available through the filter output and the <code>eop</code>[0] event signal can be connected to the next configured peripheral or consumer.</li>
+<li>The datapath is autonomous only in <a class="el" href="group__group__hppass__hwfilt3p3z__enums.html#gga197032df3bc997f36cdfb3a9070daa6aacaa768590aae7263223ed3c0fac0d401">CY_DATA_PATH</a> mode; AHB mode is CPU-driven.</li>
+</ul>
+<p>A typical autonomous control-loop datapath is:</p>
+<pre class="fragment">* ADC channel -&gt; ADC filter -&gt; REGs Master IF -&gt; HWFILT3P3Z SS0/SS1
+*     -&gt; REGs Master IF -&gt; TCPWM/PWM SS0/SS1
+* </pre><p>The configured hardware mapping transfers the signal between these blocks without CPU or AHB data movement. The TCPWM parallel-path selection enables the mapped HWFILT3P3Z signal at the selected compare input.</p>
+<p>Representative ADC filter to HWFILT3P3Z mappings are: </p><pre class="fragment">* ADC0: ADC_FILT_00 -&gt; HWFILT3P3Z SS1 0   ADC_FILT_01 -&gt; HWFILT3P3Z SS1 1
+* ADC1: ADC_FILT_1  -&gt; HWFILT3P3Z SS0 0   ADC2: ADC_FILT_2 -&gt; HWFILT3P3Z SS0 1
+* ADC3: ADC_FILT_30 -&gt; HWFILT3P3Z SS0 2   ADC_FILT_31 -&gt; HWFILT3P3Z SS0 3
+*
+* Representative HWFILT3P3Z-to-TCPWM mappings are:
+* \verbatim
+* TCPWM group 0 counters 0/1/2/3 -&gt; HWFILT3P3Z SS0 0/1/2/3
+* TCPWM group 1 counters 0/1     -&gt; HWFILT3P3Z SS1 0/1
+* </pre> <div class="image">
+<object type="image/svg+xml" data="hwfilt3p3z_tcpwm_datapath.svg" style="pointer-events: none;"></object>
+<div class="caption">
+HWFILT3P3Z input and direct TCPWM datapath</div></div>
+<p>Coefficients are also fixed-point 24 bit values, ranged between 1 and -1. If any x coefficient is greater than 1 then divide all the x coefficients by 2 and add 1 to scaleCX to match the reduced value. <a class="el" href="group__group__hppass__hwfilt3p3z__structures.html#structcy__stc__hppass__hwfilt3p3z__config__t">cy_stc_hppass_hwfilt3p3z_config_t</a> If any y coefficient is greater than 1 then divide all the y coefficients by 2 and add 1 to scaleCY to match the reduced value. <a class="el" href="group__group__hppass__hwfilt3p3z__structures.html#structcy__stc__hppass__hwfilt3p3z__config__t">cy_stc_hppass_hwfilt3p3z_config_t</a> All the Y coefficients must swap the sign: if it is a negative value, it should be converted to positive, and if it is positive, it should be converted to negative. This is to numerically solve Transfer Function equation. dataOutOffset is direct addition to the output value. dataOutOffset will also contain the same number of fractional bits as actual output. <a class="el" href="group__group__hppass__hwfilt3p3z__structures.html#structcy__stc__hppass__hwfilt3p3z__config__t">cy_stc_hppass_hwfilt3p3z_config_t</a> gIn is mainly for amplifying the output. maximum supported value is 3 ie the output will be left shifted by 3. <a class="el" href="group__group__hppass__hwfilt3p3z__structures.html#structcy__stc__hppass__hwfilt3p3z__config__t">cy_stc_hppass_hwfilt3p3z_config_t</a> gOut is mainly to scale down. output is right shifted by the gOut value. <a class="el" href="group__group__hppass__hwfilt3p3z__structures.html#structcy__stc__hppass__hwfilt3p3z__config__t">cy_stc_hppass_hwfilt3p3z_config_t</a></p>
 <p>Floating point to Hex conversion</p><ul>
 <li>All the floating points are 23 bit fractional values.</li>
 <li>Multiply the floating pointer number with 2^23.</li>

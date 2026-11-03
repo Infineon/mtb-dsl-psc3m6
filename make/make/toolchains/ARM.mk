@@ -195,7 +195,7 @@ _MTB_RECIPE_CMSIS__DFPU:=SP_FPU
 else ifeq ($(VFP_SELECT),softfloat)
 # Software FP
 _MTB_TOOLCHAIN_ARM__VFP_CFLAGS:=-mfloat-abi=soft
-_MTB_TOOLCHAIN_ARM__VFP_FLAGS:=--fpu=SoftVFP+FPv5-SP
+_MTB_TOOLCHAIN_ARM__VFP_FLAGS:=--fpu=SoftVFP
 _MTB_RECIPE_CMSIS__DFPU:=NO_FPU
 else
 # FPv5 FPU, softfp, single-precision only
@@ -328,6 +328,7 @@ MTB_TOOLCHAIN_ARM__CXXFLAGS:=$(MTB_TOOLCHAIN_ARM__CFLAGS) -fno-rtti -fno-excepti
 MTB_TOOLCHAIN_ARM__ASFLAGS_LC:=\
 	$(_MTB_TOOLCHAIN_ARM__FLAGS_CORE)\
 	$(_MTB_TOOLCHAIN_ARM__VFP_FLAGS)\
+	-g\
 	--diag_suppress=1950
 
 # Command line flags for S-files
@@ -335,7 +336,8 @@ MTB_TOOLCHAIN_ARM__ASFLAGS_UC:=\
 	-c\
 	$(_MTB_TOOLCHAIN_ARM__CFLAGS_CORE)\
 	$(_MTB_TOOLCHAIN_ARM__VFP_CFLAGS)\
-	$(_MTB_TOOLCHAIN_ARM__COMMON_FLAGS)
+	$(_MTB_TOOLCHAIN_ARM__COMMON_FLAGS)\
+	-g
 
 # Command line flags for linking
 MTB_TOOLCHAIN_ARM__LDFLAGS:=\

@@ -155,7 +155,7 @@ __STATIC_INLINE void Cy_Cryptolite_EC_HalfMod (CRYPTOLITE_Type *base,
 
     Cy_Cryptolite_Vu_wait_hw(base);
     odd =  !Cy_Cryptolite_Vu_test_even(a);
-    sign = 0;
+    sign = false;
 
     if (odd)
     {

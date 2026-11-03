@@ -5,7 +5,7 @@ var searchData=
   ['master_20interrupt_20statuses_2',['Master Interrupt Statuses',['../group__group__scb__common__macros__master__intr.html',1,'']]],
   ['master_20low_2dlevel_3',['Master Low-Level',['../group__group__scb__i2c__master__low__level__functions.html',1,'']]],
   ['mcwdt_20_20_20_20_20_20_20_20_28multi_2dcounter_20watchdog_20timer_29_4',['MCWDT        (Multi-Counter Watchdog Timer)',['../group__group__mcwdt.html',1,'']]],
-  ['medium_20frequency_20domain_20clock_5',['Medium Frequency Domain Clock',['../group__group__sysclk__mf.html',1,'']]],
+  ['medium_2dfrequency_20clock_20_28clkmf_29_5',['Medium-Frequency Clock (ClkMf)',['../group__group__sysclk__mf.html',1,'']]],
   ['message_20authentication_20code_20_28hmac_2c_20cmac_29_6',['Message Authentication Code (HMAC, CMAC)',['../group__group__cryptolite__lld__mac.html',1,'']]],
   ['month_20definitions_7',['Month definitions',['../group__group__rtc__month.html',1,'']]],
   ['motion_20interface_20_28tcpwm_29_8',['Motion Interface (TCPWM)',['../group__group__tcpwm__motif.html',1,'']]],

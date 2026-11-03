@@ -104,127 +104,127 @@ static uint32_t _Cy_Mpc_GetMemSize(MPC_Type* base) {
     uint32_t maxSize = 0UL;
 
     #if defined (SMIF0_CACHE_BLOCK_CACHEBLK_AHB_MPC0)
-    if (base == (MPC_Type*)SMIF0_CACHE_BLOCK_CACHEBLK_AHB_MPC0)
+    if (base == (MPC_Type*)(void*)SMIF0_CACHE_BLOCK_CACHEBLK_AHB_MPC0)
     {
         maxSize = CY_XIP_PORT0_SIZE;
     }
     #endif /* SMIF0_CACHE_BLOCK_CACHEBLK_AHB_MPC0 */
     #if defined (SMIF1_CACHE_BLOCK_CACHEBLK_AHB_MPC0)
-    if (base == (MPC_Type*)SMIF1_CACHE_BLOCK_CACHEBLK_AHB_MPC0)
+    if (base == (MPC_Type*)(void*)SMIF1_CACHE_BLOCK_CACHEBLK_AHB_MPC0)
     {
         maxSize = CY_XIP_PORT1_SIZE;
     }
     #endif /* SMIF1_CACHE_BLOCK_CACHEBLK_AHB_MPC0 */
     #if defined (SMIF0_CORE_AXI_MPC0)
-    if (base == (MPC_Type*)SMIF0_CORE_AXI_MPC0)
+    if (base == (MPC_Type*)(void*)SMIF0_CORE_AXI_MPC0)
     {
         maxSize = CY_XIP_PORT0_SIZE;
     }
     #endif /* SMIF0_CORE_AXI_MPC0 */
     #if defined (SMIF1_CORE_AXI_MPC0)
-    if (base == (MPC_Type*)SMIF1_CORE_AXI_MPC0)
+    if (base == (MPC_Type*)(void*)SMIF1_CORE_AXI_MPC0)
     {
         maxSize = CY_XIP_PORT1_SIZE;
     }
     #endif /* SMIF1_CORE_AXI_MPC0 */
     #if defined (SOCMEM_SRAM_MPC0)
-    if (base == (MPC_Type*)SOCMEM_SRAM_MPC0)
+    if (base == (MPC_Type*)(void*)SOCMEM_SRAM_MPC0)
     {
         maxSize = CY_SOCMEM_RAM_SIZE;
     }
     #if (defined(CY_IP_MXSOCMEM_VERSION) && (CY_IP_MXSOCMEM_VERSION >= 3))
-    if (base == (MPC_Type*)SOCMEM1_SRAM_MPC0)
+    if (base == (MPC_Type*)(void*)SOCMEM1_SRAM_MPC0)
     {
         maxSize = CY_SOCMEM_RAM_SIZE;
     }
     #endif
     #endif /* SOCMEM_SRAM_MPC0 */
     #if defined (FLASHC_MPC0)
-    if (base == (MPC_Type *)FLASHC_MPC0)
+    if (base == (MPC_Type *)(void *)FLASHC_MPC0)
     {
         maxSize = CY_MPC_FLASH_SIZE;
     }
     #endif /* FLASHC_MPC0 */
     #if defined (RAMC0_MPC0)
-    if (base == (MPC_Type *)RAMC0_MPC0)
+    if (base == (MPC_Type *)(void *)RAMC0_MPC0)
     {
         maxSize = CY_MPC_RAMC_0_SIZE;
     }
     #endif /* RAMC0_MPC0 */
     #if defined (RAMC1_MPC0)
-    if (base == (MPC_Type *)RAMC1_MPC0)
+    if (base == (MPC_Type *)(void *)RAMC1_MPC0)
     {
         maxSize = CY_MPC_RAMC_1_SIZE;
     }
     #endif /* RAMC1_MPC0 */
     #if defined (RRAMC0_MPC0)
-    if (base == (MPC_Type*)RRAMC0_MPC0)
+    if (base == (MPC_Type*)(void*)RRAMC0_MPC0)
     {
         maxSize = CY_RRAM_SIZE;
     }
     #endif /* RRAMC0_MPC0 */
     #if defined (RRAMC0_MPC1)
-    if (base == (MPC_Type*)RRAMC0_MPC1)
+    if (base == (MPC_Type*)(void*)RRAMC0_MPC1)
     {
         maxSize = CY_RRAM_SIZE;
     }
     #endif /* RRAMC0_MPC1 */
     #if defined (PPCA_CPUSS_CNFG_RAMC0_MPC0)
-    if (base == (MPC_Type*)PPCA_CPUSS_CNFG_RAMC0_MPC0)
+    if (base == (MPC_Type*)(void*)PPCA_CPUSS_CNFG_RAMC0_MPC0)
     {
         maxSize = CY_MPC_PPCA_RAMC_0_SIZE;
     }
     #endif /* PPCA_CPUSS_CNFG_RAMC0_MPC0 */
     #if defined (PPCA_CPUSS_CNFG_RAMC1_MPC0)
-    if (base == (MPC_Type*)PPCA_CPUSS_CNFG_RAMC1_MPC0)
+    if (base == (MPC_Type*)(void*)PPCA_CPUSS_CNFG_RAMC1_MPC0)
     {
         maxSize = CY_MPC_PPCA_RAMC_1_SIZE;
     }
     #endif /* PPCA_CPUSS_CNFG_RAMC1_MPC0 */
     #if defined (PPCA_CPUSS_CNFG_RAMC2_MPC0)
-    if (base == (MPC_Type*)PPCA_CPUSS_CNFG_RAMC2_MPC0)
+    if (base == (MPC_Type*)(void*)PPCA_CPUSS_CNFG_RAMC2_MPC0)
     {
         maxSize = CY_MPC_PPCA_RAMC_2_SIZE;
     }
     #endif /* PPCA_CPUSS_CNFG_RAMC2_MPC0 */
     #if defined (PPCA_CPUSS_CNFG_RAMC3_MPC0)
-    if (base == (MPC_Type*)PPCA_CPUSS_CNFG_RAMC3_MPC0)
+    if (base == (MPC_Type*)(void*)PPCA_CPUSS_CNFG_RAMC3_MPC0)
     {
         maxSize = CY_MPC_PPCA_RAMC_3_SIZE;
     }
     #endif /* PPCA_CPUSS_CNFG_RAMC3_MPC0 */
     #if defined (PPCA_CPUSS_CNFG_RAMC4_MPC0)
-    if (base == (MPC_Type*)PPCA_CPUSS_CNFG_RAMC4_MPC0)
+    if (base == (MPC_Type*)(void*)PPCA_CPUSS_CNFG_RAMC4_MPC0)
     {
         maxSize = CY_MPC_PPCA_RAMC_4_SIZE;
     }
     #endif /* PPCA_CPUSS_CNFG_RAMC4_MPC0 */
     #if defined (RRAMC0_MPC2)
-    if (base == (MPC_Type*)RRAMC0_MPC2)
+    if (base == (MPC_Type*)(void*)RRAMC0_MPC2)
     {
         maxSize = CY_RRAM_SIZE;
     }
     #endif /* RRAMC0_MPC2 */
     #if defined (DCDRAMIF_MPC_MAIN0)
-    if (base == (MPC_Type*)DCDRAMIF_MPC_MAIN0)
+    if (base == (MPC_Type*)(void*)DCDRAMIF_MPC_MAIN0)
     {
         maxSize = CY_DCDRAM_SIZE;
     }
     #endif /* DCDRAMIF_MPC_MAIN0 */
     #if defined (DCDRAMIF_MPC_MAIN1)
-    if (base == (MPC_Type*)DCDRAMIF_MPC_MAIN1)
+    if (base == (MPC_Type*)(void*)DCDRAMIF_MPC_MAIN1)
     {
         maxSize = CY_DCDRAM_SIZE;
     }
     #endif /* DCDRAMIF_MPC_MAIN1 */
     #if defined (DCDRAMIF_MPC_MAIN2)
-    if (base == (MPC_Type*)DCDRAMIF_MPC_MAIN2)
+    if (base == (MPC_Type*)(void*)DCDRAMIF_MPC_MAIN2)
     {
         maxSize = CY_DCDRAM_SIZE;
     }
     #endif /* DCDRAMIF_MPC_MAIN2 */
     #if defined (DCDRAMIF_MPC_MAIN3)
-    if (base == (MPC_Type*)DCDRAMIF_MPC_MAIN3)
+    if (base == (MPC_Type*)(void*)DCDRAMIF_MPC_MAIN3)
     {
         maxSize = CY_DCDRAM_SIZE;
     }
@@ -456,7 +456,7 @@ cy_en_mpc_status_t Cy_Mpc_ConfigRotMpcStruct(MPC_Type* base, const uint32_t addO
      * even READ accesses to ROT registers of a locked MPC cause a bus fault.
      * Guard by pointer comparison before touching any register. */
     #if defined(FLASHC_MPC0)
-    if (base == (MPC_Type*)FLASHC_MPC0)
+    if (base == (MPC_Type*)(void*)FLASHC_MPC0)
     {
         return CY_MPC_FAILURE;
     }
@@ -476,7 +476,7 @@ cy_en_mpc_status_t Cy_Mpc_ConfigRotMpcStruct(MPC_Type* base, const uint32_t addO
 
     /* Check address and size boundaries */
     if ((addOffset%(blockSize) != 0UL) ||
-        (size%(blockSize))){
+        ((size%(blockSize)) != 0UL)){
         return CY_MPC_BAD_PARAM;
     }
 
@@ -567,7 +567,7 @@ cy_en_mpc_status_t Cy_Mpc_ConfigMpcStruct(MPC_Type* base, const uint32_t addOffs
 
     /* Check address and size boundaries */
     if ((addOffset%(blockSize) != 0UL) ||
-        (size%(blockSize))){
+        ((size%(blockSize)) != 0UL)){
         return CY_MPC_BAD_PARAM;
     }
 

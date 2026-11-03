@@ -217,8 +217,8 @@ Macros</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line">                                                                       (((-(4646111)) &lt;= (angle &gt;&gt; 8)) &amp;&amp; \</div>
-<div class="line">                                                                       ((angle &gt;&gt; 8) &lt;= (4646111)))</div>
+<b>Value:</b><div class="fragment"><div class="line">                                                                       ((((-(4646111)) * 256) &lt;= (angle)) &amp;&amp; \</div>
+<div class="line">                                                                       ((angle) &lt;= (((4646111) * 256) + 255)))</div>
 </div><!-- fragment -->
 <p>In circular function, |angle_in_radians| is less than or equal to integer value representing 1.74 radians; The 1.74 angle in radians is mapped to the integer value(4646111) using: ((angle * ((2^23)/pi)) &lt;&lt; 8) </p>
 
@@ -239,8 +239,8 @@ Macros</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line">                                                           (((-(1 &lt;&lt; 23) / 2) &lt;= (angle &gt;&gt; 8)) &amp;&amp; \</div>
-<div class="line">                                                           ((angle &gt;&gt; 8) &lt;= (((1 &lt;&lt; 23) - 1) / 2)))</div>
+<b>Value:</b><div class="fragment"><div class="line">                                                           ((((-(4194304)) * 256) &lt;= (angle)) &amp;&amp; \</div>
+<div class="line">                                                           ((angle) &lt;= (((4194303) * 256) + 255)))</div>
 </div><!-- fragment -->
 <p>Angle range for Tangent operation [(-2^23) / 2, (2^23 - 1) / 2]. </p>
 
@@ -261,8 +261,8 @@ Macros</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line">                                                                       (((-(2963898)) &lt;= (angle &gt;&gt; 8)) &amp;&amp; \</div>
-<div class="line">                                                                       ((angle &gt;&gt; 8) &lt;= (2963898)))</div>
+<b>Value:</b><div class="fragment"><div class="line">                                                                       ((((-(2963898)) * 256) &lt;= (angle)) &amp;&amp; \</div>
+<div class="line">                                                                       ((angle) &lt;= (((2963898) * 256) + 255)))</div>
 </div><!-- fragment -->
 <p>In hyperbolic function, |angle_in_radians| is less than or equal to integer value representing 1.11 radians; The 1.11 angle in radians is mapped to the integer value(2963898) using: ((angle * ((2^23)/pi)) &lt;&lt; 8) </p>
 
@@ -283,8 +283,8 @@ Macros</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line">                                                       (((-(1 &lt;&lt; 23)) &lt;= (x)) &amp;&amp; \</div>
-<div class="line">                                                       ((x) &lt;= ((1 &lt;&lt; 23) - 1)))</div>
+<b>Value:</b><div class="fragment"><div class="line">                                                       (((-(8388608)) &lt;= (x)) &amp;&amp; \</div>
+<div class="line">                                                       ((x) &lt;= ((8388607))))</div>
 </div><!-- fragment -->
 <p>Is input within the range [(-2^23), (2^23 - 1)] for vectoring mode operations. </p>
 

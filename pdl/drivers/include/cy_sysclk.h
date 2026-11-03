@@ -316,7 +316,7 @@
 *   SRSS_WCO_OUT_PIN). These must be configured as Analog Hi-Z drive modes and the
 *   HSIOM selection set to GPIO. The WCO can also be used in bypass mode, where
 *   an external 32.768 kHz square wave is brought in directly through the
-*   SRSS_WCO_OUT_PIN pin.
+*   SRSS_WCO_IN_PIN pin.
 *
 *   \defgroup group_sysclk_wco_funcs       Functions
 *   \defgroup group_sysclk_wco_enums       Enumerated Types
@@ -422,6 +422,15 @@
 *
 *   \defgroup group_sysclk_clk_slow_funcs  Functions
 * \}
+ * \defgroup group_sysclk_alt_hf Alternative High-Frequency Clock (ALTHF)
+* \{
+*   The Alternative High-Frequency Clock (ALTHF) is an on-chip clock source.
+*   In BLE-enabled PSOC6 devices, the \ref group_ble_clk clock is connected
+*   to the system ALTHF input. In PSC devices the BTSS IP provides ALTHF.
+*   In PSE8 devices the ALTHF is driven by the connectivity subsystem.
+*
+*   \defgroup group_sysclk_alt_hf_funcs    Functions
+* \}
 * \defgroup group_sysclk_clk_lf          Low-Frequency Clock
 * \{
 *   The low-frequency clock is the source clock for the \ref group_mcwdt
@@ -462,13 +471,12 @@
 *   \defgroup group_sysclk_clk_bak_funcs   Functions
 *   \defgroup group_sysclk_clk_bak_enums   Enumerated Types
 * \}
-* \defgroup group_sysclk_mf         Medium Frequency Domain Clock
+* \defgroup group_sysclk_mf         Medium-Frequency Clock (ClkMf)
 * \{
-*   The Medium Frequency Domain Clock is present only in SRSS_ver1_3.
-*   Consists of MFO - the Medium Frequency Oscillator,
-*   and CLK_MF - the Medium Frequency Clock divider.
-*   This clock chain is designed to source the LCD block
-*   in Deep Sleep mode, see \ref cy_en_seglcd_lsclk_t.
+*   The Medium-Frequency Clock (ClkMf) provides a configurable medium-frequency
+*   clock output. It consists of a source multiplexer and a clock divider.
+*   The clock source can be selected from IMO, ILO, WCO, ALTLF, PILO,
+*   ECO Prescaler, or IHO depending on the device.
 *
 *   \defgroup group_sysclk_mf_funcs   Functions
 *   \defgroup group_sysclk_mf_enums    Enumerated Types
@@ -714,8 +722,8 @@ typedef struct
 * \addtogroup group_sysclk_eco_funcs
 * \{
 */
-#if (defined (CY_IP_MXS40SRSS) && (CY_IP_MXS40SRSS_VERSION < 2)) || (defined (CY_IP_MXS40SRSS) && (CY_IP_MXS40SRSS_VERSION >= 3)) || defined (CY_IP_MXS22SRSS) || \
-     (defined (CY_IP_MXS40SSRSS) && (SRSS_ECO_PRESENT == 1UL)) || defined (CY_DOXYGEN)
+#if (defined (CY_IP_MXS40SRSS) && (CY_IP_MXS40SRSS_VERSION < 2)) || (defined (CY_IP_MXS40SRSS) && (CY_IP_MXS40SRSS_VERSION >= 3)) || \
+    defined (CY_IP_MXS22SRSS) || (defined (CY_IP_MXS40SSRSS) && (SRSS_ECO_PRESENT == 1UL)) || defined (CY_DOXYGEN)
 /*******************************************************************************
 * Function Name: Cy_SysClk_EcoSetFrequency
 ****************************************************************************//**
@@ -724,7 +732,7 @@ typedef struct
 * within Sysclk driver.
 *
 * \param freq Operating frequency of the crystal in Hz.
-* Valid range: 16000000...35000000 (16..35 MHz).
+* Valid range: Refer to the selected device datasheet.
 *
 *******************************************************************************/
 void Cy_SysClk_EcoSetFrequency(uint32_t freq);
@@ -742,7 +750,7 @@ void Cy_SysClk_EcoSetFrequency(uint32_t freq);
 * characteristics. This function should be called only when the ECO is disabled.
 *
 * \param freq Operating frequency of the crystal in Hz.
-* Valid range: 16000000...35000000 (16..35 MHz).
+* Valid range: Refer to the selected device datasheet.
 *
 * \param cSum The summary capacitance of
 * C0 (the crystal itself shunt capacitance) and
@@ -2358,6 +2366,7 @@ bool Cy_SysClk_PiloOkay(void);
 
 #endif /* defined (CY_IP_MXS40SSRSS) || defined (CY_DOXYGEN) */
 
+
 #if defined (CY_IP_MXS40SSRSS) || defined (CY_DOXYGEN)
 
 /*******************************************************************************
@@ -3026,7 +3035,7 @@ void Cy_SysClk_MfoDisable(void);
 #endif
 /** \endcond */
 
-#if (defined (CY_IP_MXS40SSRSS) && (CY_MXS40SSRSS_VER_1_2 == 0UL)) || defined (CY_IP_MXS28SRSS) || (defined (CY_IP_MXS40SRSS) && (CY_IP_MXS40SRSS_VERSION < 2)) || defined (CY_DOXYGEN)
+#if (defined (CY_IP_MXS40SSRSS) && (CY_MXS40SSRSS_VER_1_2 == 0UL)) || defined (CY_IP_MXS28SRSS) || (defined (CY_IP_MXS40SRSS) && (CY_IP_MXS40SRSS_VERSION < 2)) || defined (CY_IP_MXS22SRSS) || defined (CY_DOXYGEN)
 /*******************************************************************************
 * Function Name: Cy_SysClk_ClkMfEnable
 ****************************************************************************//**
@@ -3117,7 +3126,7 @@ uint32_t Cy_SysClk_ClkMfGetDivider(void);
 *******************************************************************************/
 uint32_t Cy_SysClk_ClkMfGetFrequency(void);
 
-#endif /* (defined (CY_IP_MXS40SSRSS) && (CY_MXS40SSRSS_VER_1_2 == 0UL)) || defined (CY_IP_MXS28SRSS) || (defined (CY_IP_MXS40SRSS) && (CY_IP_MXS40SRSS_VERSION < 2)) || defined (CY_DOXYGEN) */
+#endif /* (defined (CY_IP_MXS40SSRSS) && (CY_MXS40SSRSS_VER_1_2 == 0UL)) || defined (CY_IP_MXS28SRSS) || (defined (CY_IP_MXS40SRSS) && (CY_IP_MXS40SRSS_VERSION < 2)) || defined (CY_IP_MXS22SRSS) || defined (CY_DOXYGEN) */
 
 /**
 * \addtogroup group_sysclk_mf_funcs

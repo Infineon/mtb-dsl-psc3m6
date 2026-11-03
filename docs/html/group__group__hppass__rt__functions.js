@@ -13,5 +13,7 @@ var group__group__hppass__rt__functions =
     [ "Cy_HPPASS_ClearFwTrigger", "group__group__hppass__rt__functions.html#gad65ca06ef1f26fd4ba53568adc7df5e4", null ],
     [ "Cy_HPPASS_IsVddaOk", "group__group__hppass__rt__functions.html#gadee295fbbe275e9e23fa66d90e7250e4", null ],
     [ "Cy_HPPASS_SetGpioIsolation", "group__group__hppass__rt__functions.html#gaa8d7a248253353ac1d9526e7c90acc75", null ],
-    [ "Cy_HPPASS_GetGpioIsolation", "group__group__hppass__rt__functions.html#ga6eeff0427746c9ae21cd16726cdd5b33", null ]
+    [ "Cy_HPPASS_GetGpioIsolation", "group__group__hppass__rt__functions.html#ga6eeff0427746c9ae21cd16726cdd5b33", null ],
+    [ "Cy_HPPASS_GetGpioIsolationOn", "group__group__hppass__rt__functions.html#ga64547fe2cf7fd0f7ae780ccbc3844bc9", null ],
+    [ "Cy_HPPASS_GetGpioIsolationOff", "group__group__hppass__rt__functions.html#gaac7de921ac18063388e888d529be9086", null ]
 ];

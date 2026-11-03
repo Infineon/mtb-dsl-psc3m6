@@ -39,9 +39,9 @@ extern "C" {
 
 #if (CRYPTOLITE_VU_PRESENT == 1)
 
-#define VU_BITS_TO_WORDS(b)     (((b)+31U) >> 5)
+#define VU_BITS_TO_WORDS(b)     (((b)+31U) >> 5U)
 #define VU_BITS_TO_BYTES(b)     ((4U)*VU_BITS_TO_WORDS(b))
-#define VU_BYTES_TO_WORDS(b)    ((b) >> 2)
+#define VU_BYTES_TO_WORDS(b)    ((b) >> 2U)
 
 /* Fix: update it for other sizes */
 #define VU_TEST_EQUAL_LESS_SIZE   (521u)
@@ -106,8 +106,7 @@ __STATIC_INLINE void Cy_Cryptolite_Vu_memset (void  *dest, uint8_t data, uint32_
 /*Tests for input word to be even or  Odd*/
 __STATIC_INLINE bool Cy_Cryptolite_Vu_test_even ( uint8_t* p_a)
 {
-   CY_MISRA_DEVIATE_LINE('MISRA C-2012 Rule 11.3','Intentional pointer type conversion');
-   uint32_t* p_a_uint32 = (uint32_t *) p_a;
+   uint32_t* p_a_uint32 = (uint32_t *)(void *) p_a;
    uint32_t  word  = *p_a_uint32;
    
    return ((word & 1U) == 0U);

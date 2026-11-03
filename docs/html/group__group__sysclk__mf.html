@@ -92,12 +92,12 @@ $(document).ready(function(){initNavTree('group__group__sysclk__mf.html',''); in
 <div class="header">
   <div class="summary">
 <a href="#groups">API Reference</a>  </div>
-  <div class="headertitle"><div class="title">Medium Frequency Domain Clock<div class="ingroups"><a class="el" href="group__group__pdl__top.html">PDL API Reference</a> &raquo; <a class="el" href="group__group__sysclk.html">SysClk       (System Clock)</a></div></div></div>
+  <div class="headertitle"><div class="title">Medium-Frequency Clock (ClkMf)<div class="ingroups"><a class="el" href="group__group__pdl__top.html">PDL API Reference</a> &raquo; <a class="el" href="group__group__sysclk.html">SysClk       (System Clock)</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 <a name="details" id="details"></a><h2 class="groupheader">General Description</h2>
-<p>The Medium Frequency Domain Clock is present only in SRSS_ver1_3. </p>
-<p>Consists of MFO - the Medium Frequency Oscillator, and CLK_MF - the Medium Frequency Clock divider. This clock chain is designed to source the LCD block in Deep Sleep mode, see cy_en_seglcd_lsclk_t. </p>
+<p>The Medium-Frequency Clock (ClkMf) provides a configurable medium-frequency clock output. </p>
+<p>It consists of a source multiplexer and a clock divider. The clock source can be selected from IMO, ILO, WCO, ALTLF, PILO, ECO Prescaler, or IHO depending on the device. </p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="groups" name="groups"></a>
 API Reference</h2></td></tr>

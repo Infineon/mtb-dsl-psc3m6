@@ -299,7 +299,7 @@ typedef enum
     CY_PDL_RSLT_MODULE_DMAC               = CY_RSLT_MODULE_DRIVER_DMAC,       /* 0x3F */
     /* 0x40 SEGLCD, 0x41 CSD -- RESERVED */
     CY_PDL_RSLT_MODULE_SMARTIO            = CY_RSLT_MODULE_DRIVER_SMARTIO,    /* 0x42 */
-    /* 0x43 -- FREE */
+    CY_PDL_RSLT_MODULE_SMARTLB            = 0x43U,
     /* 0x44 CSDIDAC -- RESERVED */
     CY_PDL_RSLT_MODULE_CANFD              = CY_RSLT_MODULE_DRIVER_CANFD,      /* 0x45 */
     /* 0x46 PRA, 0x47 MSC, 0x48 ADCMIC/USBPD, 0x49 MSCLP, 0x4A EVTGEN -- RESERVED */
@@ -667,6 +667,11 @@ typedef enum
 #define CY_SECTION_SHAREDMEM_SEC CY_SECTION(".cy_sharedmem_sec")
 #endif
 
+/** Define variable to be placed to the non cached area by the linker. This memory region is non cached for both CM33 and CM55 core */
+#ifndef CY_SECTION_NON_CACHE
+#define CY_SECTION_NON_CACHE CY_SECTION(".cy_non_cache")
+#endif
+
 /** Define start of code to be placed to the SOCMEMSRAM area by the linker */
 #ifndef CY_SECTION_SOCMEMSRAMCODE_BEGIN
 #define CY_SECTION_SOCMEMSRAMCODE_BEGIN CY_SECTION(".cy_socmem_code")
@@ -949,11 +954,11 @@ typedef double   float64_t; /**< Specific-length typedef for the basic numerical
 /** A basic WatchDog Timer1 (WDT1) reset has occurred since the last power cycle. */
 #define CY_SYSLIB_RESET_HWWDT1                (0x800000U)
 /** A basic WatchDog Timer2 (WDT2) reset has occurred since the last power cycle. */
-#define CY_SYSLIB_RESET_HWWDT2                (0x1000000)
+#define CY_SYSLIB_RESET_HWWDT2                (0x1000000U)
 /** A basic WatchDog Timer3 (WDT3) reset has occurred since the last power cycle. */
-#define CY_SYSLIB_RESET_HWWDT3                (0x2000000)
+#define CY_SYSLIB_RESET_HWWDT3                (0x2000000U)
 /** The reset has occurred on a wakeup from Hibernate RAM power mode. */
-#define CY_SYSLIB_RESET_HIBERNATE_RAM_WAKEUP  (0x4000000)
+#define CY_SYSLIB_RESET_HIBERNATE_RAM_WAKEUP  (0x4000000U)
 #endif
 
 /** PXRES triggered.  This is a high-voltage cause bit that blocks recording of other high-voltage cause bits, except RESET_PORVDDD, *XRES, or WDT. Hardware clears this bit during POR. */

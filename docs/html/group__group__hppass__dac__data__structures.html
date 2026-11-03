@@ -185,17 +185,17 @@ valueB</td>
 <td class="fielddoc">
 DAC Value B register. </td></tr>
 <tr><td class="fieldtype">
-<a id="a7224cb10561bf0dc0c21ae1f8314cdef" name="a7224cb10561bf0dc0c21ae1f8314cdef"></a>uint8_t</td>
+<a id="a53e9d21a942fab906e589b2e8eb11d4d" name="a53e9d21a942fab906e589b2e8eb11d4d"></a>uint16_t</td>
 <td class="fieldname">
 updatePeriodInteger</td>
 <td class="fielddoc">
-Update period integer part. </td></tr>
+Update period integer part, 12-bit (count = 1 + value, range 1-4096) </td></tr>
 <tr><td class="fieldtype">
 <a id="a56d38f58388c06f64a0deb718a428e2b" name="a56d38f58388c06f64a0deb718a428e2b"></a>uint8_t</td>
 <td class="fieldname">
 updatePeriodFractional</td>
 <td class="fielddoc">
-Update period fractional part. </td></tr>
+Update period fractional part, 5-bit (value/32, range 0-31) </td></tr>
 <tr><td class="fieldtype">
 <a id="a11e05c51ab1354454f78d6ecf9975be3" name="a11e05c51ab1354454f78d6ecf9975be3"></a>bool</td>
 <td class="fieldname">

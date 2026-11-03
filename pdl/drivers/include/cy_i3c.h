@@ -700,8 +700,8 @@ extern "C" {
 #define I3C_CORE_DEVICE_CTRL_EXTENDED_DEV_OPERATION_MODE_TARGET    (0x1U)
 
 /*Asynchronous timing control commands*/
-#define CY_I3C_ENTER_ASYNC_MODE0   (0xDF)
-#define CY_I3C_EXIT_ASYNC_MODES   (0xFF)
+#define CY_I3C_ENTER_ASYNC_MODE0   (0xDFU)
+#define CY_I3C_EXIT_ASYNC_MODES   (0xFFU)
 
 /* IBI Identifiers */
 #define CY_I3C_HOT_JOIN_ADDR                        (0x02U)
@@ -837,7 +837,7 @@ extern "C" {
 
 #define CY_I3C_IS_TIMEOUT_VALID(timeoutMs)              ((timeoutMs) <= (0xFFFFFFFFUL / 1000UL))
 
-#define CY_IS_I3C_ADDR_VALID(addr)              ((0U == ((addr) & 0x80U)))
+#define CY_IS_I3C_ADDR_VALID(addr)              ((0U == (((uint32_t)(addr)) & 0x80U)))
 
 #define CY_IS_I3C_BUFFER_VALID(buffer, size)    ( (NULL != (buffer)) && ((size) > 0UL) )
 
@@ -2150,8 +2150,7 @@ __STATIC_INLINE void Cy_I3C_ReadFromDevCharTable(I3C_CORE_Type *base, uint8_t in
     cy_stc_i3c_dev_char_t *ptr;
     volatile uint32_t dcr_bcr;
 
-    CY_MISRA_DEVIATE_LINE('MISRA C-2012 Rule 11.3','Intentional typecast to cy_stc_i3c_dev_char_t.');
-    ptr = (cy_stc_i3c_dev_char_t *)&(I3C_CORE_DEV_CHAR_TABLE1_LOC1(base));
+    ptr = (cy_stc_i3c_dev_char_t *)(void const volatile *)&(I3C_CORE_DEV_CHAR_TABLE1_LOC1(base));
     ptr = ptr + index;
     i3cDevice->provisionalID = ((uint64_t)(ptr->LSBProvisionalID));
     i3cDevice->provisionalID |= ((uint64_t)(ptr->MSBProvisionalID) << 32UL);

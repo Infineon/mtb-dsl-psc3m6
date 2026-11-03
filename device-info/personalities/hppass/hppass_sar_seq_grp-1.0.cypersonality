@@ -51,6 +51,7 @@
   <Parameters>
   <!-- Debug Enable -->
     <ParamBool id="debug" name="debug" group="Internal" default="false" visible="false" editable="false" desc="" />
+    <ParamBool id="isV4" name="isV4" group="Internal" default="`${getVersion() &gt;= 4}`" visible="`${debug}`" editable="false" desc="True for MCPASS v4, which has no direct samplers." />
     <ParamBool id="isV3" name="isV3" group="Internal" default="`${hasBlock(&quot;pass[0].csg[0].slice[5]&quot;)}`" visible="`${debug}`" editable="false" desc="True for MCPASS v3 (9 CSG slices), false for v1 (5 CSG slices)" />
     <ParamString id="cfgName" name="cfgName" group="Internal" default="`${INST_NAME}`_config" visible="`${debug}`" editable="false" desc="" />
     <ParamRange id="inst" name="inst" group="Internal" default="`${getInstNumber(&quot;grp&quot;)}`" min="0" max="7" resolution="1" visible="`${debug}`" editable="false" desc="" />
@@ -65,8 +66,8 @@
       <ParamBool id="pdDirSamp$idx" name="pdDirSamp$idx" group="Internal/dirSamp$idx" default="`${isPrevDiff$idx &amp;&amp; isPrevAct$idx}`" visible="`${debug}`" editable="false" desc="" />
       <ParamString id="dir$idxChanRsc" name="dir$idxChanRsc" group="Internal/dirSamp$idx" default="pass[0].sar[0].ch[`${$idx}`]" visible="`${debug}`" editable="false" desc="" />
       <ParamBool id="dirValid$idx" name="dirValid$idx" group="Internal/dirSamp$idx" default="`${hasBlock(dir$idxChanRsc)}`" visible="`${debug}`" editable="false" desc="" />
-      <ParamBool id="dirSampEn$idxr" name="Sampler $idx" group="Direct Samplers" default="false" visible="`${dirValid$idx &amp;&amp; !pdDirSamp$idx}`" editable="`${dirValid$idx &amp;&amp; !pdDirSamp$idx}`" desc="Enable the Direct Sampler $idx for this Group" />
-      <ParamString id="dirSampEn$idxn" name="Sampler $idx" group="Direct Samplers" default="used as negative pseudo-differential" visible="`${dirValid$idx &amp;&amp; pdDirSamp$idx}`" editable="false" desc="This Sampler in this Group is used as a negative pseudo-differential pair for the previous Direct Sampler" />
+      <ParamBool id="dirSampEn$idxr" name="Sampler $idx" group="Direct Samplers" default="false" visible="`${!isV4 &amp;&amp; dirValid$idx &amp;&amp; !pdDirSamp$idx}`" editable="`${!isV4 &amp;&amp; dirValid$idx &amp;&amp; !pdDirSamp$idx}`" desc="Enable the Direct Sampler $idx for this Group" />
+      <ParamString id="dirSampEn$idxn" name="Sampler $idx" group="Direct Samplers" default="used as negative pseudo-differential" visible="`${!isV4 &amp;&amp; dirValid$idx &amp;&amp; pdDirSamp$idx}`" editable="false" desc="This Sampler in this Group is used as a negative pseudo-differential pair for the previous Direct Sampler" />
       <ParamBool id="dirSampEn$idx" name="dirSampEn$idx" group="Internal" default="`${dirSampEn$idxr || pdDirSamp$idx}`" visible="`${debug}`" editable="false" desc="" />
     </Repeat>
     <ParamRange id="dirSampEn" name="dirSampEn" group="Internal" default="`${(dirSampEn0 ? 1 : 0) |
@@ -217,10 +218,10 @@
     <DRC type="ERROR" text="The SAR should be enabled and configured" condition="`${!isSarEn}`" >
       <FixIt action="ENABLE_BLOCK" target="`${sarRsc}`" value="hppass_sar-1.0" valid="true" />
     </DRC>
-    <DRC type="ERROR" text="The Direct Sampler $idx should be enabled and configured" condition="`${!dirSamp$idxEn &amp;&amp; dirSampEn$idx}`" repeatCount="12" >
+    <DRC type="ERROR" text="The Direct Sampler $idx should be enabled and configured" condition="`${!isV4 &amp;&amp; !dirSamp$idxEn &amp;&amp; dirSampEn$idx}`" repeatCount="12" >
       <FixIt action="ENABLE_BLOCK" target="`${dirSamp$idxRsc}`" value="hppass_sar_dir_samp-1.0" valid="true" />
     </DRC>
-    <DRC type="ERROR" text="The Direct Sampler Channel $idx should be enabled and configured" condition="`${!dirSampCh$idxEn &amp;&amp; dirSampEn$idx}`" repeatCount="12" >
+    <DRC type="ERROR" text="The Direct Sampler Channel $idx should be enabled and configured" condition="`${!isV4 &amp;&amp; !dirSampCh$idxEn &amp;&amp; dirSampEn$idx}`" repeatCount="12" >
       <FixIt action="ENABLE_BLOCK" target="`${dirSampCh$idxRsc}`" value="hppass_sar_chan-1.0" valid="true" />
     </DRC>
     <DRC type="ERROR" text="The Muxed Sampler $idx should be enabled and configured" condition="`${!IsMuxSamp$idxEn &amp;&amp; muxSampEn$idx}`" repeatCount="4" >

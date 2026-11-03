@@ -31,6 +31,7 @@
   <FittingRules>
     <MappingRules>
       <IpBlock name="mxs40mcpass" version="3" />
+      <IpBlock name="mxs40mcpass" version="4" />
       <Resource name="pass"/>
     </MappingRules>
   </FittingRules>
@@ -42,6 +43,7 @@
   <Parameters>
     <ParamDoc id="pdlDoc" name="Configuration Help" group="Overview" default="file:///`${cy_libs_path()}`/docs/html/group__group__hppass.html" linkText="Open HPPASS Documentation" visible="true" desc="Opens the Peripheral Driver Library Documentation" />
     <ParamBool id="debug" name="debug" group="Internal" default="false" visible="false" editable="false" desc="" />
+    <ParamBool id="isV4" name="isV4" group="Internal" default="`${getVersion() &gt;= 4}`" visible="`${debug}`" editable="false" desc="True for MCPASS v4: 1 CSG group / 3 slices, 32 SAR channels, no direct samplers, no sampler gain, no AFE PGA, no standalone DAC, no 3P3Z filter." />
     <ParamBool id="isV3" name="isV3" group="Internal" default="`${hasBlock(&quot;pass[0].csg[0].slice[5]&quot;)}`" visible="`${debug}`" editable="false" desc="True for MCPASS v3 (9 CSG slices), false for v1 (5 CSG slices)" />
     <ParamString id="instName" name="instName" group="Internal" default="`${INST_NAME}`" visible="`${debug}`" editable="false" desc="" />
     <ParamString id="clkRsc" name="HPPASS Clock" group="Internal" default="srss[0].clock[0].hfclk[0]" visible="`${debug}`" editable="false" desc="" />
@@ -53,7 +55,7 @@
     <ParamBool id="powerUsed" name="powerUsed" group="Internal" default="`${isBlockUsed(powerRsc)}`" visible="`${debug}`" editable="false" desc="" />
     <ParamRange id="vddaMv" name="vddaMv" group="Internal" default="`${powerUsed ? getExposedMember(powerRsc, &quot;vddaMv&quot;) : 3300}`" min="1700" max="3600" resolution="1" visible="`${debug}`" editable="false" desc="" />
     <ParamBool id="lowSupply" name="Low Supply Mode" group="Internal" default="`${vddaMv &lt; 2700}`" visible="false" editable="false" desc="True when VDDA supply is less than 2.7 V." />
-    <ParamRange id="maxFreq" name="maxFreq" group="Internal" default="`${!lowSupply ? (clkFreq &gt; 180000000 ? 240 : 180) : 120}`" min="0" max="1000000000" resolution="1" visible="`${debug}`" editable="false" desc="" />
+    <ParamRange id="maxFreq" name="maxFreq" group="Internal" default="`${isV4 ? 80 : (!lowSupply ? (clkFreq &gt; 180000000 ? 240 : 180) : 120)}`" min="0" max="1000000000" resolution="1" visible="`${debug}`" editable="false" desc="" />
 
     <ParamBool id="init" name="Initialize During Startup" group="Advanced" default="true" visible="true" editable="true" desc="Performs an automatic HPPASS initialization within the init_cycfg_peripherals() generated function." />
     <ParamBool id="start" name="Start" group="Startup" default="false" visible="false" editable="false" desc="Performs an automatic HPPASS startup sequence within the init_cycfg_peripherals() generated function." />

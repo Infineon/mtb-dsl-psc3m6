@@ -500,7 +500,7 @@ This bit can be used in conjunction with DAC_CASCADE_EN to synchronize the param
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">dacIdx</td><td>DAC instance number (0-1)</td></tr>
-    <tr><td class="paramname">src_sel</td><td>Update trigger source selection. </td></tr>
+    <tr><td class="paramname">src_sel</td><td>Update trigger source selection. In addition to the TR0-TR15 triggers this may be the Autonomous Controller, the DAC period divider terminal count (<a class="el" href="group__group__hppass__dac__enums.html#gga91a218a284cda8e4ac6fab1acdcc0e6aa81a04e9262661e6bbb116e33140c0c51">CY_HPPASS_DAC_TRIG_PERIOD_TC</a>) or the (inverted) DAC comparator output. </td></tr>
   </table>
   </dd>
 </dl>

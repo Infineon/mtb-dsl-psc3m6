@@ -141,6 +141,12 @@ Functions</h2></td></tr>
 <tr class="memitem:ga6eeff0427746c9ae21cd16726cdd5b33"><td class="memItemLeft" align="right" valign="top">__STATIC_INLINE uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__group__hppass__rt__functions.html#ga6eeff0427746c9ae21cd16726cdd5b33">Cy_HPPASS_GetGpioIsolation</a> (void)</td></tr>
 <tr class="memdesc:ga6eeff0427746c9ae21cd16726cdd5b33"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the current value of the HPPASS GPIO isolation control register.  <br /></td></tr>
 <tr class="separator:ga6eeff0427746c9ae21cd16726cdd5b33"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga64547fe2cf7fd0f7ae780ccbc3844bc9"><td class="memItemLeft" align="right" valign="top">__STATIC_INLINE uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__group__hppass__rt__functions.html#ga64547fe2cf7fd0f7ae780ccbc3844bc9">Cy_HPPASS_GetGpioIsolationOn</a> (void)</td></tr>
+<tr class="memdesc:ga64547fe2cf7fd0f7ae780ccbc3844bc9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the "force isolation ON" mask of the HPPASS GPIO isolation control.  <br /></td></tr>
+<tr class="separator:ga64547fe2cf7fd0f7ae780ccbc3844bc9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaac7de921ac18063388e888d529be9086"><td class="memItemLeft" align="right" valign="top">__STATIC_INLINE uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__group__hppass__rt__functions.html#gaac7de921ac18063388e888d529be9086">Cy_HPPASS_GetGpioIsolationOff</a> (void)</td></tr>
+<tr class="memdesc:gaac7de921ac18063388e888d529be9086"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the "force isolation OFF" mask of the HPPASS GPIO isolation control.  <br /></td></tr>
+<tr class="separator:gaac7de921ac18063388e888d529be9086"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Function Documentation</h2>
 <a id="ga25b8223ee241be2d737d2d8d1e636122" name="ga25b8223ee241be2d737d2d8d1e636122"></a>
@@ -174,9 +180,9 @@ Functions</h2></td></tr>
 <div class="line">        <span class="comment">/* do something useful here */</span></div>
 <div class="line">    }</div>
 <div class="line">}</div>
-<div class="ttc" id="agroup__group__hppass__interrupts_html_ga09776ba2aa2cad7b71ab014b8d33f5eb"><div class="ttname"><a href="group__group__hppass__interrupts.html#ga09776ba2aa2cad7b71ab014b8d33f5eb">CY_HPPASS_INTR_AC_INT</a></div><div class="ttdeci">#define CY_HPPASS_INTR_AC_INT</div><div class="ttdoc">Autonomous Controller interrupt mask.</div><div class="ttdef"><b>Definition:</b> cy_hppass.h:292</div></div>
-<div class="ttc" id="agroup__group__hppass__rt__functions_html_ga224aab393eb9b8fa9cbf40249b7a4d9c"><div class="ttname"><a href="group__group__hppass__rt__functions.html#ga224aab393eb9b8fa9cbf40249b7a4d9c">Cy_HPPASS_GetInterruptStatusMasked</a></div><div class="ttdeci">__STATIC_INLINE uint32_t Cy_HPPASS_GetInterruptStatusMasked(void)</div><div class="ttdoc">Returns the result of the bitwise AND operation between the corresponding interrupt request and mask ...</div><div class="ttdef"><b>Definition:</b> cy_hppass.h:858</div></div>
-<div class="ttc" id="agroup__group__hppass__rt__functions_html_ga8e640f7c9f0c7e3622b27e256e1197c5"><div class="ttname"><a href="group__group__hppass__rt__functions.html#ga8e640f7c9f0c7e3622b27e256e1197c5">Cy_HPPASS_ClearInterrupt</a></div><div class="ttdeci">__STATIC_INLINE void Cy_HPPASS_ClearInterrupt(uint32_t interrupt)</div><div class="ttdoc">Clears the interrupt for High Performance Programmable Analog Sub-System.</div><div class="ttdef"><b>Definition:</b> cy_hppass.h:765</div></div>
+<div class="ttc" id="agroup__group__hppass__interrupts_html_ga09776ba2aa2cad7b71ab014b8d33f5eb"><div class="ttname"><a href="group__group__hppass__interrupts.html#ga09776ba2aa2cad7b71ab014b8d33f5eb">CY_HPPASS_INTR_AC_INT</a></div><div class="ttdeci">#define CY_HPPASS_INTR_AC_INT</div><div class="ttdoc">Autonomous Controller interrupt mask.</div><div class="ttdef"><b>Definition:</b> cy_hppass.h:296</div></div>
+<div class="ttc" id="agroup__group__hppass__rt__functions_html_ga224aab393eb9b8fa9cbf40249b7a4d9c"><div class="ttname"><a href="group__group__hppass__rt__functions.html#ga224aab393eb9b8fa9cbf40249b7a4d9c">Cy_HPPASS_GetInterruptStatusMasked</a></div><div class="ttdeci">__STATIC_INLINE uint32_t Cy_HPPASS_GetInterruptStatusMasked(void)</div><div class="ttdoc">Returns the result of the bitwise AND operation between the corresponding interrupt request and mask ...</div><div class="ttdef"><b>Definition:</b> cy_hppass.h:862</div></div>
+<div class="ttc" id="agroup__group__hppass__rt__functions_html_ga8e640f7c9f0c7e3622b27e256e1197c5"><div class="ttname"><a href="group__group__hppass__rt__functions.html#ga8e640f7c9f0c7e3622b27e256e1197c5">Cy_HPPASS_ClearInterrupt</a></div><div class="ttdeci">__STATIC_INLINE void Cy_HPPASS_ClearInterrupt(uint32_t interrupt)</div><div class="ttdoc">Clears the interrupt for High Performance Programmable Analog Sub-System.</div><div class="ttdef"><b>Definition:</b> cy_hppass.h:769</div></div>
 </div><!-- fragment --> </dd></dl>
 
 </div>
@@ -246,7 +252,7 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section user"><dt>Function Usage</dt><dd><div class="fragment"><div class="line">    <span class="comment">/* Scenario: AC interrupt needs to be initiated be FW request */</span></div>
 <div class="line">    <a class="code hl_function" href="group__group__hppass__rt__functions.html#ga98877ae8b15b10c0f455b20f953d7c88">Cy_HPPASS_SetInterrupt</a>(<a class="code hl_define" href="group__group__hppass__interrupts.html#ga09776ba2aa2cad7b71ab014b8d33f5eb">CY_HPPASS_INTR_AC_INT</a>);</div>
-<div class="ttc" id="agroup__group__hppass__rt__functions_html_ga98877ae8b15b10c0f455b20f953d7c88"><div class="ttname"><a href="group__group__hppass__rt__functions.html#ga98877ae8b15b10c0f455b20f953d7c88">Cy_HPPASS_SetInterrupt</a></div><div class="ttdeci">__STATIC_INLINE void Cy_HPPASS_SetInterrupt(uint32_t interrupt)</div><div class="ttdoc">Sets a software interrupt request for the High Performance Programmable Analog Sub-System.</div><div class="ttdef"><b>Definition:</b> cy_hppass.h:792</div></div>
+<div class="ttc" id="agroup__group__hppass__rt__functions_html_ga98877ae8b15b10c0f455b20f953d7c88"><div class="ttname"><a href="group__group__hppass__rt__functions.html#ga98877ae8b15b10c0f455b20f953d7c88">Cy_HPPASS_SetInterrupt</a></div><div class="ttdeci">__STATIC_INLINE void Cy_HPPASS_SetInterrupt(uint32_t interrupt)</div><div class="ttdoc">Sets a software interrupt request for the High Performance Programmable Analog Sub-System.</div><div class="ttdef"><b>Definition:</b> cy_hppass.h:796</div></div>
 </div><!-- fragment --> </dd></dl>
 
 </div>
@@ -276,7 +282,7 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section user"><dt>Function Usage</dt><dd><div class="fragment"><div class="line">    <span class="comment">/* Scenario: The AC interrupt needs to be allowed */</span></div>
 <div class="line">    <a class="code hl_function" href="group__group__hppass__rt__functions.html#ga50d87d33bc8a8336ceabd70566fd42cd">Cy_HPPASS_SetInterruptMask</a>(<a class="code hl_define" href="group__group__hppass__interrupts.html#ga09776ba2aa2cad7b71ab014b8d33f5eb">CY_HPPASS_INTR_AC_INT</a>);</div>
-<div class="ttc" id="agroup__group__hppass__rt__functions_html_ga50d87d33bc8a8336ceabd70566fd42cd"><div class="ttname"><a href="group__group__hppass__rt__functions.html#ga50d87d33bc8a8336ceabd70566fd42cd">Cy_HPPASS_SetInterruptMask</a></div><div class="ttdeci">__STATIC_INLINE void Cy_HPPASS_SetInterruptMask(uint32_t interrupt)</div><div class="ttdoc">Configures which bits of the interrupt request register will trigger an interrupt event in the High P...</div><div class="ttdef"><b>Definition:</b> cy_hppass.h:815</div></div>
+<div class="ttc" id="agroup__group__hppass__rt__functions_html_ga50d87d33bc8a8336ceabd70566fd42cd"><div class="ttname"><a href="group__group__hppass__rt__functions.html#ga50d87d33bc8a8336ceabd70566fd42cd">Cy_HPPASS_SetInterruptMask</a></div><div class="ttdeci">__STATIC_INLINE void Cy_HPPASS_SetInterruptMask(uint32_t interrupt)</div><div class="ttdoc">Configures which bits of the interrupt request register will trigger an interrupt event in the High P...</div><div class="ttdef"><b>Definition:</b> cy_hppass.h:819</div></div>
 </div><!-- fragment --> </dd></dl>
 
 </div>
@@ -303,7 +309,7 @@ Functions</h2></td></tr>
 <dl class="section user"><dt>Function Usage</dt><dd><div class="fragment"><div class="line">    <span class="comment">/* Scenario: Masked interrupts needs to be verified */</span></div>
 <div class="line">    uint32_t intMsk = <a class="code hl_function" href="group__group__hppass__rt__functions.html#ga5c63422b1d7cdd30e071e545251a6ee9">Cy_HPPASS_GetInterruptMask</a>();</div>
 <div class="line">    <span class="comment">/* Verify intMsk */</span></div>
-<div class="ttc" id="agroup__group__hppass__rt__functions_html_ga5c63422b1d7cdd30e071e545251a6ee9"><div class="ttname"><a href="group__group__hppass__rt__functions.html#ga5c63422b1d7cdd30e071e545251a6ee9">Cy_HPPASS_GetInterruptMask</a></div><div class="ttdeci">__STATIC_INLINE uint32_t Cy_HPPASS_GetInterruptMask(void)</div><div class="ttdoc">Returns the interrupt mask.</div><div class="ttdef"><b>Definition:</b> cy_hppass.h:837</div></div>
+<div class="ttc" id="agroup__group__hppass__rt__functions_html_ga5c63422b1d7cdd30e071e545251a6ee9"><div class="ttname"><a href="group__group__hppass__rt__functions.html#ga5c63422b1d7cdd30e071e545251a6ee9">Cy_HPPASS_GetInterruptMask</a></div><div class="ttdeci">__STATIC_INLINE uint32_t Cy_HPPASS_GetInterruptMask(void)</div><div class="ttdoc">Returns the interrupt mask.</div><div class="ttdef"><b>Definition:</b> cy_hppass.h:841</div></div>
 </div><!-- fragment --> </dd></dl>
 
 </div>
@@ -426,8 +432,8 @@ Functions</h2></td></tr>
 <div class="line">        <span class="comment">/* Process the error */</span></div>
 <div class="line">        printf(<span class="stringliteral">&quot;Cy_HPPASS_SetFwTrigger returns error\r\n&quot;</span>);</div>
 <div class="line">    }</div>
-<div class="ttc" id="agroup__group__hppass__rt__functions_html_gabfac01a961a29252f41413e112555291"><div class="ttname"><a href="group__group__hppass__rt__functions.html#gabfac01a961a29252f41413e112555291">Cy_HPPASS_SetFwTrigger</a></div><div class="ttdeci">cy_en_hppass_status_t Cy_HPPASS_SetFwTrigger(uint16_t mask)</div><div class="ttdoc">Generates FW trigger, Pulse or Level, depends on configuration in Cy_HPPASS_TriggerInConfig().</div><div class="ttdef"><b>Definition:</b> cy_hppass.c:324</div></div>
-<div class="ttc" id="agroup__group__hppass__triggers__masks_html_gacffb19be53f1e17596d28406061d88f8"><div class="ttname"><a href="group__group__hppass__triggers__masks.html#gacffb19be53f1e17596d28406061d88f8">CY_HPPASS_TRIG_0_MSK</a></div><div class="ttdeci">#define CY_HPPASS_TRIG_0_MSK</div><div class="ttdoc">Trigger #0 mask.</div><div class="ttdef"><b>Definition:</b> cy_hppass.h:249</div></div>
+<div class="ttc" id="agroup__group__hppass__rt__functions_html_gabfac01a961a29252f41413e112555291"><div class="ttname"><a href="group__group__hppass__rt__functions.html#gabfac01a961a29252f41413e112555291">Cy_HPPASS_SetFwTrigger</a></div><div class="ttdeci">cy_en_hppass_status_t Cy_HPPASS_SetFwTrigger(uint16_t mask)</div><div class="ttdoc">Generates FW trigger, Pulse or Level, depends on configuration in Cy_HPPASS_TriggerInConfig().</div><div class="ttdef"><b>Definition:</b> cy_hppass.c:347</div></div>
+<div class="ttc" id="agroup__group__hppass__triggers__masks_html_gacffb19be53f1e17596d28406061d88f8"><div class="ttname"><a href="group__group__hppass__triggers__masks.html#gacffb19be53f1e17596d28406061d88f8">CY_HPPASS_TRIG_0_MSK</a></div><div class="ttdeci">#define CY_HPPASS_TRIG_0_MSK</div><div class="ttdoc">Trigger #0 mask.</div><div class="ttdef"><b>Definition:</b> cy_hppass.h:253</div></div>
 </div><!-- fragment --> </dd></dl>
 
 </div>
@@ -485,7 +491,7 @@ Functions</h2></td></tr>
 <dl class="section user"><dt>Function Usage</dt><dd><div class="fragment"><div class="line">    <span class="comment">/* Scenario: FW Trigger#0 needs to be cleared */</span></div>
 <div class="line">    status = <a class="code hl_function" href="group__group__hppass__rt__functions.html#gad65ca06ef1f26fd4ba53568adc7df5e4">Cy_HPPASS_ClearFwTrigger</a>(<a class="code hl_define" href="group__group__hppass__triggers__masks.html#gacffb19be53f1e17596d28406061d88f8">CY_HPPASS_TRIG_0_MSK</a>);</div>
 <div class="line">    <span class="comment">/* Process returned status */</span></div>
-<div class="ttc" id="agroup__group__hppass__rt__functions_html_gad65ca06ef1f26fd4ba53568adc7df5e4"><div class="ttname"><a href="group__group__hppass__rt__functions.html#gad65ca06ef1f26fd4ba53568adc7df5e4">Cy_HPPASS_ClearFwTrigger</a></div><div class="ttdeci">cy_en_hppass_status_t Cy_HPPASS_ClearFwTrigger(uint16_t mask)</div><div class="ttdoc">Clears the firmware trigger.</div><div class="ttdef"><b>Definition:</b> cy_hppass.c:387</div></div>
+<div class="ttc" id="agroup__group__hppass__rt__functions_html_gad65ca06ef1f26fd4ba53568adc7df5e4"><div class="ttname"><a href="group__group__hppass__rt__functions.html#gad65ca06ef1f26fd4ba53568adc7df5e4">Cy_HPPASS_ClearFwTrigger</a></div><div class="ttdeci">cy_en_hppass_status_t Cy_HPPASS_ClearFwTrigger(uint16_t mask)</div><div class="ttdoc">Clears the firmware trigger.</div><div class="ttdef"><b>Definition:</b> cy_hppass.c:410</div></div>
 </div><!-- fragment --> </dd></dl>
 
 </div>
@@ -513,7 +519,7 @@ Functions</h2></td></tr>
 <div class="line">    {</div>
 <div class="line">        <span class="comment">/* Process low VDDA case */</span></div>
 <div class="line">    }</div>
-<div class="ttc" id="agroup__group__hppass__rt__functions_html_gadee295fbbe275e9e23fa66d90e7250e4"><div class="ttname"><a href="group__group__hppass__rt__functions.html#gadee295fbbe275e9e23fa66d90e7250e4">Cy_HPPASS_IsVddaOk</a></div><div class="ttdeci">__STATIC_INLINE bool Cy_HPPASS_IsVddaOk(void)</div><div class="ttdoc">Returns the VDDA voltage status.</div><div class="ttdef"><b>Definition:</b> cy_hppass.h:992</div></div>
+<div class="ttc" id="agroup__group__hppass__rt__functions_html_gadee295fbbe275e9e23fa66d90e7250e4"><div class="ttname"><a href="group__group__hppass__rt__functions.html#gadee295fbbe275e9e23fa66d90e7250e4">Cy_HPPASS_IsVddaOk</a></div><div class="ttdeci">__STATIC_INLINE bool Cy_HPPASS_IsVddaOk(void)</div><div class="ttdoc">Returns the VDDA voltage status.</div><div class="ttdef"><b>Definition:</b> cy_hppass.h:996</div></div>
 </div><!-- fragment --> </dd></dl>
 
 </div>
@@ -574,7 +580,50 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Returns the current value of the HPPASS GPIO isolation control register. </p>
+<dl class="section note"><dt>Note</dt><dd>MCPASS v4 splits the isolation control into two registers. Use <a class="el" href="group__group__hppass__rt__functions.html#ga64547fe2cf7fd0f7ae780ccbc3844bc9">Cy_HPPASS_GetGpioIsolationOn</a> and <a class="el" href="group__group__hppass__rt__functions.html#gaac7de921ac18063388e888d529be9086">Cy_HPPASS_GetGpioIsolationOff</a> instead - they are available for all IP versions.</dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>The GPIO_ISO_CTRL register value. Use HPPASS_INFRA_GPIO_ISO_CTRL_GPIO_FORCE_ISOLATION_ON_Msk and HPPASS_INFRA_GPIO_ISO_CTRL_GPIO_FORCE_ISOLATION_OFF_Msk to extract individual fields. </dd></dl>
+
+</div>
+</div>
+<a id="ga64547fe2cf7fd0f7ae780ccbc3844bc9" name="ga64547fe2cf7fd0f7ae780ccbc3844bc9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga64547fe2cf7fd0f7ae780ccbc3844bc9">&#9670;&#160;</a></span>Cy_HPPASS_GetGpioIsolationOn()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">__STATIC_INLINE uint32_t Cy_HPPASS_GetGpioIsolationOn </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the "force isolation ON" mask of the HPPASS GPIO isolation control. </p>
+<p>Bit = 1: the corresponding output is forced connected to its input. </p>
+
+</div>
+</div>
+<a id="gaac7de921ac18063388e888d529be9086" name="gaac7de921ac18063388e888d529be9086"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaac7de921ac18063388e888d529be9086">&#9670;&#160;</a></span>Cy_HPPASS_GetGpioIsolationOff()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">__STATIC_INLINE uint32_t Cy_HPPASS_GetGpioIsolationOff </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the "force isolation OFF" mask of the HPPASS GPIO isolation control. </p>
+<p>Bit = 1: the corresponding output is forced disconnected from its input. </p>
 
 </div>
 </div>

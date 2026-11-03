@@ -291,6 +291,24 @@ xferPending</td>
 <td class="fielddoc">
 The transfer operation is pending - the stop condition will not be generated. <p>A new transfer starts from start condition and ends with or without stop condition. The stop condition releases I2C bus from master control. When stop is not generated master keeps bus control (transfer is pending) and can issue the next transfer using restart condition instead of start. The I2C driver automatically generates start or restart condition depends on current state. Note if master lost arbitration during transfer it stops control the bus and does not send/receive data or generate stop condition - the transfer ends. </p>
 </td></tr>
+<tr><td class="fieldtype">
+<a id="a3a705c4aec5f37fe749114c1ab06425a" name="a3a705c4aec5f37fe749114c1ab06425a"></a>bool</td>
+<td class="fieldname">
+continueXfer</td>
+<td class="fielddoc">
+When true, append this buffer to the transaction already in progress without emitting a repeated START or re-sending the slave address. <p>Only valid when the bus is held from a previous call with <a class="el" href="group__group__scb__i2c__data__structures.html#a2e158df2a2854d193d589021c2128aa4">cy_stc_scb_i2c_master_xfer_config_t::xferPending</a> set to true; ignored when the bus is idle.</p>
+<dl class="section note"><dt>Note</dt><dd>The two flags xferPending and continueXfer are independent:<ul>
+<li>xferPending controls the <b>end</b> of this call (true = keep the bus held; false = emit STOP).</li>
+<li>continueXfer controls the <b>start</b> of this call (true = append, no START or address; false = emit START/RESTART + address).</li>
+</ul>
+</dd></dl>
+<p>To send a run of N buffers as one addressed transaction:</p><ol type="1">
+<li>First buffer: xferPending = true, continueXfer = false (opens the session).</li>
+<li>Middle buffers (0 or more): xferPending = true, continueXfer = true (append and keep holding the bus).</li>
+<li>Last buffer: xferPending = false, continueXfer = true (append and STOP).</li>
+</ol>
+<p>The same pattern works for <a class="el" href="group__group__scb__i2c__master__high__level__functions.html#ga83185adeefa83640ac09852c9d6cf426">Cy_SCB_I2C_MasterRead</a> when every buffer in the run is a read. </p>
+</td></tr>
 </table>
 
 </div>

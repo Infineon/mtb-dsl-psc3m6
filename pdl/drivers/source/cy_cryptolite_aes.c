@@ -1388,8 +1388,7 @@ cy_en_cryptolite_status_t Cy_Cryptolite_Aes_Ctr(CRYPTOLITE_Type *base,
 
     Cy_Cryptolite_Vu_memcpy(blockCounter, ivPtr, CY_CRYPTOLITE_AES_BLOCK_SIZE);
 
-    CY_MISRA_DEVIATE_LINE('MISRA C-2012 Rule 11.3','Intentional pointer type conversion');
-    counter = CY_SWAP_ENDIAN64(*(uint64_t*)(blockCounter + CY_CRYPTO_AES_CTR_CNT_POS));
+    counter = CY_SWAP_ENDIAN64(*(uint64_t*)(void*)(blockCounter + CY_CRYPTO_AES_CTR_CNT_POS));
 
     cnt = (uint32_t)(srcSize / CY_CRYPTOLITE_AES_BLOCK_SIZE);
 
@@ -1404,8 +1403,7 @@ cy_en_cryptolite_status_t Cy_Cryptolite_Aes_Ctr(CRYPTOLITE_Type *base,
         }
         /* Increment the block counter, at least 64Bits (from 128) is the counter part */
         counter++;
-        CY_MISRA_DEVIATE_LINE('MISRA C-2012 Rule 11.3','Intentional pointer type conversion');
-        *(uint64_t*)(blockCounter + CY_CRYPTO_AES_CTR_CNT_POS) = CY_SWAP_ENDIAN64(counter);
+        *(uint64_t*)(void*)(blockCounter + CY_CRYPTO_AES_CTR_CNT_POS) = CY_SWAP_ENDIAN64(counter);
 
         // Cy_Cryptolite_Aes_Xor(base, aesState, dstBuff, srcBuff, streamBuff);
         dstBuff[0] = srcBuff[0] ^ streamBuff[0];
@@ -1558,8 +1556,7 @@ cy_en_cryptolite_status_t Cy_Cryptolite_Aes_Ctr_Update(CRYPTOLITE_Type *base,
 
     Cy_Cryptolite_Vu_memcpy(blockCounter, aesState->buffers->iv, CY_CRYPTOLITE_AES_BLOCK_SIZE);
 
-    CY_MISRA_DEVIATE_LINE('MISRA C-2012 Rule 11.3','Intentional pointer type conversion');
-    counter = CY_SWAP_ENDIAN64(*(uint64_t*)(blockCounter + CY_CRYPTO_AES_CTR_CNT_POS));
+    counter = CY_SWAP_ENDIAN64(*(uint64_t*)(void*)(blockCounter + CY_CRYPTO_AES_CTR_CNT_POS));
 
     while(srcSize>0u)
     {
@@ -1575,8 +1572,7 @@ cy_en_cryptolite_status_t Cy_Cryptolite_Aes_Ctr_Update(CRYPTOLITE_Type *base,
             Cy_Cryptolite_Vu_memcpy(aesState->buffers->iv, blockCounter, CY_CRYPTOLITE_AES_BLOCK_SIZE);
 
             counter++;
-            CY_MISRA_DEVIATE_LINE('MISRA C-2012 Rule 11.3','Intentional pointer type conversion');
-            *(uint64_t*)(blockCounter + CY_CRYPTO_AES_CTR_CNT_POS) = CY_SWAP_ENDIAN64(counter);
+            *(uint64_t*)(void*)(blockCounter + CY_CRYPTO_AES_CTR_CNT_POS) = CY_SWAP_ENDIAN64(counter);
         }
 
         if(aesState->unProcessedBytes == 0u && cnt>0u)
@@ -1714,8 +1710,7 @@ cy_en_cryptolite_status_t Cy_Cryptolite_Aes_Ctr_Zeropad(CRYPTOLITE_Type *base,
 
     Cy_Cryptolite_Vu_memcpy(blockCounter, ivPtr, CY_CRYPTOLITE_AES_BLOCK_SIZE);
 
-    CY_MISRA_DEVIATE_LINE('MISRA C-2012 Rule 11.3','Intentional pointer type conversion');
-    counter = CY_SWAP_ENDIAN64(*(uint64_t*)(blockCounter + CY_CRYPTO_AES_CTR_CNT_POS));
+    counter = CY_SWAP_ENDIAN64(*(uint64_t*)(void*)(blockCounter + CY_CRYPTO_AES_CTR_CNT_POS));
 
     cnt = (uint32_t)(srcSize / CY_CRYPTOLITE_AES_BLOCK_SIZE);
 
@@ -1730,8 +1725,7 @@ cy_en_cryptolite_status_t Cy_Cryptolite_Aes_Ctr_Zeropad(CRYPTOLITE_Type *base,
         }
         /* Increment the block counter, at least 64Bits (from 128) is the counter part */
         counter++;
-        CY_MISRA_DEVIATE_LINE('MISRA C-2012 Rule 11.3','Intentional pointer type conversion');
-        *(uint64_t*)(blockCounter + CY_CRYPTO_AES_CTR_CNT_POS) = CY_SWAP_ENDIAN64(counter);
+        *(uint64_t*)(void*)(blockCounter + CY_CRYPTO_AES_CTR_CNT_POS) = CY_SWAP_ENDIAN64(counter);
 
         // Cy_Cryptolite_Aes_Xor(base, aesState, dstBuff, srcBuff, streamBuff);
         dstBuff[0] = srcBuff[0] ^ streamBuff[0];
@@ -1760,8 +1754,7 @@ cy_en_cryptolite_status_t Cy_Cryptolite_Aes_Ctr_Zeropad(CRYPTOLITE_Type *base,
         {
             /* Increment the block counter, at least 64Bits (from 128) is the counter part */
             counter++;
-            CY_MISRA_DEVIATE_LINE('MISRA C-2012 Rule 11.3','Intentional pointer type conversion');
-            *(uint64_t*)(blockCounter + CY_CRYPTO_AES_CTR_CNT_POS) = CY_SWAP_ENDIAN64(counter);
+            *(uint64_t*)(void*)(blockCounter + CY_CRYPTO_AES_CTR_CNT_POS) = CY_SWAP_ENDIAN64(counter);
 
             // Cy_Cryptolite_Aes_Xor(base, aesState, dstBuff, srcBuff, streamBuff);
             tempBuf1[0] = tempBuf[0] ^ streamBuff[0];

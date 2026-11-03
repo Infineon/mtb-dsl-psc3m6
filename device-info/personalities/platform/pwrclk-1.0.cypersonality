@@ -71,6 +71,6 @@
     <ConfigDefine name="CY_CFG_SYSCLK_CLKPWR_FREQ" value="`${frequency}`UL" public="false" include="true" />
     <ConfigDefine name="CY_CFG_SYSCLK_CLKPWR_DIVIDER" value="`${divider}`UL" public="false" include="true" />
     <ConfigDefine name="CY_CFG_SYSCLK_CLKPWR_SOURCE" value="CY_SYSCLK_CLKMF_IN_`${sourceClockApiName}`" public="true" include="`${&quot;mxs40ssrss&quot; eq getIpBlockName() ? &quot;true&quot; : &quot;false&quot;}`" />
-    <ConfigFunction signature="__STATIC_INLINE void Cy_SysClk_ClkPwrInit(void)" body="    Cy_SysClk_ClkPwrSetSource(CY_SYSCLK_CLKPWR_IN_`${sourceClockApiName}`);&#xA;    Cy_SysClk_ClkPwrSetDivider(CY_CFG_SYSCLK_CLKPWR_DIVIDER);" public="false" include="true" />
+    <ConfigFunction signature="__STATIC_INLINE void Cy_SysClk_ClkPwrInit(void)" body="    Cy_SysClk_ClkPwrSetSource(CY_SYSCLK_CLKPWR_IN_`${sourceClockApiName}`);&#xA;    Cy_SysClk_ClkPwrSetDivider(CY_CFG_SYSCLK_CLKPWR_DIVIDER);" public="false" include="true" guard="(!defined COMPONENT_PPCA_DEVICE)" />
   </ConfigFirmware>
 </Personality>

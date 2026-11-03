@@ -1,14 +1,15 @@
 var NAVTREEINDEX2 =
 {
 "group__group__cryptolite__enums.html#ggafaeb3f2fb88784222220aee907e36710a9e8b6a2c4dac574d415dc4ddcc8e705f":[2,1,3,6,0,0,7],
+"group__group__cryptolite__enums.html#ggafaeb3f2fb88784222220aee907e36710a9e8b6a2c4dac574d415dc4ddcc8e705f":[2,1,3,2,0,7],
 "group__group__cryptolite__enums.html#ggafaeb3f2fb88784222220aee907e36710aceb78f67658eebf844627e5619ba2501":[2,1,3,6,0,0,9],
 "group__group__cryptolite__enums.html#ggafaeb3f2fb88784222220aee907e36710aceb78f67658eebf844627e5619ba2501":[2,1,3,2,0,9],
-"group__group__cryptolite__enums.html#ggafaeb3f2fb88784222220aee907e36710adef1da88ebe0ff7163621748b9080173":[2,1,3,6,0,0,6],
 "group__group__cryptolite__enums.html#ggafaeb3f2fb88784222220aee907e36710adef1da88ebe0ff7163621748b9080173":[2,1,3,2,0,6],
-"group__group__cryptolite__enums.html#ggafaeb3f2fb88784222220aee907e36710aec18017f3ef19089a0d426167d601bb0":[2,1,3,6,0,0,8],
+"group__group__cryptolite__enums.html#ggafaeb3f2fb88784222220aee907e36710adef1da88ebe0ff7163621748b9080173":[2,1,3,6,0,0,6],
 "group__group__cryptolite__enums.html#ggafaeb3f2fb88784222220aee907e36710aec18017f3ef19089a0d426167d601bb0":[2,1,3,2,0,8],
-"group__group__cryptolite__enums.html#ggafc6e4a5cca26d2fe19ba6d8c3429a4dfa04bc6bd5f495b595bb00f920859abc8c":[2,1,3,2,2,0],
+"group__group__cryptolite__enums.html#ggafaeb3f2fb88784222220aee907e36710aec18017f3ef19089a0d426167d601bb0":[2,1,3,6,0,0,8],
 "group__group__cryptolite__enums.html#ggafc6e4a5cca26d2fe19ba6d8c3429a4dfa04bc6bd5f495b595bb00f920859abc8c":[2,1,3,6,0,2,0],
+"group__group__cryptolite__enums.html#ggafc6e4a5cca26d2fe19ba6d8c3429a4dfa04bc6bd5f495b595bb00f920859abc8c":[2,1,3,2,2,0],
 "group__group__cryptolite__enums.html#ggafc6e4a5cca26d2fe19ba6d8c3429a4dfa353581c237f64d4bdceb04a44b156cd0":[2,1,3,6,0,2,1],
 "group__group__cryptolite__enums.html#ggafc6e4a5cca26d2fe19ba6d8c3429a4dfa353581c237f64d4bdceb04a44b156cd0":[2,1,3,2,2,1],
 "group__group__cryptolite__lld__aes.html":[2,1,3,9],
@@ -248,6 +249,5 @@ var NAVTREEINDEX2 =
 "group__group__dma__descriptor__functions.html":[2,1,4,2,2],
 "group__group__dma__descriptor__functions.html#ga07b57a509693fc7c2b735b622001fe1c":[2,1,4,2,2,8],
 "group__group__dma__descriptor__functions.html#ga1d7072631b2789d69299e6850e81cf45":[2,1,4,2,2,18],
-"group__group__dma__descriptor__functions.html#ga1e14a99b6c0ac46adfa5009603bbf98f":[2,1,4,2,2,31],
-"group__group__dma__descriptor__functions.html#ga2aa0f2587104e40fa9f81f9c0cdd8ffe":[2,1,4,2,2,15]
+"group__group__dma__descriptor__functions.html#ga1e14a99b6c0ac46adfa5009603bbf98f":[2,1,4,2,2,31]
 };
