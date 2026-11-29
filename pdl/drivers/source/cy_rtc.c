@@ -31,8 +31,6 @@
 #include "cy_rtc.h"
 #include "cy_pdl_srf.h"
 
-CY_MISRA_DEVIATE_BLOCK_START('MISRA C-2012 Rule 2.2', 3, \
-'The unused code due to weak implementation can be overwritten further and then interrupt handler can call it.')
 #if defined(__cplusplus)
 extern "C" {
 #endif
@@ -2174,7 +2172,6 @@ static uint32_t RelativeToFixed(cy_stc_rtc_dst_format_t const *convertDst)
 }
 #endif
 
-CY_MISRA_BLOCK_END('MISRA C-2012 Rule 2.2')
 #endif /* CY_IP_MXS40SRSS_RTC, CY_IP_MXS28SRSS, CY_IP_MXS40SSRSS, CY_IP_MXS22SRSS */
 
 /* [] END OF FILE */

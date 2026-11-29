@@ -75,7 +75,7 @@ extern "C" {
 #define CY_I3C_CCC_DIRECT                0x80U
 
 /**Create Broadcast/Direct CCC Id */
-#define CY_I3C_CCC_ID(id, broadcast)    ((id) | ((broadcast) ? 0U : CY_I3C_CCC_DIRECT))
+#define CY_I3C_CCC_ID(id, broadcast)    ((id) | ((broadcast) ? (uint32_t)0U : (uint32_t)CY_I3C_CCC_DIRECT))
 
 /** Enable Target Events Command: valid in both broadcast and unicast modes */
 #define CY_I3C_CCC_ENEC(broadcast)            CY_I3C_CCC_ID(0x0U, broadcast)
@@ -84,7 +84,7 @@ extern "C" {
 #define CY_I3C_CCC_DISEC(broadcast)            CY_I3C_CCC_ID(0x1U, broadcast)
 
 /** Enter Activity State 0-3 Command: valid in both broadcast and unicast modes */
-#define CY_I3C_CCC_ENTAS(as, broadcast)        CY_I3C_CCC_ID(0x2U + (as), broadcast)
+#define CY_I3C_CCC_ENTAS(as, broadcast)        CY_I3C_CCC_ID((uint32_t)0x2U + (uint32_t)(as), broadcast)
 
 /** Reset Dynamic Address Assignment Command: valid in both broadcast and unicast modes */
 #define CY_I3C_CCC_RSTDAA(broadcast)        CY_I3C_CCC_ID(0x6U, broadcast)
@@ -105,7 +105,7 @@ extern "C" {
 #define CY_I3C_CCC_DEFTGTS            CY_I3C_CCC_ID(0x8U, true)
 
 /** Enter HDR Mode Command: Broadcast-only command */
-#define CY_I3C_CCC_ENTHDR(x)        CY_I3C_CCC_ID(0x20U + (x), true)
+#define CY_I3C_CCC_ENTHDR(x)        CY_I3C_CCC_ID((uint32_t)0x20U + (uint32_t)(x), true)
 
 /** Set all dynamic addresses as static addresses Command: Broadcast-only command*/
 #define CY_I3C_CCC_SETAASA            CY_I3C_CCC_ID(0x29U, true)

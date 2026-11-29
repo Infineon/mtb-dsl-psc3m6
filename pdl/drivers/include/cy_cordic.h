@@ -91,10 +91,6 @@
 extern "C" {
 #endif
 
-CY_MISRA_DEVIATE_BLOCK_START('MISRA C-2012 Rule 10.8', 8, \
-'Intentional typecast from uint32_t to int32_t.')
-CY_MISRA_DEVIATE_BLOCK_START('MISRA C-2012 Rule 10.1', 10, \
-'Intentional use of unsigned type with the operator >>.')
 
 /**
 * \addtogroup group_cordic_macros
@@ -1462,7 +1458,6 @@ __STATIC_INLINE void Cy_CORDIC_ParkTransformNB(MXCORDIC_Type *base, CY_CORDIC_Q3
 }
 
 
-CY_MISRA_DEVIATE_BLOCK_START('MISRA C-2012 Rule 10.3', 2, \'Intentional typecast from uint32_t to int32_t.')
 __STATIC_INLINE void Cy_CORDIC_GetParkResult(MXCORDIC_Type *base, cy_stc_cordic_parkTransform_result_t *ptr)
 {
     /* Input parameters verification */
@@ -1472,7 +1467,6 @@ __STATIC_INLINE void Cy_CORDIC_GetParkResult(MXCORDIC_Type *base, cy_stc_cordic_
     ptr->parkTransformIq = CY_CORDIC_MPS_CORRECTION_FACTOR * Cy_CORDIC_ArithShiftRight((int32_t)MXCORDIC_CORRX(base), MXCORDIC_CORRX_RESULT_Pos);
     ptr->parkTransformId = CY_CORDIC_MPS_CORRECTION_FACTOR * Cy_CORDIC_ArithShiftRight((int32_t)MXCORDIC_CORRY(base), MXCORDIC_CORRY_RESULT_Pos);
 }
-CY_MISRA_BLOCK_END('MISRA C-2012 Rule 10.3')
 
 
 __STATIC_INLINE void Cy_CORDIC_ClearZ(MXCORDIC_Type *base)
@@ -1647,8 +1641,6 @@ __STATIC_INLINE void Cy_CORDIC_RegisterCallback(MXCORDIC_Type *base, cy_cb_cordi
 }
 /** \} group_cordic_functions */
 
-CY_MISRA_BLOCK_END('MISRA C-2012 Rule 10.8')
-CY_MISRA_BLOCK_END('MISRA C-2012 Rule 10.1')
 
 #if defined(__cplusplus)
 }

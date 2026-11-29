@@ -938,6 +938,8 @@ typedef enum
     CY_SYSCLK_CLKPATH_IN_EXT,    /**< Select the EXT as the output of the path mux */
     CY_SYSCLK_CLKPATH_IN_ECO,    /**< Select the ECO as the output of the path mux */
     CY_SYSCLK_CLKPATH_IN_IMO,    /**< Select the IMO as the output of the path mux */
+    CY_SYSCLK_CLKPATH_IN_PLL8,   /**< Select the PLL8 as the output of the path mux (MXS22SRSS v2.2 and later) */
+    CY_SYSCLK_CLKPATH_IN_IFO,    /**< Select the IFO as the output of the path mux (MXS22SRSS v2.2 and later) */
     CY_SYSCLK_CLKPATH_IN_ALTHF   /**< Same as CY_SYSCLK_CLKPATH_IN_ALTHF0 */
     CY_SYSCLK_CLKPATH_IN_ALTHF0, /**< Select the ALTHF0 as the output of the path mux */
     CY_SYSCLK_CLKPATH_IN_ALTHF1, /**< Select the ALTHF1 as the output of the path mux */
@@ -1735,7 +1737,9 @@ bool Cy_SysClk_PllIsEnabled(uint32_t clkPath);
 * true = configured
 *
 *******************************************************************************/
+#if defined (CY_IP_MXS28SRSS) || defined (CY_IP_MXS40SSRSS) || (defined (CY_IP_MXS40SRSS) && (CY_IP_MXS40SRSS_VERSION >= 2)) || (defined (CY_IP_MXS22SRSS) && (CY_IP_MXS22SRSS_VERSION < 2))
 bool Cy_SysClk_PllIsConfigured(uint32_t clkPath);
+#endif
 
 
 /*******************************************************************************
@@ -2111,6 +2115,7 @@ void Cy_SysClk_IhoDisable(void);
 /** \} group_sysclk_iho_funcs */
 #endif /* defined (CY_IP_MXS40SSRSS) || defined (CY_IP_MXS28SRSS) || defined (CY_IP_MXS22SRSS) || defined (CY_DOXYGEN)*/
 
+
 /* ========================================================================== */
 /* ===========================    IMO SECTION    ============================ */
 /* ========================================================================== */
@@ -2400,7 +2405,7 @@ void Cy_SysClk_PiloTcscDisable(void);
 * \addtogroup group_sysclk_alt_hf_funcs
 * \{
 */
-#if (defined (CY_IP_MXS40SRSS) && (CY_IP_MXS40SRSS_VERSION < 2)) || defined (CY_IP_MXS40SSRSS) || defined (CY_IP_MXS22SRSS) || defined (CY_DOXYGEN)
+#if (defined (CY_IP_MXS40SRSS) && (CY_IP_MXS40SRSS_VERSION < 2)) || defined (CY_IP_MXS40SSRSS) || (defined (CY_IP_MXS22SRSS) && (CY_IP_MXS22SRSS_VERSION == 2)) || defined (CY_DOXYGEN)
 /*******************************************************************************
 * Function Name: Cy_SysClk_AltHfGetFrequency
 ****************************************************************************//**
@@ -2414,7 +2419,7 @@ void Cy_SysClk_PiloTcscDisable(void);
 uint32_t Cy_SysClk_AltHfGetFrequency(void);
 #endif
 
-#if defined (CY_IP_MXS40SSRSS) || defined (CY_IP_MXS22SRSS) || defined (CY_DOXYGEN)
+#if defined (CY_IP_MXS40SSRSS) || (defined (CY_IP_MXS22SRSS) && (CY_IP_MXS22SRSS_VERSION == 2)) || defined (CY_DOXYGEN)
 /*******************************************************************************
 * Function Name: Cy_SysClk_AltHfEnable
 ****************************************************************************//**
@@ -2441,7 +2446,7 @@ cy_en_sysclk_status_t Cy_SysClk_AltHfEnable(uint32_t timeoutus);
 *******************************************************************************/
 bool Cy_SysClk_IsAltHfEnabled(void);
 
-#endif /* defined (CY_IP_MXS40SSRSS) || defined (CY_IP_MXS22SRSS) */
+#endif /* defined (CY_IP_MXS40SSRSS) || (defined (CY_IP_MXS22SRSS) && (CY_IP_MXS22SRSS_VERSION == 2)) */
 
 /** \} group_sysclk_alt_hf_funcs */
 
@@ -2638,6 +2643,98 @@ uint32_t Cy_SysClk_ClkMeasurementCountersGetFreq(bool measuredClock, uint32_t re
 *
 *******************************************************************************/
 bool Cy_SysClk_ClkMeasurementCountersDone(void);
+
+
+#if defined (CY_IP_MXS40SSRSS) || defined (CY_IP_MXS40SRSS) || defined (CY_DOXYGEN)
+/*******************************************************************************
+* Function Name: Cy_SysClk_ClockStartMeasurement
+****************************************************************************//**
+*
+* \brief Starts a clock measurement for use with
+* \ref Cy_SysClk_ClockCompensate().
+*
+* The reference clock is connected to counter1 and the measured clock to
+* counter2. The reference clock frequency and counter1 initial count must be
+* known. The measurement is non-blocking; call
+* \ref Cy_SysClk_ClockCompensate() after the counters finish.
+*
+* \note The clock measurement counters support only clocks routed to their
+* measurement muxes. Both clocks must be enabled and running. Do not enter
+* Sleep or Deep Sleep while the measurement is in progress. Choose
+* referenceCount so the measured-clock counter does not overflow.
+*
+* \param referenceClock Clock source used as the measurement reference.
+* \param referenceFrequency Frequency of the reference clock in Hz.
+* \param referenceCount Initial value for counter1. The measurement window is
+* referenceCount / referenceFrequency seconds.
+* \param measuredClock Clock source whose frequency is measured.
+*
+* \return The status \ref cy_en_sysclk_status_t
+* - \ref CY_SYSCLK_SUCCESS - Measurement started.
+* - \ref CY_SYSCLK_BAD_PARAM - Invalid clock, zero reference frequency/count,
+* or the same clock was selected as both reference and measured clock.
+* - \ref CY_SYSCLK_INVALID_STATE - Another clock measurement is in progress.
+*
+* \funcusage
+* \snippet sysclk/snippet/main.c snippet_Cy_SysClk_ClockCompensate
+*
+*******************************************************************************/
+cy_en_sysclk_status_t Cy_SysClk_ClockStartMeasurement(cy_en_meas_clks_t referenceClock,
+                                                       uint32_t referenceFrequency,
+                                                       uint32_t referenceCount,
+                                                       cy_en_meas_clks_t measuredClock);
+
+
+/*******************************************************************************
+* Function Name: Cy_SysClk_ClockStopMeasurement
+****************************************************************************//**
+*
+* \brief Abandons a clock measurement started by
+* \ref Cy_SysClk_ClockStartMeasurement().
+*
+* Call this function if the measurement should be abandoned before
+* \ref Cy_SysClk_ClockCompensate() completes, for example before entering
+* Deep Sleep. It releases the clock-measurement Deep Sleep lock.
+*
+* \funcusage
+* \snippet sysclk/snippet/main.c snippet_Cy_SysClk_ClockCompensate
+*
+*******************************************************************************/
+void Cy_SysClk_ClockStopMeasurement(void);
+
+
+/*******************************************************************************
+* Function Name: Cy_SysClk_ClockCompensate
+****************************************************************************//**
+*
+* \brief Calculates clock cycles for a requested delay using a measured clock.
+*
+* Waits for the measurement started by
+* \ref Cy_SysClk_ClockStartMeasurement() to complete, calculates the measured
+* clock frequency, and converts the requested delay to a rounded cycle count.
+* The returned count can be used to configure a timer; this function does not
+* configure the timer.
+*
+* \param desiredDelayUs Required delay in microseconds. Must be nonzero.
+* \param compensatedCycles Pointer to receive the required number of measured
+* clock cycles. The value is valid only when the function returns
+* \ref CY_SYSCLK_SUCCESS.
+*
+* \return The status \ref cy_en_sysclk_status_t
+* - \ref CY_SYSCLK_SUCCESS - The compensated cycle count was returned.
+* - \ref CY_SYSCLK_BAD_PARAM - A parameter is invalid or the result does not
+* fit in a 32-bit cycle count.
+* - \ref CY_SYSCLK_INVALID_STATE - No generic clock measurement is active, or
+* the measurement result is invalid.
+* - \ref CY_SYSCLK_TIMEOUT - The measurement counters did not complete in the
+* expected time. Call \ref Cy_SysClk_ClockStopMeasurement() before retrying.
+*
+* \funcusage
+* \snippet sysclk/snippet/main.c snippet_Cy_SysClk_ClockCompensate
+*
+*******************************************************************************/
+cy_en_sysclk_status_t Cy_SysClk_ClockCompensate(uint32_t desiredDelayUs, uint32_t * compensatedCycles);
+#endif /* defined (CY_IP_MXS40SSRSS) || defined (CY_IP_MXS40SRSS) || defined (CY_DOXYGEN) */
 /** \} group_sysclk_calclk_funcs */
 
 
@@ -2904,7 +3001,7 @@ void Cy_SysClk_WcoDisable(void);
 void Cy_SysClk_WcoBypass(cy_en_wco_bypass_modes_t bypass);
 
 
-#if (defined (SRSS_WCO_PRESENT) && (SRSS_WCO_PRESENT > 0))
+#if (defined (CY_IP_MXS22SRSS) && (CY_IP_MXS22SRSS_VERSION == 2)) && (defined (SRSS_WCO_PRESENT) && (SRSS_WCO_PRESENT > 0))
 /*******************************************************************************
 * Function Name: Cy_SysClk_Wco_LpoMode_Enable
 ****************************************************************************//**
@@ -2930,7 +3027,7 @@ void Cy_SysClk_Wco_LpoMode_Enable(void);
 *
 *******************************************************************************/
 void Cy_SysClk_Wco_LpoMode_Disable(void);
-#endif /* (defined (SRSS_WCO_PRESENT) && (SRSS_WCO_PRESENT > 0)) */
+#endif /* (defined (CY_IP_MXS22SRSS) && (CY_IP_MXS22SRSS_VERSION == 2)) && (defined (SRSS_WCO_PRESENT) && (SRSS_WCO_PRESENT > 0)) */
 /** \} group_sysclk_wco_funcs */
 
 
@@ -3035,7 +3132,7 @@ void Cy_SysClk_MfoDisable(void);
 #endif
 /** \endcond */
 
-#if (defined (CY_IP_MXS40SSRSS) && (CY_MXS40SSRSS_VER_1_2 == 0UL)) || defined (CY_IP_MXS28SRSS) || (defined (CY_IP_MXS40SRSS) && (CY_IP_MXS40SRSS_VERSION < 2)) || defined (CY_IP_MXS22SRSS) || defined (CY_DOXYGEN)
+#if (defined (CY_IP_MXS40SSRSS) && (CY_MXS40SSRSS_VER_1_2 == 0UL)) || defined (CY_IP_MXS28SRSS) || (defined (CY_IP_MXS40SRSS) && (CY_IP_MXS40SRSS_VERSION < 2)) || (defined (CY_IP_MXS22SRSS) && (CY_IP_MXS22SRSS_VERSION == 2)) || defined (CY_DOXYGEN)
 /*******************************************************************************
 * Function Name: Cy_SysClk_ClkMfEnable
 ****************************************************************************//**
@@ -3126,7 +3223,7 @@ uint32_t Cy_SysClk_ClkMfGetDivider(void);
 *******************************************************************************/
 uint32_t Cy_SysClk_ClkMfGetFrequency(void);
 
-#endif /* (defined (CY_IP_MXS40SSRSS) && (CY_MXS40SSRSS_VER_1_2 == 0UL)) || defined (CY_IP_MXS28SRSS) || (defined (CY_IP_MXS40SRSS) && (CY_IP_MXS40SRSS_VERSION < 2)) || defined (CY_IP_MXS22SRSS) || defined (CY_DOXYGEN) */
+#endif /* (defined (CY_IP_MXS40SSRSS) && (CY_MXS40SSRSS_VER_1_2 == 0UL)) || defined (CY_IP_MXS28SRSS) || (defined (CY_IP_MXS40SRSS) && (CY_IP_MXS40SRSS_VERSION < 2)) || (defined (CY_IP_MXS22SRSS) && (CY_IP_MXS22SRSS_VERSION == 2)) || defined (CY_DOXYGEN) */
 
 /**
 * \addtogroup group_sysclk_mf_funcs
@@ -3338,7 +3435,9 @@ cy_en_sysclk_status_t Cy_SysClk_ClkHfEnable(uint32_t clkHf);
 * \snippet sysclk/snippet/main.c snippet_Cy_SysClk_ClkPathSetSource
 *
 *******************************************************************************/
+#if defined (CY_IP_MXS28SRSS) || defined (CY_IP_MXS40SSRSS) || (defined (CY_IP_MXS40SRSS) && (CY_IP_MXS40SRSS_VERSION >= 2)) || (defined (CY_IP_MXS22SRSS) && (CY_IP_MXS22SRSS_VERSION < 2))
 cy_en_sysclk_status_t Cy_SysClk_ClkHfEnable_Safe(uint32_t clkHf);
+#endif
 
 /*******************************************************************************
 * Function Name: Cy_SysClk_ClkHfIsEnabled

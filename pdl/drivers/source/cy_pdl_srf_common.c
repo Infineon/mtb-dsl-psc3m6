@@ -1,3 +1,6 @@
+/* POLARIS EXCLUSION GUARD — this driver references registers / typedefs not present on POLARIS.
+ * Compile to an empty translation unit until the driver is properly ported. */
+#if !defined(COMPONENT_POLARIS)
 /***************************************************************************//**
 * \file cy_pdl_srf_common.c
 * \version 1.000
@@ -104,3 +107,6 @@ cy_rslt_t _Cy_PDL_Invoke_SRF(cy_pdl_invoke_srf_args* args)
 }
 
 #endif /* !defined(COMPONENT_SECURE_DEVICE) && (CY_PDL_ENABLE_SECURE_AWARE)*/
+
+
+#endif /* !defined(COMPONENT_POLARIS) — POLARIS EXCLUSION GUARD */

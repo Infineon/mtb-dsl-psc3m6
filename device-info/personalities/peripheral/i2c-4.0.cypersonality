@@ -58,7 +58,7 @@
     </ParamChoice>
 
     <ParamBool id="Slave" name="Slave" group="Internal" default="`${ModeUser eq CY_SCB_I2C_SLAVE}`" visible="false" editable="false" desc="Enables Slave functionality." />
-    <ParamBool id="Master" name="Master" group="Internal" default="`${ModeUser eq CY_SCB_I2C_MASTER}`" visible="false" editable="false" desc="Enables Master functionality." />
+    <ParamBool id="Master" name="Master" group="Internal" default="`${ModeUser ne CY_SCB_I2C_SLAVE}`" visible="false" editable="false" desc="Enables Master functionality." />
     <ParamBool id="MasterSlave" name="Master-Slave" group="Internal" default="`${ModeUser eq CY_SCB_I2C_MASTER_SLAVE}`" visible="false" editable="false" desc="Enables Master-Slave functionality." />
 
     <ParamBool id="ManualDataRateCtrl" name="Manual Data Rate Control" group="General" default="false" visible="`${Master}`" editable="true" desc="This parameter enables the user to configure data rate related parameters for the master modes." />
@@ -347,7 +347,7 @@
     <DRC type="ERROR" paramId="clock_scb_en[0]" text="The desired data rate cannot be supported with the current Source Clock" condition="`${Master ? (!ManualDataRate &amp;&amp; (actualDataRate &gt; DataRate) &amp;&amp; !(isReqClkPossible) &amp;&amp; (hasVisibleOption(&quot;clock_scb_en[0]&quot;))) : false}`" />
 
     <!--High/Low phase oversampling factor DRCs-->
-    <DRC type="INFO" condition="`${((ModeUser ne CY_SCB_I2C_SLAVE) &amp;&amp; (&quot;mxscb&quot; eq getIpBlockName()) &amp;&amp; (ManualDigitalFilter eq true))}`" text="Note a possible shift of the actual data rate on the I2C bus. The high phase of the SCL will be extended by: an output wire delay from SCB to I/O pin, an I2C bus tR delay, and an input wire delay (filters and synchronization). This can be avoided by: decreasing the pull-up resistor or decreasing the bus capacitance to reduce tR; reducing the 'SCL High Phase (SCB Clocks)' value." />
+    <DRC type="INFO" condition="`${((ModeUser ne CY_SCB_I2C_SLAVE) &amp;&amp; (&quot;mxscb&quot; eq getIpBlockName()) &amp;&amp; (DigitalFilter eq true))}`" text="Note a possible shift of the actual data rate on the I2C bus. The high phase of the SCL will be extended by: an output wire delay from SCB to I/O pin, an I2C bus tR delay, and an input wire delay (filters and synchronization). This can be avoided by: decreasing the pull-up resistor or decreasing the bus capacitance to reduce tR; reducing the 'SCL High Phase (SCB Clocks)' value." />
     <!--SCL/SDA pin drive mode DRCs-->
     <DRC type="INFO" paramId="i2c_scl[0]" text="Please check the GPIO internal pull-up resistance in the device datasheet to ensure it complies with the I2C speed performance." condition="`${hasVisibleOption(&quot;i2c_scl[0]&quot;) &amp;&amp; (getExposedMember(getBlockFromSignal(&quot;i2c_scl[0]&quot;), &quot;driveMode&quot;) eq &quot;CY_GPIO_DM_PULLUP&quot;)}`" />
     <DRC type="INFO" paramId="i2c_scl[0]" text="The pin Drive Mode parameter does not match expected." condition="`${hasVisibleOption(&quot;i2c_scl[0]&quot;) &amp;&amp; (getExposedMember(getBlockFromSignal(&quot;i2c_scl[0]&quot;), &quot;driveMode&quot;) ne &quot;CY_GPIO_DM_OD_DRIVESLOW&quot;) &amp;&amp; (getExposedMember(getBlockFromSignal(&quot;i2c_scl[0]&quot;), &quot;driveMode&quot;) ne &quot;CY_GPIO_DM_PULLUP&quot;)}`" />

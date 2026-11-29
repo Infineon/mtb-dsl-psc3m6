@@ -649,7 +649,9 @@ void Cy_SysLib_FaultHandler(uint32_t const *faultStackAddr)
 #if ((defined (__FPU_PRESENT) && (__FPU_PRESENT == 1U)) && \
      (defined (__FPU_USED   ) && (__FPU_USED    == 1U)))
     /* Checks cumulative exception bits for floating-point exceptions */
-    if(0U != (__get_FPSCR() & (CY_FPSCR_IXC_Msk | CY_FPSCR_IDC_Msk)))
+    /* PROGTOOLS-8395: FPSCR is not accessible until the startup code enables CP10 (CPACR[21:20]) */
+    if ((0U != (SCB->CPACR & (3UL << 20U))) &&
+        (0U != (__get_FPSCR() & (CY_FPSCR_IXC_Msk | CY_FPSCR_IDC_Msk))))
     {
         cy_faultFrame.s0    = faultStackAddr[CY_S0_Pos];
         cy_faultFrame.s1    = faultStackAddr[CY_S1_Pos];

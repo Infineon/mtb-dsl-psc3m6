@@ -344,7 +344,6 @@ __STATIC_INLINE cy_en_trigmux_status_t Cy_TrigMux_SwTrigger(uint32_t trigLine, u
 }
 /** \} group_trigmux_functions */
 
-CY_MISRA_BLOCK_END('MISRA C-2012 Rule 14.3')
 
 #if defined(__cplusplus)
 }

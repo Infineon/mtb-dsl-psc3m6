@@ -32,8 +32,6 @@ extern "C" {
 #endif
 
 
-CY_MISRA_DEVIATE_BLOCK_START('MISRA C-2012 Rule 14.3', 75, \
-'Controlling expression are invariant.')
 
 /*******************************************************************************
 *                             Function Prototypes
@@ -1034,7 +1032,7 @@ bool Cy_I3C_isCCCCmdSupported(I3C_CORE_Type *base, uint8_t cccCmd)
     (void) base;
     bool ret = false;
 
-    switch(cccCmd)
+    switch((uint32_t)cccCmd)
         {
             case CY_I3C_CCC_ENEC(true):
             case CY_I3C_CCC_ENEC(false):
@@ -1117,7 +1115,7 @@ cy_en_i3c_status_t Cy_I3C_SendCCCCmd(I3C_CORE_Type *base, cy_stc_i3c_ccc_cmd_t *
     cy_en_i3c_status_t retStatus;
 
     context->controllerStatus = CY_I3C_CONTROLLER_BUSY;
-    switch(cccCmd->cmd)
+    switch((uint32_t)cccCmd->cmd)
     {
         case CY_I3C_CCC_ENEC(true):
         case CY_I3C_CCC_ENEC(false):
@@ -1308,7 +1306,7 @@ cy_en_i3c_status_t Cy_I3C_DisableDeviceIbi(I3C_CORE_Type *base, cy_stc_i3c_devic
 
     /* Sending ENEC command */
     i3cCccENEC.events = (uint8_t)(CY_I3C_CCC_EVENT_SIR | CY_I3C_CCC_EVENT_MR);
-    cmd.cmd = CY_I3C_CCC_DISEC(false);
+    cmd.cmd = (uint8_t)CY_I3C_CCC_DISEC(false);
     cmd.data = &payload;
     cmd.data->len = ((uint16_t)sizeof(i3cCccENEC));
     cmd.data->data = &(i3cCccENEC.events);
@@ -1374,7 +1372,7 @@ cy_en_i3c_status_t Cy_I3C_EnableDeviceIbi(I3C_CORE_Type *base, cy_stc_i3c_device
 
     /* Sending DISEC command */
     i3cCccENEC.events = (uint8_t)(CY_I3C_CCC_EVENT_SIR | CY_I3C_CCC_EVENT_MR);
-    cmd.cmd = CY_I3C_CCC_ENEC(false);
+    cmd.cmd = (uint8_t)CY_I3C_CCC_ENEC(false);
     cmd.data = &payload;
     cmd.data->len = ((uint16_t)sizeof(i3cCccENEC));
     cmd.data->data = &(i3cCccENEC.events);
@@ -2396,14 +2394,12 @@ cy_en_i3c_status_t Cy_I3C_ControllerStartEntDaa(I3C_CORE_Type *base, cy_stc_i3c_
     Cy_I3C_SetInterruptMask(base, 0UL);
     Cy_I3C_SetInterruptStatusMask(base, (CY_I3C_INTR_RESP_READY_STS | CY_I3C_INTR_TRANSFER_ERR_STS));
 
-    CY_MISRA_DEVIATE_BLOCK_START('MISRA C-2012 Rule 10.8', 1, 'Intentional typecast of CY_I3C_CCC_ENTDAA to uint32_t.')
     I3C_CORE_COMMAND_QUEUE_PORT(base) = I3C_CORE_COMMAND_QUEUE_PORT_CMD_ATTR_ADDR_ASSGN_CMD |
-                                        _VAL2FLD(I3C_CORE_COMMAND_QUEUE_PORT_ADDR_ASSGN_CMD_CMD, CY_I3C_CCC_ENTDAA) |
+                                        _VAL2FLD(I3C_CORE_COMMAND_QUEUE_PORT_ADDR_ASSGN_CMD_CMD, (uint32_t)CY_I3C_CCC_ENTDAA) |
                                         _VAL2FLD(I3C_CORE_COMMAND_QUEUE_PORT_ADDR_ASSGN_CMD_DEV_INDX, pos) |
                                         _VAL2FLD(I3C_CORE_COMMAND_QUEUE_PORT_ADDR_ASSGN_CMD_DEV_COUNT, i3cDevCount) |
                                         I3C_CORE_COMMAND_QUEUE_PORT_ADDR_ASSGN_CMD_ROC_Msk |
                                         I3C_CORE_COMMAND_QUEUE_PORT_ADDR_ASSGN_CMD_TOC_Msk;
-    CY_MISRA_BLOCK_END('MISRA C-2012 Rule 10.8')
 
     /* Handling the response */
     do
@@ -2462,7 +2458,7 @@ cy_en_i3c_status_t Cy_I3C_ControllerStartEntDaa(I3C_CORE_Type *base, cy_stc_i3c_
     {
         /* Send DEFTGTS and ENEC CCC commands */
         cccCmd.address = CY_I3C_BROADCAST_ADDR;
-        cccCmd.cmd = CY_I3C_CCC_DEFTGTS;
+        cccCmd.cmd = (uint8_t)CY_I3C_CCC_DEFTGTS;
         cccCmd.data = &payload;
         (void)deftgts_ccc(base, &cccCmd, context);
     }
@@ -2589,7 +2585,7 @@ cy_en_i3c_status_t Cy_I3C_SetAASA(I3C_CORE_Type *base, cy_stc_i3c_device_t *i3cD
 
     cy_stc_i3c_ccc_cmd_t cccCmd = {0};
     cy_stc_i3c_ccc_payload_t payload;
-    cccCmd.cmd = CY_I3C_CCC_SETAASA;
+    cccCmd.cmd = (uint8_t)CY_I3C_CCC_SETAASA;
     cccCmd.address = CY_I3C_BROADCAST_ADDR;
     cccCmd.data = &payload;
     cccCmd.data->len = 0;
@@ -4426,8 +4422,8 @@ static cy_en_i3c_addr_slot_status_t GetAaddrslotStatus(uint8_t address, cy_stc_i
     status = (i3cController->addrslotsStatusArray[bitPos / CY_I3C_BITS_PER_LONG]);
     status >>= bitPos % CY_I3C_BITS_PER_LONG;
 
-    CY_MISRA_DEVIATE_LINE('MISRA C-2012 Rule 10.8','Intentional typecast to cy_en_i3c_addr_slot_status_t enum.');
-    return (cy_en_i3c_addr_slot_status_t)(status & CY_I3C_ADDR_SLOT_STATUS_MASK);
+    uint32_t addrSlotStatus = status & CY_I3C_ADDR_SLOT_STATUS_MASK;
+    return (cy_en_i3c_addr_slot_status_t)addrSlotStatus;
 }
 
 /*******************************************************************************
@@ -4698,7 +4694,7 @@ static cy_en_i3c_status_t RetrieveI3CDeviceInfo(I3C_CORE_Type *base, cy_stc_i3c_
     {
         cy_stc_i3c_ccc_getbcr_t bcr = {0};
         cccCmd.data->data = &bcr;
-        cccCmd.cmd = CY_I3C_CCC_GETBCR;
+        cccCmd.cmd = (uint8_t)CY_I3C_CCC_GETBCR;
         retStatus = Cy_I3C_SendCCCCmd(base, &cccCmd, context);
         if(CY_I3C_SUCCESS != retStatus)
         {
@@ -4708,7 +4704,7 @@ static cy_en_i3c_status_t RetrieveI3CDeviceInfo(I3C_CORE_Type *base, cy_stc_i3c_
 
         cy_stc_i3c_ccc_getdcr_t dcr = {0};
         cccCmd.data->data = &dcr;
-        cccCmd.cmd = CY_I3C_CCC_GETDCR;
+        cccCmd.cmd = (uint8_t)CY_I3C_CCC_GETDCR;
         retStatus = Cy_I3C_SendCCCCmd(base, &cccCmd, context);
         if(CY_I3C_SUCCESS != retStatus)
         {
@@ -4718,7 +4714,7 @@ static cy_en_i3c_status_t RetrieveI3CDeviceInfo(I3C_CORE_Type *base, cy_stc_i3c_
 
         cy_stc_i3c_ccc_getpid_t pid = {0};
         cccCmd.data->data = &pid;
-        cccCmd.cmd = CY_I3C_CCC_GETPID;
+        cccCmd.cmd = (uint8_t)CY_I3C_CCC_GETPID;
         retStatus = Cy_I3C_SendCCCCmd(base, &cccCmd, context);
         if(CY_I3C_SUCCESS != retStatus)
         {
@@ -4741,7 +4737,7 @@ static cy_en_i3c_status_t RetrieveI3CDeviceInfo(I3C_CORE_Type *base, cy_stc_i3c_
     /* Get max read len */
     cy_stc_i3c_ccc_mrwl_t mrwl = {0};
     cccCmd.data->data = &mrwl;
-    cccCmd.cmd = CY_I3C_CCC_GETMRL;
+    cccCmd.cmd = (uint8_t)CY_I3C_CCC_GETMRL;
     retStatus = Cy_I3C_SendCCCCmd(base, &cccCmd, context);
     if(CY_I3C_SUCCESS != retStatus)
     {
@@ -4751,7 +4747,7 @@ static cy_en_i3c_status_t RetrieveI3CDeviceInfo(I3C_CORE_Type *base, cy_stc_i3c_
     i3cDevice->ibipayloadSize = mrwl.payloadSize;
 
     /* Get max write len */
-    cccCmd.cmd = CY_I3C_CCC_GETMWL;
+    cccCmd.cmd = (uint8_t)CY_I3C_CCC_GETMWL;
     retStatus = Cy_I3C_SendCCCCmd(base, &cccCmd, context);
     if(CY_I3C_SUCCESS != retStatus)
     {
@@ -4760,7 +4756,7 @@ static cy_en_i3c_status_t RetrieveI3CDeviceInfo(I3C_CORE_Type *base, cy_stc_i3c_
     i3cDevice->mwl = mrwl.len;
 
     /*Get Asynchronous timing mode 0 support*/
-    cccCmd.cmd = CY_I3C_CCC_GETXTIME;
+    cccCmd.cmd = (uint8_t)CY_I3C_CCC_GETXTIME;
     cy_stc_i3c_ccc_getxtime_t getxtime_data;
     cccCmd.data->data = &getxtime_data;
     retStatus = Cy_I3C_SendCCCCmd(base, &cccCmd, context);
@@ -4777,7 +4773,7 @@ static cy_en_i3c_status_t RetrieveI3CDeviceInfo(I3C_CORE_Type *base, cy_stc_i3c_
         cy_stc_i3c_ccc_getmxds_t mxds = {0};
         i3cDevice->speedLimit = true;
         cccCmd.data->data = &mxds;
-        cccCmd.cmd = CY_I3C_CCC_GETMXDS;
+        cccCmd.cmd = (uint8_t)CY_I3C_CCC_GETMXDS;
         retStatus = Cy_I3C_SendCCCCmd(base, &cccCmd, context);
         if(CY_I3C_SUCCESS != retStatus)
         {
@@ -4800,7 +4796,7 @@ static cy_en_i3c_status_t RetrieveI3CDeviceInfo(I3C_CORE_Type *base, cy_stc_i3c_
         cy_stc_i3c_ccc_gethdrcap_t hdrcap = {0};
         i3cDevice->hdrSupport = true;
         cccCmd.data->data = &hdrcap;
-        cccCmd.cmd = CY_I3C_CCC_GETHDRCAP;
+        cccCmd.cmd = (uint8_t)CY_I3C_CCC_GETHDRCAP;
         retStatus = Cy_I3C_SendCCCCmd(base, &cccCmd, context);
         if(CY_I3C_SUCCESS != retStatus)
         {
@@ -4809,7 +4805,7 @@ static cy_en_i3c_status_t RetrieveI3CDeviceInfo(I3C_CORE_Type *base, cy_stc_i3c_
         i3cDevice->HDRCap = hdrcap.modes;
 
         if((hdrcap.getcapByte2 & 0xC0U) != 0U){   //checking if target supports HDR flow control
-            cccCmd.cmd = CY_I3C_CCC_ENDXFER(false);
+            cccCmd.cmd = (uint8_t)CY_I3C_CCC_ENDXFER(false);
             cccCmd.dbp = true;
             cccCmd.db = 0xf7U;
             uint8_t data = 0xF0U;          //disable HDR flow control
@@ -7219,7 +7215,8 @@ static void TargetRespReadyStsHandle(I3C_CORE_Type *base, cy_stc_i3c_context_t *
         }
         bool isPECEnabled = context->PECEnabled;
         uint8_t addr = 0;
-        cy_en_i3c_devctrl_addrMsk_t addrMask = (cy_en_i3c_devctrl_addrMsk_t)(data[0]>>5);
+        uint32_t addrMaskValue = (uint32_t)data[0] >> 5U;
+        cy_en_i3c_devctrl_addrMsk_t addrMask = (cy_en_i3c_devctrl_addrMsk_t)addrMaskValue;
         (void)Cy_I3C_TargetGetDynamicAddress(base, &addr, context);
 
         /*Check if DEVCTRL is applicable for this target*/
@@ -7908,7 +7905,7 @@ static cy_en_i3c_status_t Cy_I3C_ConfigureVendorCCC(I3C_CORE_Type *base, cy_stc_
     }
 
     /*Configure Vendor specific CCCs*/
-    *CMD_REG = I3C_CORE_EXT_CMD_REG_0_TID_Msk | _VAL2FLD(I3C_CORE_EXT_CMD_REG_0_DL_LSB, cccCmd->data->len & 0x3U) | _VAL2FLD(I3C_CORE_EXT_CMD_REG_0_DEFINING_BYTE, cccCmd->db) | _VAL2FLD(I3C_CORE_EXT_CMD_REG_0_CCC_TYPE, cccCmd->cmd);
+    *CMD_REG = I3C_CORE_EXT_CMD_REG_0_TID_Msk | _VAL2FLD(I3C_CORE_EXT_CMD_REG_0_DL_LSB, cccCmd->data->len & 0x3UL) | _VAL2FLD(I3C_CORE_EXT_CMD_REG_0_DEFINING_BYTE, cccCmd->db) | _VAL2FLD(I3C_CORE_EXT_CMD_REG_0_CCC_TYPE, cccCmd->cmd);
 
     return retStatus;
 }
@@ -7983,7 +7980,6 @@ cy_en_i3c_status_t Cy_I3C_ConfigureVendorCCC1(I3C_CORE_Type *base, cy_stc_i3c_cc
     return retStatus;
 }
 #endif /* (defined (CY_IP_MXI3C_VERSION_MINOR) && (CY_IP_MXI3C_VERSION_MINOR == 1U)) || defined (CY_IP_MXS40SI3C) || (defined (CY_IP_MXI3C_VERSION) && (CY_IP_MXI3C_VERSION > 1U)) */
-CY_MISRA_BLOCK_END('MISRA C-2012 Rule 14.3')
 
 #if defined(__cplusplus)
     }

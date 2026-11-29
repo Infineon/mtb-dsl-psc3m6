@@ -1,3 +1,6 @@
+/* POLARIS EXCLUSION GUARD — this driver references registers / typedefs not present on POLARIS.
+ * Compile to an empty translation unit until the driver is properly ported. */
+#if !defined(COMPONENT_POLARIS)
 /***************************************************************************//**
 * \file  cy_mpc.c
 * \version 1.1
@@ -709,3 +712,6 @@ cy_en_mpc_status_t Cy_Mpc_GetBlockAttr(MPC_Type* base, const uint32_t addOffset,
 
 #endif
 /* [] END OF FILE */
+
+
+#endif /* !defined(COMPONENT_POLARIS) — POLARIS EXCLUSION GUARD */

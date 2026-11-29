@@ -108,6 +108,15 @@ Functions</h2></td></tr>
 <tr class="memitem:gaab1d99baa3555bcbbde18bc24822d4b0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__group__sysclk__calclk__funcs.html#gaab1d99baa3555bcbbde18bc24822d4b0">Cy_SysClk_ClkMeasurementCountersDone</a> (void)</td></tr>
 <tr class="memdesc:gaab1d99baa3555bcbbde18bc24822d4b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks if clock measurement counting is done, that is, counter1 has counted down to zero.  <br /></td></tr>
 <tr class="separator:gaab1d99baa3555bcbbde18bc24822d4b0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga02e32be7900e3a2d0f4a510f3c43a66a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__group__sysclk__returns.html#gad6699a184e2e3c01433251b0981558f3">cy_en_sysclk_status_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__group__sysclk__calclk__funcs.html#ga02e32be7900e3a2d0f4a510f3c43a66a">Cy_SysClk_ClockStartMeasurement</a> (cy_en_meas_clks_t referenceClock, uint32_t referenceFrequency, uint32_t referenceCount, cy_en_meas_clks_t measuredClock)</td></tr>
+<tr class="memdesc:ga02e32be7900e3a2d0f4a510f3c43a66a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts a clock measurement for use with <a class="el" href="group__group__sysclk__calclk__funcs.html#ga2908bb71a683710b7c3cc2ded5a6ec6d">Cy_SysClk_ClockCompensate()</a>.  <br /></td></tr>
+<tr class="separator:ga02e32be7900e3a2d0f4a510f3c43a66a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga8391a1e9a3074b361c4a0a68e52b5c5b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__group__sysclk__calclk__funcs.html#ga8391a1e9a3074b361c4a0a68e52b5c5b">Cy_SysClk_ClockStopMeasurement</a> (void)</td></tr>
+<tr class="memdesc:ga8391a1e9a3074b361c4a0a68e52b5c5b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Abandons a clock measurement started by <a class="el" href="group__group__sysclk__calclk__funcs.html#ga02e32be7900e3a2d0f4a510f3c43a66a">Cy_SysClk_ClockStartMeasurement()</a>.  <br /></td></tr>
+<tr class="separator:ga8391a1e9a3074b361c4a0a68e52b5c5b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga2908bb71a683710b7c3cc2ded5a6ec6d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__group__sysclk__returns.html#gad6699a184e2e3c01433251b0981558f3">cy_en_sysclk_status_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__group__sysclk__calclk__funcs.html#ga2908bb71a683710b7c3cc2ded5a6ec6d">Cy_SysClk_ClockCompensate</a> (uint32_t desiredDelayUs, uint32_t *compensatedCycles)</td></tr>
+<tr class="memdesc:ga2908bb71a683710b7c3cc2ded5a6ec6d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calculates clock cycles for a requested delay using a measured clock.  <br /></td></tr>
+<tr class="separator:ga2908bb71a683710b7c3cc2ded5a6ec6d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Function Documentation</h2>
 <a id="ga0a87e123411d5711344780ddfa492f37" name="ga0a87e123411d5711344780ddfa492f37"></a>
@@ -189,9 +198,9 @@ Do not enter a device low power mode (Sleep, Deep Sleep) while doing a measureme
 <div class="line">    {</div>
 <div class="line">        <span class="comment">/* Take appropriate action such as trimming the ILO or changing the LFCLK source */</span></div>
 <div class="line">    }</div>
-<div class="ttc" id="agroup__group__sysclk__calclk__funcs_html_ga0a87e123411d5711344780ddfa492f37"><div class="ttname"><a href="group__group__sysclk__calclk__funcs.html#ga0a87e123411d5711344780ddfa492f37">Cy_SysClk_StartClkMeasurementCounters</a></div><div class="ttdeci">cy_en_sysclk_status_t Cy_SysClk_StartClkMeasurementCounters(cy_en_meas_clks_t clock1, uint32_t count1, cy_en_meas_clks_t clock2)</div><div class="ttdoc">Assigns clocks to the clock measurement counters, and starts counting.</div><div class="ttdef"><b>Definition:</b> cy_sysclk_v2.c:8429</div></div>
-<div class="ttc" id="agroup__group__sysclk__calclk__funcs_html_ga979f2ef437908618291bf3a935488412"><div class="ttname"><a href="group__group__sysclk__calclk__funcs.html#ga979f2ef437908618291bf3a935488412">Cy_SysClk_ClkMeasurementCountersGetFreq</a></div><div class="ttdeci">uint32_t Cy_SysClk_ClkMeasurementCountersGetFreq(bool measuredClock, uint32_t refClkFreq)</div><div class="ttdoc">Calculates the frequency of the indicated measured clock (clock1 or clock2).</div><div class="ttdef"><b>Definition:</b> cy_sysclk_v2.c:8553</div></div>
-<div class="ttc" id="agroup__group__sysclk__calclk__funcs_html_gaab1d99baa3555bcbbde18bc24822d4b0"><div class="ttname"><a href="group__group__sysclk__calclk__funcs.html#gaab1d99baa3555bcbbde18bc24822d4b0">Cy_SysClk_ClkMeasurementCountersDone</a></div><div class="ttdeci">bool Cy_SysClk_ClkMeasurementCountersDone(void)</div><div class="ttdoc">Checks if clock measurement counting is done, that is, counter1 has counted down to zero.</div><div class="ttdef"><b>Definition:</b> cy_sysclk_v2.c:8422</div></div>
+<div class="ttc" id="agroup__group__sysclk__calclk__funcs_html_ga0a87e123411d5711344780ddfa492f37"><div class="ttname"><a href="group__group__sysclk__calclk__funcs.html#ga0a87e123411d5711344780ddfa492f37">Cy_SysClk_StartClkMeasurementCounters</a></div><div class="ttdeci">cy_en_sysclk_status_t Cy_SysClk_StartClkMeasurementCounters(cy_en_meas_clks_t clock1, uint32_t count1, cy_en_meas_clks_t clock2)</div><div class="ttdoc">Assigns clocks to the clock measurement counters, and starts counting.</div><div class="ttdef"><b>Definition:</b> cy_sysclk_v2.c:8428</div></div>
+<div class="ttc" id="agroup__group__sysclk__calclk__funcs_html_ga979f2ef437908618291bf3a935488412"><div class="ttname"><a href="group__group__sysclk__calclk__funcs.html#ga979f2ef437908618291bf3a935488412">Cy_SysClk_ClkMeasurementCountersGetFreq</a></div><div class="ttdeci">uint32_t Cy_SysClk_ClkMeasurementCountersGetFreq(bool measuredClock, uint32_t refClkFreq)</div><div class="ttdoc">Calculates the frequency of the indicated measured clock (clock1 or clock2).</div><div class="ttdef"><b>Definition:</b> cy_sysclk_v2.c:8552</div></div>
+<div class="ttc" id="agroup__group__sysclk__calclk__funcs_html_gaab1d99baa3555bcbbde18bc24822d4b0"><div class="ttname"><a href="group__group__sysclk__calclk__funcs.html#gaab1d99baa3555bcbbde18bc24822d4b0">Cy_SysClk_ClkMeasurementCountersDone</a></div><div class="ttdeci">bool Cy_SysClk_ClkMeasurementCountersDone(void)</div><div class="ttdoc">Checks if clock measurement counting is done, that is, counter1 has counted down to zero.</div><div class="ttdef"><b>Definition:</b> cy_sysclk_v2.c:8421</div></div>
 </div><!-- fragment --> </dd></dl>
 
 </div>
@@ -263,6 +272,202 @@ Do not enter a device low power mode (Sleep, Deep Sleep) while doing a measureme
 true = done <br  />
 false = not done</dd></dl>
 <dl class="section user"><dt>Function Usage</dt><dd>Refer to the <a class="el" href="group__group__sysclk__calclk__funcs.html#ga0a87e123411d5711344780ddfa492f37" title="Assigns clocks to the clock measurement counters, and starts counting.">Cy_SysClk_StartClkMeasurementCounters()</a> function usage. </dd></dl>
+
+</div>
+</div>
+<a id="ga02e32be7900e3a2d0f4a510f3c43a66a" name="ga02e32be7900e3a2d0f4a510f3c43a66a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga02e32be7900e3a2d0f4a510f3c43a66a">&#9670;&#160;</a></span>Cy_SysClk_ClockStartMeasurement()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group__group__sysclk__returns.html#gad6699a184e2e3c01433251b0981558f3">cy_en_sysclk_status_t</a> Cy_SysClk_ClockStartMeasurement </td>
+          <td>(</td>
+          <td class="paramtype">cy_en_meas_clks_t&#160;</td>
+          <td class="paramname"><em>referenceClock</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>referenceFrequency</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>referenceCount</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">cy_en_meas_clks_t&#160;</td>
+          <td class="paramname"><em>measuredClock</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Starts a clock measurement for use with <a class="el" href="group__group__sysclk__calclk__funcs.html#ga2908bb71a683710b7c3cc2ded5a6ec6d">Cy_SysClk_ClockCompensate()</a>. </p>
+<p>The reference clock is connected to counter1 and the measured clock to counter2. The reference clock frequency and counter1 initial count must be known. The measurement is non-blocking; call <a class="el" href="group__group__sysclk__calclk__funcs.html#ga2908bb71a683710b7c3cc2ded5a6ec6d">Cy_SysClk_ClockCompensate()</a> after the counters finish.</p>
+<dl class="section note"><dt>Note</dt><dd>The clock measurement counters support only clocks routed to their measurement muxes. Both clocks must be enabled and running. Do not enter Sleep or Deep Sleep while the measurement is in progress. Choose referenceCount so the measured-clock counter does not overflow.</dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">referenceClock</td><td>Clock source used as the measurement reference. </td></tr>
+    <tr><td class="paramname">referenceFrequency</td><td>Frequency of the reference clock in Hz. </td></tr>
+    <tr><td class="paramname">referenceCount</td><td>Initial value for counter1. The measurement window is referenceCount / referenceFrequency seconds. </td></tr>
+    <tr><td class="paramname">measuredClock</td><td>Clock source whose frequency is measured.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The status <a class="el" href="group__group__sysclk__returns.html#gad6699a184e2e3c01433251b0981558f3">cy_en_sysclk_status_t</a><ul>
+<li><a class="el" href="group__group__sysclk__returns.html#ggad6699a184e2e3c01433251b0981558f3a1563f761f963757b339ff05eb5a690ec">CY_SYSCLK_SUCCESS</a> - Measurement started.</li>
+<li><a class="el" href="group__group__sysclk__returns.html#ggad6699a184e2e3c01433251b0981558f3a2cdb3390464a5b757b57887899bd5946">CY_SYSCLK_BAD_PARAM</a> - Invalid clock, zero reference frequency/count, or the same clock was selected as both reference and measured clock.</li>
+<li><a class="el" href="group__group__sysclk__returns.html#ggad6699a184e2e3c01433251b0981558f3ac8d3c0b2eddff6ca1748b592a22e92cd">CY_SYSCLK_INVALID_STATE</a> - Another clock measurement is in progress.</li>
+</ul>
+</dd></dl>
+<dl class="section user"><dt>Function Usage</dt><dd><div class="fragment"><div class="line">    <span class="keyword">const</span> uint32_t referenceFrequency = 8000000UL;</div>
+<div class="line">    uint32_t compensatedCycles = 0UL;</div>
+<div class="line">    <a class="code hl_enumeration" href="group__group__sysclk__returns.html#gad6699a184e2e3c01433251b0981558f3">cy_en_sysclk_status_t</a> status = <a class="code hl_function" href="group__group__sysclk__calclk__funcs.html#ga02e32be7900e3a2d0f4a510f3c43a66a">Cy_SysClk_ClockStartMeasurement</a>(CY_SYSCLK_MEAS_CLK_IMO,</div>
+<div class="line">                                                                   referenceFrequency,</div>
+<div class="line">                                                                   referenceFrequency / 1000UL,</div>
+<div class="line">                                                                   CY_SYSCLK_MEAS_CLK_ILO);</div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordflow">if</span> (<a class="code hl_enumvalue" href="group__group__sysclk__returns.html#ggad6699a184e2e3c01433251b0981558f3a1563f761f963757b339ff05eb5a690ec">CY_SYSCLK_SUCCESS</a> == status)</div>
+<div class="line">    {</div>
+<div class="line">        status = <a class="code hl_function" href="group__group__sysclk__calclk__funcs.html#ga2908bb71a683710b7c3cc2ded5a6ec6d">Cy_SysClk_ClockCompensate</a>(1000UL, &amp;compensatedCycles);</div>
+<div class="line">        <span class="keywordflow">if</span> (<a class="code hl_enumvalue" href="group__group__sysclk__returns.html#ggad6699a184e2e3c01433251b0981558f3a1563f761f963757b339ff05eb5a690ec">CY_SYSCLK_SUCCESS</a> == status)</div>
+<div class="line">        {</div>
+<div class="line">            <span class="comment">/* Use compensatedCycles to configure a timer period. */</span></div>
+<div class="line">            (void)compensatedCycles;</div>
+<div class="line">        }</div>
+<div class="line">        <span class="keywordflow">else</span></div>
+<div class="line">        {</div>
+<div class="line">            <a class="code hl_function" href="group__group__sysclk__calclk__funcs.html#ga8391a1e9a3074b361c4a0a68e52b5c5b">Cy_SysClk_ClockStopMeasurement</a>();</div>
+<div class="line">        }</div>
+<div class="line">    }</div>
+<div class="line"> </div>
+<div class="ttc" id="agroup__group__sysclk__calclk__funcs_html_ga02e32be7900e3a2d0f4a510f3c43a66a"><div class="ttname"><a href="group__group__sysclk__calclk__funcs.html#ga02e32be7900e3a2d0f4a510f3c43a66a">Cy_SysClk_ClockStartMeasurement</a></div><div class="ttdeci">cy_en_sysclk_status_t Cy_SysClk_ClockStartMeasurement(cy_en_meas_clks_t referenceClock, uint32_t referenceFrequency, uint32_t referenceCount, cy_en_meas_clks_t measuredClock)</div><div class="ttdoc">Starts a clock measurement for use with Cy_SysClk_ClockCompensate().</div></div>
+<div class="ttc" id="agroup__group__sysclk__calclk__funcs_html_ga2908bb71a683710b7c3cc2ded5a6ec6d"><div class="ttname"><a href="group__group__sysclk__calclk__funcs.html#ga2908bb71a683710b7c3cc2ded5a6ec6d">Cy_SysClk_ClockCompensate</a></div><div class="ttdeci">cy_en_sysclk_status_t Cy_SysClk_ClockCompensate(uint32_t desiredDelayUs, uint32_t *compensatedCycles)</div><div class="ttdoc">Calculates clock cycles for a requested delay using a measured clock.</div></div>
+<div class="ttc" id="agroup__group__sysclk__calclk__funcs_html_ga8391a1e9a3074b361c4a0a68e52b5c5b"><div class="ttname"><a href="group__group__sysclk__calclk__funcs.html#ga8391a1e9a3074b361c4a0a68e52b5c5b">Cy_SysClk_ClockStopMeasurement</a></div><div class="ttdeci">void Cy_SysClk_ClockStopMeasurement(void)</div><div class="ttdoc">Abandons a clock measurement started by Cy_SysClk_ClockStartMeasurement().</div></div>
+<div class="ttc" id="agroup__group__sysclk__returns_html_gad6699a184e2e3c01433251b0981558f3"><div class="ttname"><a href="group__group__sysclk__returns.html#gad6699a184e2e3c01433251b0981558f3">cy_en_sysclk_status_t</a></div><div class="ttdeci">cy_en_sysclk_status_t</div><div class="ttdoc">Defines general-purpose function return values.</div><div class="ttdef"><b>Definition:</b> cy_sysclk.h:614</div></div>
+<div class="ttc" id="agroup__group__sysclk__returns_html_ggad6699a184e2e3c01433251b0981558f3a1563f761f963757b339ff05eb5a690ec"><div class="ttname"><a href="group__group__sysclk__returns.html#ggad6699a184e2e3c01433251b0981558f3a1563f761f963757b339ff05eb5a690ec">CY_SYSCLK_SUCCESS</a></div><div class="ttdeci">@ CY_SYSCLK_SUCCESS</div><div class="ttdoc">Command completed with no errors.</div><div class="ttdef"><b>Definition:</b> cy_sysclk.h:615</div></div>
+</div><!-- fragment --> </dd></dl>
+
+</div>
+</div>
+<a id="ga8391a1e9a3074b361c4a0a68e52b5c5b" name="ga8391a1e9a3074b361c4a0a68e52b5c5b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga8391a1e9a3074b361c4a0a68e52b5c5b">&#9670;&#160;</a></span>Cy_SysClk_ClockStopMeasurement()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Cy_SysClk_ClockStopMeasurement </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Abandons a clock measurement started by <a class="el" href="group__group__sysclk__calclk__funcs.html#ga02e32be7900e3a2d0f4a510f3c43a66a">Cy_SysClk_ClockStartMeasurement()</a>. </p>
+<p>Call this function if the measurement should be abandoned before <a class="el" href="group__group__sysclk__calclk__funcs.html#ga2908bb71a683710b7c3cc2ded5a6ec6d">Cy_SysClk_ClockCompensate()</a> completes, for example before entering Deep Sleep. It releases the clock-measurement Deep Sleep lock.</p>
+<dl class="section user"><dt>Function Usage</dt><dd><div class="fragment"><div class="line">    <span class="keyword">const</span> uint32_t referenceFrequency = 8000000UL;</div>
+<div class="line">    uint32_t compensatedCycles = 0UL;</div>
+<div class="line">    <a class="code hl_enumeration" href="group__group__sysclk__returns.html#gad6699a184e2e3c01433251b0981558f3">cy_en_sysclk_status_t</a> status = <a class="code hl_function" href="group__group__sysclk__calclk__funcs.html#ga02e32be7900e3a2d0f4a510f3c43a66a">Cy_SysClk_ClockStartMeasurement</a>(CY_SYSCLK_MEAS_CLK_IMO,</div>
+<div class="line">                                                                   referenceFrequency,</div>
+<div class="line">                                                                   referenceFrequency / 1000UL,</div>
+<div class="line">                                                                   CY_SYSCLK_MEAS_CLK_ILO);</div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordflow">if</span> (<a class="code hl_enumvalue" href="group__group__sysclk__returns.html#ggad6699a184e2e3c01433251b0981558f3a1563f761f963757b339ff05eb5a690ec">CY_SYSCLK_SUCCESS</a> == status)</div>
+<div class="line">    {</div>
+<div class="line">        status = <a class="code hl_function" href="group__group__sysclk__calclk__funcs.html#ga2908bb71a683710b7c3cc2ded5a6ec6d">Cy_SysClk_ClockCompensate</a>(1000UL, &amp;compensatedCycles);</div>
+<div class="line">        <span class="keywordflow">if</span> (<a class="code hl_enumvalue" href="group__group__sysclk__returns.html#ggad6699a184e2e3c01433251b0981558f3a1563f761f963757b339ff05eb5a690ec">CY_SYSCLK_SUCCESS</a> == status)</div>
+<div class="line">        {</div>
+<div class="line">            <span class="comment">/* Use compensatedCycles to configure a timer period. */</span></div>
+<div class="line">            (void)compensatedCycles;</div>
+<div class="line">        }</div>
+<div class="line">        <span class="keywordflow">else</span></div>
+<div class="line">        {</div>
+<div class="line">            <a class="code hl_function" href="group__group__sysclk__calclk__funcs.html#ga8391a1e9a3074b361c4a0a68e52b5c5b">Cy_SysClk_ClockStopMeasurement</a>();</div>
+<div class="line">        }</div>
+<div class="line">    }</div>
+<div class="line"> </div>
+</div><!-- fragment --> </dd></dl>
+
+</div>
+</div>
+<a id="ga2908bb71a683710b7c3cc2ded5a6ec6d" name="ga2908bb71a683710b7c3cc2ded5a6ec6d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga2908bb71a683710b7c3cc2ded5a6ec6d">&#9670;&#160;</a></span>Cy_SysClk_ClockCompensate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group__group__sysclk__returns.html#gad6699a184e2e3c01433251b0981558f3">cy_en_sysclk_status_t</a> Cy_SysClk_ClockCompensate </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>desiredDelayUs</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t *&#160;</td>
+          <td class="paramname"><em>compensatedCycles</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Calculates clock cycles for a requested delay using a measured clock. </p>
+<p>Waits for the measurement started by <a class="el" href="group__group__sysclk__calclk__funcs.html#ga02e32be7900e3a2d0f4a510f3c43a66a">Cy_SysClk_ClockStartMeasurement()</a> to complete, calculates the measured clock frequency, and converts the requested delay to a rounded cycle count. The returned count can be used to configure a timer; this function does not configure the timer.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">desiredDelayUs</td><td>Required delay in microseconds. Must be nonzero. </td></tr>
+    <tr><td class="paramname">compensatedCycles</td><td>Pointer to receive the required number of measured clock cycles. The value is valid only when the function returns <a class="el" href="group__group__sysclk__returns.html#ggad6699a184e2e3c01433251b0981558f3a1563f761f963757b339ff05eb5a690ec">CY_SYSCLK_SUCCESS</a>.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The status <a class="el" href="group__group__sysclk__returns.html#gad6699a184e2e3c01433251b0981558f3">cy_en_sysclk_status_t</a><ul>
+<li><a class="el" href="group__group__sysclk__returns.html#ggad6699a184e2e3c01433251b0981558f3a1563f761f963757b339ff05eb5a690ec">CY_SYSCLK_SUCCESS</a> - The compensated cycle count was returned.</li>
+<li><a class="el" href="group__group__sysclk__returns.html#ggad6699a184e2e3c01433251b0981558f3a2cdb3390464a5b757b57887899bd5946">CY_SYSCLK_BAD_PARAM</a> - A parameter is invalid or the result does not fit in a 32-bit cycle count.</li>
+<li><a class="el" href="group__group__sysclk__returns.html#ggad6699a184e2e3c01433251b0981558f3ac8d3c0b2eddff6ca1748b592a22e92cd">CY_SYSCLK_INVALID_STATE</a> - No generic clock measurement is active, or the measurement result is invalid.</li>
+<li><a class="el" href="group__group__sysclk__returns.html#ggad6699a184e2e3c01433251b0981558f3ae119fe43f18d709f22dd64be4435e42f">CY_SYSCLK_TIMEOUT</a> - The measurement counters did not complete in the expected time. Call <a class="el" href="group__group__sysclk__calclk__funcs.html#ga8391a1e9a3074b361c4a0a68e52b5c5b">Cy_SysClk_ClockStopMeasurement()</a> before retrying.</li>
+</ul>
+</dd></dl>
+<dl class="section user"><dt>Function Usage</dt><dd><div class="fragment"><div class="line">    <span class="keyword">const</span> uint32_t referenceFrequency = 8000000UL;</div>
+<div class="line">    uint32_t compensatedCycles = 0UL;</div>
+<div class="line">    <a class="code hl_enumeration" href="group__group__sysclk__returns.html#gad6699a184e2e3c01433251b0981558f3">cy_en_sysclk_status_t</a> status = <a class="code hl_function" href="group__group__sysclk__calclk__funcs.html#ga02e32be7900e3a2d0f4a510f3c43a66a">Cy_SysClk_ClockStartMeasurement</a>(CY_SYSCLK_MEAS_CLK_IMO,</div>
+<div class="line">                                                                   referenceFrequency,</div>
+<div class="line">                                                                   referenceFrequency / 1000UL,</div>
+<div class="line">                                                                   CY_SYSCLK_MEAS_CLK_ILO);</div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordflow">if</span> (<a class="code hl_enumvalue" href="group__group__sysclk__returns.html#ggad6699a184e2e3c01433251b0981558f3a1563f761f963757b339ff05eb5a690ec">CY_SYSCLK_SUCCESS</a> == status)</div>
+<div class="line">    {</div>
+<div class="line">        status = <a class="code hl_function" href="group__group__sysclk__calclk__funcs.html#ga2908bb71a683710b7c3cc2ded5a6ec6d">Cy_SysClk_ClockCompensate</a>(1000UL, &amp;compensatedCycles);</div>
+<div class="line">        <span class="keywordflow">if</span> (<a class="code hl_enumvalue" href="group__group__sysclk__returns.html#ggad6699a184e2e3c01433251b0981558f3a1563f761f963757b339ff05eb5a690ec">CY_SYSCLK_SUCCESS</a> == status)</div>
+<div class="line">        {</div>
+<div class="line">            <span class="comment">/* Use compensatedCycles to configure a timer period. */</span></div>
+<div class="line">            (void)compensatedCycles;</div>
+<div class="line">        }</div>
+<div class="line">        <span class="keywordflow">else</span></div>
+<div class="line">        {</div>
+<div class="line">            <a class="code hl_function" href="group__group__sysclk__calclk__funcs.html#ga8391a1e9a3074b361c4a0a68e52b5c5b">Cy_SysClk_ClockStopMeasurement</a>();</div>
+<div class="line">        }</div>
+<div class="line">    }</div>
+<div class="line"> </div>
+</div><!-- fragment --> </dd></dl>
 
 </div>
 </div>

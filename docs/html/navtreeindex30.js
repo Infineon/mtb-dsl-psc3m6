@@ -1,5 +1,10 @@
 var NAVTREEINDEX30 =
 {
+"group__group__tcpwm__shiftreg__clk__prescalers.html#ga6f0fe6f20ea5fbe7a1cca5070a85e7a3":[2,1,28,4,2,0,3],
+"group__group__tcpwm__shiftreg__clk__prescalers.html#ga89e93424b4425747f2aae590ff093ead":[2,1,28,4,2,0,0],
+"group__group__tcpwm__shiftreg__clk__prescalers.html#gadb2696cdbdc4e644246caf881d00bdc2":[2,1,28,4,2,0,2],
+"group__group__tcpwm__shiftreg__output__invert.html":[2,1,28,4,2,4],
+"group__group__tcpwm__shiftreg__output__invert.html#ga6f6539e959271972809071ba12a9ed6e":[2,1,28,4,2,4,0],
 "group__group__tcpwm__shiftreg__output__invert.html#gad73b211488b406ff61935039e77eda1d":[2,1,28,4,2,4,1],
 "group__group__tcpwm__shiftreg__output__line.html":[2,1,28,4,2,2],
 "group__group__tcpwm__shiftreg__output__line.html#gab986a547d63cb7bf43a7357279019705":[2,1,28,4,2,2,0],

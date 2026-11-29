@@ -440,8 +440,10 @@ cy_en_syspm_status_t Cy_SCB_SPI_DeepSleepCallback(cy_stc_syspm_callback_params_t
                 */
                 Cy_SCB_SetSpiInterruptMask(locBase, CY_SCB_I2C_INTR_WAKEUP);
 
-                /* Disable SCB clock */
+                /* Disable SCB clock through the legacy I2C_CFG workaround. */
+#if (defined (CY_IP_MXS22SCB) || (defined (CY_IP_MXSCB_VERSION) && (CY_IP_MXSCB_VERSION < 6)))
                 SCB_I2C_CFG(locBase) &= (uint32_t) ~CY_SCB_I2C_CFG_CLK_ENABLE_Msk;
+#endif
 
                 /* IMPORTANT (replace line above for the CY8CKIT-062 rev-08):
                 * for proper entering Deep Sleep mode the SPI clock must be disabled.
@@ -458,8 +460,10 @@ cy_en_syspm_status_t Cy_SCB_SPI_DeepSleepCallback(cy_stc_syspm_callback_params_t
         {
             if (_FLD2BOOL(SCB_CTRL_EC_AM_MODE, SCB_CTRL(locBase)))
             {
-                /* Enable SCB clock */
+                /* Enable SCB clock through the legacy I2C_CFG workaround. */
+#if (defined (CY_IP_MXS22SCB) || (defined (CY_IP_MXSCB_VERSION) && (CY_IP_MXSCB_VERSION < 6)))
                 SCB_I2C_CFG(locBase) |= CY_SCB_I2C_CFG_CLK_ENABLE_Msk;
+#endif
 
                 /* IMPORTANT (replace line above for the CY8CKIT-062 rev-08):
                 * for proper exiting Deep Sleep mode, the SPI clock must be enabled.

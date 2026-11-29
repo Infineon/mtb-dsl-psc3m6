@@ -105,8 +105,6 @@ cy_en_sysint_status_t Cy_SysInt_Init(const cy_stc_sysint_t* config, cy_israddres
     return(status);
 }
 
-CY_MISRA_DEVIATE_BLOCK_START('MISRA C-2012 Rule 10.1', 2, \
-'IRQn of essential type enum is used as an operand to the arithmetic operator +')
 cy_israddress Cy_SysInt_SetVector(IRQn_Type IRQn, cy_israddress userIsr)
 {
     cy_israddress prevIsr;
@@ -114,7 +112,6 @@ cy_israddress Cy_SysInt_SetVector(IRQn_Type IRQn, cy_israddress userIsr)
     if (SCB->VTOR == (uint32_t)__vector_table_rw_ptr)
     {
         CY_ASSERT_L1(CY_SYSINT_IS_VECTOR_VALID(userIsr));
-        CY_MISRA_DEVIATE_LINE('MISRA C-2012 Rule 10.4','left hand operand 16U is not the same as that of the right operand IRQn(enum)');
         prevIsr = (cy_israddress)__vector_table_rw_ptr[CY_INT_IRQ_BASE + (uint32_t)IRQn];
         __vector_table_rw_ptr[CY_INT_IRQ_BASE + (uint32_t)IRQn] = (uint32_t)userIsr;
     }
@@ -131,7 +128,6 @@ cy_israddress Cy_SysInt_SetVector(IRQn_Type IRQn, cy_israddress userIsr)
 
     return (prevIsr);
 }
-CY_MISRA_BLOCK_END('MISRA C-2012 Rule 10.1')
 
 cy_israddress Cy_SysInt_GetVector(IRQn_Type IRQn)
 {

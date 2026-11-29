@@ -34,8 +34,6 @@
 extern "C" {
 #endif
 
-CY_MISRA_DEVIATE_BLOCK_START('MISRA C-2012 Rule 10.1', 6, \
-'Intentional use of unsigned type with the operator >>.')
 
 CY_CORDIC_20Q11_t Cy_CORDIC_Tan(MXCORDIC_Type *base, CY_CORDIC_Q31_t angle_in_radians)
 {
@@ -140,7 +138,8 @@ CY_CORDIC_Q31_t Cy_CORDIC_ArcSin(MXCORDIC_Type *base, CY_CORDIC_Q31_t w)
      */
     /* w*w is non-negative, so >>31 equals an unsigned divide-by-2^31 (Rule 10.1). */
     int64_t w_sq = ((int64_t)w * (int64_t)w) / (int64_t)0x80000000U;
-    uint32_t one_minus_w_sq = (uint32_t)((int32_t)0x7FFFFFFF - (int32_t)w_sq);
+    int32_t difference = (int32_t)0x7FFFFFFF - (int32_t)w_sq;
+    uint32_t one_minus_w_sq = (uint32_t)difference;
 
     /* sqrt(1 - w^2) in Q31 */
     uint32_t sqrt_val = Cy_CORDIC_Sqrt(base, one_minus_w_sq);
@@ -162,7 +161,8 @@ CY_CORDIC_Q31_t Cy_CORDIC_ArcCos(MXCORDIC_Type *base, CY_CORDIC_Q31_t w)
     /* Compute 1 - w^2 in Q31 */
     /* w*w is non-negative, so >>31 equals an unsigned divide-by-2^31 (Rule 10.1). */
     int64_t w_sq = ((int64_t)w * (int64_t)w) / (int64_t)0x80000000U;
-    uint32_t one_minus_w_sq = (uint32_t)((int32_t)0x7FFFFFFF - (int32_t)w_sq);
+    int32_t difference = (int32_t)0x7FFFFFFF - (int32_t)w_sq;
+    uint32_t one_minus_w_sq = (uint32_t)difference;
 
     /* sqrt(1 - w^2) in Q31 */
     uint32_t sqrt_val = Cy_CORDIC_Sqrt(base, one_minus_w_sq);
@@ -200,7 +200,6 @@ void Cy_CORDIC_Interrupt(MXCORDIC_Type *base, cy_stc_cordic_context_t *context)
     }
 }
 
-CY_MISRA_BLOCK_END('MISRA C-2012 Rule 10.1')
 
 
 #if defined(__cplusplus)

@@ -47,18 +47,19 @@
     <ParamRange id="inst" name="inst" group="Internal" default="`${getInstNumber(&quot;muxed_sampler&quot;)}`" min="0" max="3" resolution="1" visible="`${debug}`" editable="false" desc="" />
     <ParamRange id="prevInst" name="prevInst" group="Internal" default="`${inst - 1}`" min="-1" max="10" resolution="1" visible="`${debug}`" editable="false" desc="" />
     <ParamBool id="even" name="even" group="Internal" default="`${0 == (inst % 2)}`" visible="`${debug}`" editable="false" desc="" />
-    <Repeat count="6">
-      <ParamRange id="chanInst$idx" name="chanInst$idx" group="Internal" default="`${inst * 6 + $idx + 12}`" min="0" max="35" resolution="1" visible="`${debug}`" editable="false" desc="" />
+    <Repeat count="8">
+      <ParamBool id="chanInRange$idx" name="chanInRange$idx" group="Internal" default="`${isV4 || ($idx &lt; 6)}`" visible="`${debug}`" editable="false" desc="V3 muxed samplers only have 6 channels (idx 0-5); V4 have 8 (idx 0-7)." />
+      <ParamRange id="chanInst$idx" name="chanInst$idx" group="Internal" default="`${isV4 ? (inst * 8 + $idx) : (inst * 6 + $idx + 12)}`" min="0" max="35" resolution="1" visible="`${debug}`" editable="false" desc="" />
       <ParamString id="chanRsc$idx" name="chanRsc$idx" group="Internal" default="pass[0].sar[0].ch[`${chanInst$idx}`]" visible="`${debug}`" editable="false" desc="" />
-      <ParamBool id="chanUsed$idx" name="chanUsed$idx" group="Internal" default="`${isBlockUsed(chanRsc$idx)}`" visible="`${debug}`" editable="false" desc="" />
+      <ParamBool id="chanUsed$idx" name="chanUsed$idx" group="Internal" default="`${chanInRange$idx &amp;&amp; isBlockUsed(chanRsc$idx)}`" visible="`${debug}`" editable="false" desc="" />
       <ParamBool id="diff$idx" name="diff$idx" group="Internal" default="`${chanUsed$idx ? getExposedMember(chanRsc$idx, &quot;diff&quot;) : false}`" visible="`${debug}`" editable="false" desc="" />
-      <ParamRange id="prevChanInst$idx" name="prevChanInst$idx" group="Internal" default="`${!even ? prevInst * 6 + $idx + 12 : 0}`" min="0" max="35" resolution="1" visible="`${debug}`" editable="false" desc="" />
+      <ParamRange id="prevChanInst$idx" name="prevChanInst$idx" group="Internal" default="`${!even &amp;&amp; chanInRange$idx ? (isV4 ? (prevInst * 8 + $idx) : (prevInst * 6 + $idx + 12)) : 0}`" min="0" max="35" resolution="1" visible="`${debug}`" editable="false" desc="" />
       <ParamString id="prevChanRsc$idx" name="prevChanRsc$idx" group="Internal" default="pass[0].sar[0].ch[`${prevChanInst$idx}`]" visible="`${debug}`" editable="false" desc="" />
-      <ParamBool id="prevChanUsed$idx" name="prevChanUsed$idx" group="Internal" default="`${!even ? isBlockUsed(prevChanRsc$idx) : false}`" visible="`${debug}`" editable="false" desc="" />
+      <ParamBool id="prevChanUsed$idx" name="prevChanUsed$idx" group="Internal" default="`${!even &amp;&amp; chanInRange$idx ? isBlockUsed(prevChanRsc$idx) : false}`" visible="`${debug}`" editable="false" desc="" />
       <ParamBool id="prevChanDiff$idx" name="prevChanDiff$idx" group="Internal" default="`${prevChanUsed$idx ? getExposedMember(prevChanRsc$idx, &quot;diff&quot;) : false}`" visible="`${debug}`" editable="false" desc="" />
     </Repeat>
-    <ParamBool id="diff" name="diff" group="Internal" default="`${diff0 || diff1 || diff2 || diff3 || diff4 || diff5}`" visible="`${debug}`" editable="false" desc="" />
-    <ParamBool id="prevChanDiff" name="prevChanDiff" group="Internal" default="`${prevChanDiff0 || prevChanDiff1 || prevChanDiff2 || prevChanDiff3 || prevChanDiff4 || prevChanDiff5}`" visible="`${debug}`" editable="false" desc="" />
+    <ParamBool id="diff" name="diff" group="Internal" default="`${diff0 || diff1 || diff2 || diff3 || diff4 || diff5 || diff6 || diff7}`" visible="`${debug}`" editable="false" desc="" />
+    <ParamBool id="prevChanDiff" name="prevChanDiff" group="Internal" default="`${prevChanDiff0 || prevChanDiff1 || prevChanDiff2 || prevChanDiff3 || prevChanDiff4 || prevChanDiff5 || prevChanDiff6 || prevChanDiff7}`" visible="`${debug}`" editable="false" desc="" />
     <ParamString id="prevSampRsc" name="prevSampRsc" group="Internal" default="pass[0].sar[0].muxed_sampler[`${prevInst}`]" visible="`${debug}`" editable="false" desc="" />
 
     <!--General-->

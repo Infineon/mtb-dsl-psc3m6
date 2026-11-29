@@ -54,13 +54,13 @@ cy_en_SysFault_source_t Cy_SysFault_GetErrorSource(FAULT_STRUCT_Type *base)
 {
     if(_FLD2VAL(FAULT_STRUCT_STATUS_VALID, FAULT_STATUS(base)) == 1UL)
     {
-        CY_MISRA_DEVIATE_LINE('MISRA C-2012 Rule 10.8','Intentional typecast to cy_en_SysFault_source_t enum.');
-        return((cy_en_SysFault_source_t)(_FLD2VAL(FAULT_STRUCT_STATUS_IDX, FAULT_STATUS(base))));
+        uint32_t regValue = _FLD2VAL(FAULT_STRUCT_STATUS_IDX, FAULT_STATUS(base));
+        return (cy_en_SysFault_source_t)regValue;
     }
     else
     {
-        CY_MISRA_DEVIATE_LINE('MISRA C-2012 Rule 10.8','Intentional typecast to cy_en_SysFault_source_t enum.');
-        return (cy_en_SysFault_source_t)CY_SYSFAULT_NO_FAULT;
+        uint8_t noFault = (uint8_t)CY_SYSFAULT_NO_FAULT;
+        return (cy_en_SysFault_source_t)noFault;
     }
 
 }
@@ -112,8 +112,8 @@ uint32_t Cy_SysFault_GetPendingFault(FAULT_STRUCT_Type *base, cy_en_SysFault_Set
 void Cy_SysFault_SetMaskByIdx(FAULT_STRUCT_Type *base, cy_en_SysFault_source_t idx)
 {
     CY_ASSERT_L3(idx < CY_SYSFAULT_NO_FAULT);
-    CY_MISRA_DEVIATE_LINE('MISRA C-2012 Rule 10.8','Intentional typecast to cy_en_SysFault_Set_t enum.');
-    switch(((cy_en_SysFault_Set_t)((uint32_t)idx / 32UL)))
+    uint32_t setIndex = (uint32_t)idx / 32UL;
+    switch((cy_en_SysFault_Set_t)setIndex)
     {
         case CY_SYSFAULT_SET0:
         {
@@ -145,8 +145,8 @@ void Cy_SysFault_SetMaskByIdx(FAULT_STRUCT_Type *base, cy_en_SysFault_source_t i
 void  Cy_SysFault_ClearMaskByIdx(FAULT_STRUCT_Type *base, cy_en_SysFault_source_t idx)
 {
     CY_ASSERT_L3(idx < CY_SYSFAULT_NO_FAULT);
-    CY_MISRA_DEVIATE_LINE('MISRA C-2012 Rule 10.8','Intentional typecast to cy_en_SysFault_Set_t enum.');
-    switch(((cy_en_SysFault_Set_t)((uint32_t)idx / 32UL)))
+    uint32_t setIndex = (uint32_t)idx / 32UL;
+    switch((cy_en_SysFault_Set_t)setIndex)
     {
         case CY_SYSFAULT_SET0:
         {

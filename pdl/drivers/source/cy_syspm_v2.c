@@ -197,7 +197,12 @@ static cy_stc_syspm_callback_t* pmCallbackRoot[CALLBACK_ROOT_NR] = {(void *)0, (
 static cy_stc_syspm_callback_t* failedCallback[CALLBACK_ROOT_NR] = {(void *)0, (void *)0, (void *)0, (void *)0, (void *)0, (void *)0, (void *)0};
 #endif
 
-#if defined (CY_IP_MXS40PPSS) && !defined (COMPONENT_PPCA_DEVICE)
+/* XDPP2XXX note: this device does not provide a DeepSleep-capable PPCA
+ * wake interrupt (PPSS is fully powered off in DeepSleep/DeepSleep-RAM/
+ * DeepSleep-OFF/Hibernate per the device EROS), so ppca_cnfg_rdy_for_dslp_IRQn
+ * has no valid mapping on XDPP2XXX and the PPCA DeepSleep callback support
+ * below is excluded for this device. */
+#if defined (CY_IP_MXS40PPSS) && !defined (COMPONENT_PPCA_DEVICE) && !defined (CY_DEVICE_XDPP2XXX)
 
 #include "cy_ppca_cnfg.h"
 #include "cy_ppca_epu.h"
@@ -410,7 +415,7 @@ cy_en_syspm_status_t Cy_SysPm_PPCA_RequestDeepSleep(cy_stc_syspm_ppca_images_t *
     return retVal;
 }
 
-#endif /* defined (CY_IP_MXS40PPSS) && !defined (COMPONENT_PPCA_DEVICE) */
+#endif /* defined (CY_IP_MXS40PPSS) && !defined (COMPONENT_PPCA_DEVICE) && !defined (CY_DEVICE_XDPP2XXX) */
 
 void Cy_SysPm_Init(void)
 {
@@ -424,11 +429,26 @@ void Cy_SysPm_Init(void)
         (void)cy_pd_ppu_init((struct ppu_v1_reg *)CY_PPU_SRAM1_BASE); /* Suppress a compiler warning about unused return value */
 #endif
 #if defined CY_IP_MXS40PPSS
+#if (defined(PPCA_RAM0_IS_PRESENT) && (PPCA_RAM0_IS_PRESENT != 0u)) || \
+    (!defined(PPCA_RAM0_IS_PRESENT) && !defined(CY_DEVICE_XDPP2XXX))
         (void)cy_pd_ppu_init((struct ppu_v1_reg *)CY_PPU_PPCA_SRAM0_BASE); /* Suppress a compiler warning about unused return value */
+#endif
+#if (defined(PPCA_RAM1_IS_PRESENT) && (PPCA_RAM1_IS_PRESENT != 0u)) || \
+    (!defined(PPCA_RAM1_IS_PRESENT) && !defined(CY_DEVICE_XDPP2XXX))
         (void)cy_pd_ppu_init((struct ppu_v1_reg *)CY_PPU_PPCA_SRAM1_BASE); /* Suppress a compiler warning about unused return value */
+#endif
+#if (defined(PPCA_RAM2_IS_PRESENT) && (PPCA_RAM2_IS_PRESENT != 0u)) || \
+    (!defined(PPCA_RAM2_IS_PRESENT) && !defined(CY_DEVICE_XDPP2XXX))
         (void)cy_pd_ppu_init((struct ppu_v1_reg *)CY_PPU_PPCA_SRAM2_BASE); /* Suppress a compiler warning about unused return value */
+#endif
+#if (defined(PPCA_RAM3_IS_PRESENT) && (PPCA_RAM3_IS_PRESENT != 0u)) || \
+    (!defined(PPCA_RAM3_IS_PRESENT) && !defined(CY_DEVICE_XDPP2XXX))
         (void)cy_pd_ppu_init((struct ppu_v1_reg *)CY_PPU_PPCA_SRAM3_BASE); /* Suppress a compiler warning about unused return value */
+#endif
+#if (defined(PPCA_RAM4_IS_PRESENT) && (PPCA_RAM4_IS_PRESENT != 0u)) || \
+    (!defined(PPCA_RAM4_IS_PRESENT) && !defined(CY_DEVICE_XDPP2XXX))
         (void)cy_pd_ppu_init((struct ppu_v1_reg *)CY_PPU_PPCA_SRAM4_BASE); /* Suppress a compiler warning about unused return value */
+#endif
 #endif
         /* Set Default mode to DEEPSLEEP */
         (void)Cy_SysPm_SetDeepSleepMode(CY_SYSPM_MODE_DEEPSLEEP);
@@ -795,7 +815,6 @@ cy_en_syspm_deep_sleep_mode_t Cy_SysPm_GetDeepSleepMode(void)
         break;
     }
 
-    CY_MISRA_DEVIATE_LINE('MISRA C-2012 Rule 10.8','Intentional typecast to cy_en_syspm_deep_sleep_mode_t enum.');
     return ((cy_en_syspm_deep_sleep_mode_t)deepSleepMode);
 }
 
@@ -1742,8 +1761,8 @@ cy_en_syspm_status_t Cy_SysPm_CoreBuckSetVoltage(cy_en_syspm_core_buck_voltage_t
 
 cy_en_syspm_core_buck_voltage_t Cy_SysPm_CoreBuckGetVoltage(void)
 {
-    CY_MISRA_DEVIATE_LINE('MISRA C-2012 Rule 10.8','Intentional typecast to cy_en_syspm_core_buck_voltage_t enum.');
-    return (cy_en_syspm_core_buck_voltage_t)(_FLD2VAL(SRSS_PWR_CBUCK_CTL_CBUCK_VSEL, SRSS_PWR_CBUCK_CTL));
+    uint32_t regValue = _FLD2VAL(SRSS_PWR_CBUCK_CTL_CBUCK_VSEL, SRSS_PWR_CBUCK_CTL);
+    return (cy_en_syspm_core_buck_voltage_t)regValue;
 }
 
 void Cy_SysPm_CoreBuckSetMode(cy_en_syspm_core_buck_mode_t mode)
@@ -1755,8 +1774,8 @@ void Cy_SysPm_CoreBuckSetMode(cy_en_syspm_core_buck_mode_t mode)
 
 cy_en_syspm_core_buck_mode_t Cy_SysPm_CoreBuckGetMode(void)
 {
-    CY_MISRA_DEVIATE_LINE('MISRA C-2012 Rule 10.8','Intentional typecast to cy_en_syspm_core_buck_mode_t enum.');
-    return (cy_en_syspm_core_buck_mode_t)(_FLD2VAL(SRSS_PWR_CBUCK_CTL_CBUCK_MODE, SRSS_PWR_CBUCK_CTL));
+    uint32_t regValue = _FLD2VAL(SRSS_PWR_CBUCK_CTL_CBUCK_MODE, SRSS_PWR_CBUCK_CTL);
+    return (cy_en_syspm_core_buck_mode_t)regValue;
 }
 
 void Cy_SysPm_CoreBuckSetInrushLimit(cy_en_syspm_core_inrush_limit_t inrushLimit)
@@ -1768,8 +1787,8 @@ void Cy_SysPm_CoreBuckSetInrushLimit(cy_en_syspm_core_inrush_limit_t inrushLimit
 
 cy_en_syspm_core_inrush_limit_t Cy_SysPm_CoreBuckGetInrushLimit(void)
 {
-    CY_MISRA_DEVIATE_LINE('MISRA C-2012 Rule 10.8','Intentional typecast to cy_en_syspm_core_inrush_limit_t enum.');
-    return (cy_en_syspm_core_inrush_limit_t)(_FLD2VAL(SRSS_PWR_CBUCK_CTL3_CBUCK_INRUSH_SEL, SRSS_PWR_CBUCK_CTL3));
+    uint32_t regValue = _FLD2VAL(SRSS_PWR_CBUCK_CTL3_CBUCK_INRUSH_SEL, SRSS_PWR_CBUCK_CTL3);
+    return (cy_en_syspm_core_inrush_limit_t)regValue;
 }
 
 cy_en_syspm_status_t Cy_SysPm_CoreBuckConfig(cy_stc_syspm_core_buck_params_t *config)
@@ -1942,13 +1961,13 @@ cy_en_syspm_sdr_voltage_t Cy_SysPm_SdrGetVoltage(cy_en_syspm_sdr_t sdr)
 
     if(sdr == CY_SYSPM_SDR_0)
     {
-        CY_MISRA_DEVIATE_LINE('MISRA C-2012 Rule 10.8','Intentional typecast to cy_en_syspm_sdr_voltage_t enum.');
-        return (cy_en_syspm_sdr_voltage_t)(_FLD2VAL(SRSS_PWR_SDR0_CTL_SDR0_VSEL, SRSS_PWR_SDR0_CTL));
+        uint32_t regValue = _FLD2VAL(SRSS_PWR_SDR0_CTL_SDR0_VSEL, SRSS_PWR_SDR0_CTL);
+        return (cy_en_syspm_sdr_voltage_t)regValue;
     }
     else
     {
-        CY_MISRA_DEVIATE_LINE('MISRA C-2012 Rule 10.8','Intentional typecast to cy_en_syspm_sdr_voltage_t enum.');
-        return (cy_en_syspm_sdr_voltage_t)(_FLD2VAL(SRSS_PWR_SDR1_CTL_SDR1_VSEL, SRSS_PWR_SDR1_CTL));
+        uint32_t regValue = _FLD2VAL(SRSS_PWR_SDR1_CTL_SDR1_VSEL, SRSS_PWR_SDR1_CTL);
+        return (cy_en_syspm_sdr_voltage_t)regValue;
     }
 }
 
@@ -2003,8 +2022,8 @@ void Cy_SysPm_HvLdoSetVoltage(cy_en_syspm_hvldo_voltage_t voltage)
 
 cy_en_syspm_hvldo_voltage_t Cy_SysPm_HvLdoGetVoltage(void)
 {
-    CY_MISRA_DEVIATE_LINE('MISRA C-2012 Rule 10.8','Intentional typecast to cy_en_syspm_hvldo_voltage_t enum.');
-    return (cy_en_syspm_hvldo_voltage_t)(_FLD2VAL(SRSS_PWR_HVLDO0_CTL_HVLDO0_VSEL, SRSS_PWR_HVLDO0_CTL));
+    uint32_t regValue = _FLD2VAL(SRSS_PWR_HVLDO0_CTL_HVLDO0_VSEL, SRSS_PWR_HVLDO0_CTL);
+    return (cy_en_syspm_hvldo_voltage_t)regValue;
 }
 
 

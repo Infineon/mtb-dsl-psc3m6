@@ -390,6 +390,7 @@ extern "C" {
 */
 typedef enum
 {
+    CY_HPPASS_AFE_GAIN_UGB = 0U,  /**< UGB gain selection. */
     CY_HPPASS_AFE_GAIN_1   = 1U,  /**< AFE Gain 1x (Differential/Inverting SE), 2x (Noninverting SE). */
     CY_HPPASS_AFE_GAIN_2   = 2U,  /**< AFE Gain 2x (Differential/Inverting SE), 3x (Noninverting SE). */
     CY_HPPASS_AFE_GAIN_4   = 3U,  /**< AFE Gain 4x (Differential/Inverting SE), 5x (Noninverting SE). */
@@ -606,8 +607,9 @@ __STATIC_INLINE void Cy_HPPASS_AFE_SetVcm(cy_en_hppass_afe_vcm_t vcm)
 *******************************************************************************/
 __STATIC_INLINE cy_en_hppass_afe_vcm_t Cy_HPPASS_AFE_GetVcm(void)
 {
-    return (cy_en_hppass_afe_vcm_t)_FLD2VAL(HPPASS_INFRA_ANA_COMMON_CTRL_AFE_VCM_CTRL,
-                                            HPPASS_INFRA_ANA_COMMON_CTRL(HPPASS_BASE));
+    uint32_t regValue = _FLD2VAL(HPPASS_INFRA_ANA_COMMON_CTRL_AFE_VCM_CTRL,
+                               HPPASS_INFRA_ANA_COMMON_CTRL(HPPASS_BASE));
+    return (cy_en_hppass_afe_vcm_t)regValue;
 }
 
 /*******************************************************************************
@@ -689,9 +691,9 @@ __STATIC_INLINE void Cy_HPPASS_AFE_ConfigSelect(uint8_t afeIdx, cy_en_hppass_afe
     /* Auto-configure VCM based on the newly selected configuration's output mode */
     if ((uint32_t)config_ctl <= (uint32_t)CY_HPPASS_AFE_SELECT3_STRUCT_3)
     {
-        cy_en_hppass_afe_output_mode_t mode = (cy_en_hppass_afe_output_mode_t)
-            _FLD2VAL(HPPASS_AFE_AFE_AFE_CONFIG_CONFIGURATION,
-                     HPPASS_AFE_CONFIG(HPPASS_BASE, afeIdx, (uint32_t)config_ctl));
+        uint32_t regValue = _FLD2VAL(HPPASS_AFE_AFE_AFE_CONFIG_CONFIGURATION,
+                                     HPPASS_AFE_CONFIG(HPPASS_BASE, afeIdx, (uint32_t)config_ctl));
+        cy_en_hppass_afe_output_mode_t mode = (cy_en_hppass_afe_output_mode_t)regValue;
 
         if (CY_HPPASS_AFE_INT_DIFIN_DIFOUT_PGA == mode)
         {

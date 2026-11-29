@@ -1,5 +1,10 @@
 var NAVTREEINDEX28 =
 {
+"group__group__tcpwm__data__structures__pwm.html#structcy__stc__tcpwm__pwm__config__t":[2,1,28,2,0,2],
+"group__group__tcpwm__data__structures__pwm.html#unionCy__TCPWM__DeadTime":[2,1,28,2,0,3],
+"group__group__tcpwm__data__structures__quaddec.html":[2,1,28,3,0],
+"group__group__tcpwm__data__structures__quaddec.html#a0b3a5a3ea3e4171e2c5756fe45750910":[2,1,28,3,0,0,13],
+"group__group__tcpwm__data__structures__quaddec.html#a0c2ce68b7b0d743ca97c3795195e869d":[2,1,28,3,0,0,22],
 "group__group__tcpwm__data__structures__quaddec.html#a139114c65e2c3dd6ba549319ba21c3d2":[2,1,28,3,0,0,2],
 "group__group__tcpwm__data__structures__quaddec.html#a1bef443a90c8c4cc9deaa00ac6ca039c":[2,1,28,3,0,0,18],
 "group__group__tcpwm__data__structures__quaddec.html#a2db5ba18a39ee8f2ad4a4cf77b8dfe5a":[2,1,28,3,0,0,17],
@@ -244,10 +249,5 @@ var NAVTREEINDEX28 =
 "group__group__tcpwm__functions__pwm.html#gac6431f369b92b730db9b2d1cdd2e8c86":[2,1,28,2,1,19],
 "group__group__tcpwm__functions__pwm.html#gadb59075f1586e2a2ddcda7d91f305950":[2,1,28,2,1,11],
 "group__group__tcpwm__functions__pwm.html#gadb6ff55465e39d215ce9193a2f84f9b6":[2,1,28,2,1,49],
-"group__group__tcpwm__functions__pwm.html#gade49375a574eab4fa0635069d7627ba1":[2,1,28,2,1,30],
-"group__group__tcpwm__functions__pwm.html#gadeae5714cda0e42f889c7f8f90702757":[2,1,28,2,1,73],
-"group__group__tcpwm__functions__pwm.html#gae3ebd34cfb62ff24ffa18b26dfd68d31":[2,1,28,2,1,22],
-"group__group__tcpwm__functions__pwm.html#gae76c608275da5df96d2440e3a2dbb1cb":[2,1,28,2,1,43],
-"group__group__tcpwm__functions__pwm.html#gae9dfa26ff90263db912df5c8bc609460":[2,1,28,2,1,68],
-"group__group__tcpwm__functions__pwm.html#gaea001121f8b0fc6f44bab54306293b71":[2,1,28,2,1,44]
+"group__group__tcpwm__functions__pwm.html#gade49375a574eab4fa0635069d7627ba1":[2,1,28,2,1,30]
 };

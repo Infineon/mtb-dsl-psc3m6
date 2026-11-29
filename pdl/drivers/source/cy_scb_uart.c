@@ -70,14 +70,11 @@ static uint32_t SelectRxFifoLevel(CySCB_Type const *base);
 *******************************************************************************/
 cy_en_scb_uart_status_t Cy_SCB_UART_SetOverSample(CySCB_Type *base, uint32_t overSample, cy_stc_scb_uart_context_t *context)
 {
-    CY_MISRA_DEVIATE_BLOCK_START('MISRA C-2012 Rule 10.8', 1, \
-    'Intentional typecast to cy_en_scb_uart_mode_t enum to validate arguments.')
     if((NULL == base) || (NULL == context) ||
-       ((CY_SCB_UART_IS_OVERSAMPLE_VALID(overSample, ((cy_en_scb_uart_mode_t)_FLD2VAL(SCB_UART_CTRL_MODE,SCB_UART_CTRL(base))), context->irdaEnableLowPowerReceiver)) == false))
+       ((CY_SCB_UART_IS_OVERSAMPLE_VALID(overSample, ((cy_en_scb_uart_mode_t)((uint32_t)_FLD2VAL(SCB_UART_CTRL_MODE,SCB_UART_CTRL(base)))), context->irdaEnableLowPowerReceiver)) == false))
     {
         return CY_SCB_UART_BAD_PARAM;
     }
-    CY_MISRA_BLOCK_END('MISRA C-2012 Rule 10.8')
 
     uint32_t ovs;
 

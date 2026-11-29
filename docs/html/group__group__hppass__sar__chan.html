@@ -181,21 +181,7 @@ Since the 'block ready' status is combined SAR and CSG, this particular SAR func
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Status, <a class="el" href="group__group__hppass__enums.html#ga14c32a49b351302efcaf56b2e5075e00">cy_en_hppass_status_t</a>.</dd></dl>
 <dl class="section user"><dt>Function Usage</dt><dd></dd></dl>
-<div class="fragment"><div class="line"><a class="code hl_struct" href="group__group__hppass__sar__data__structures.html#structcy__stc__hppass__sar__chan__t">cy_stc_hppass_sar_chan_t</a> chanCfg =</div>
-<div class="line">{</div>
-<div class="line">    .<a class="code hl_variable" href="group__group__hppass__sar__data__structures.html#a3cc40a1a5f02a50081870b542d4525b3">diff</a>     = <span class="keyword">false</span>,</div>
-<div class="line">    .sign     = <span class="keyword">false</span>,</div>
-<div class="line">    .avg      = <a class="code hl_enumvalue" href="group__group__hppass__sar__enums.html#ggae2f7574296597739ca43f2196bab0853a92843786edc02440f371b776a417c973">CY_HPPASS_SAR_AVG_DISABLED</a>,</div>
-<div class="line">    .limit = <a class="code hl_enumvalue" href="group__group__hppass__sar__enums.html#gga761a8378e0f3b0eab1a27f8617d1c02eae8979b0849935acf47a6057472a8c377">CY_HPPASS_SAR_LIMIT_DISABLED</a>,</div>
-<div class="line">    .result   = <span class="keyword">true</span>,</div>
-<div class="line">    .fifo  = <a class="code hl_enumvalue" href="group__group__hppass__sar__enums.html#ggaf90fa2a37e0fb7ef39e80b0c8c3179e9a27b52f62b23dd390c0f3317d106ade34">CY_HPPASS_FIFO_DISABLED</a></div>
-<div class="line">};</div>
-<div class="ttc" id="agroup__group__hppass__sar__data__structures_html_a3cc40a1a5f02a50081870b542d4525b3"><div class="ttname"><a href="group__group__hppass__sar__data__structures.html#a3cc40a1a5f02a50081870b542d4525b3">cy_stc_hppass_sar_chan_t::diff</a></div><div class="ttdeci">bool diff</div><div class="ttdoc">Differential mode: false - disabled, true - enabled.</div><div class="ttdef"><b>Definition:</b> cy_hppass_sar.h:1027</div></div>
-<div class="ttc" id="agroup__group__hppass__sar__data__structures_html_structcy__stc__hppass__sar__chan__t"><div class="ttname"><a href="group__group__hppass__sar__data__structures.html#structcy__stc__hppass__sar__chan__t">cy_stc_hppass_sar_chan_t</a></div><div class="ttdoc">The Channel Configuration structure.</div><div class="ttdef"><b>Definition:</b> cy_hppass_sar.h:1026</div></div>
-<div class="ttc" id="agroup__group__hppass__sar__enums_html_gga761a8378e0f3b0eab1a27f8617d1c02eae8979b0849935acf47a6057472a8c377"><div class="ttname"><a href="group__group__hppass__sar__enums.html#gga761a8378e0f3b0eab1a27f8617d1c02eae8979b0849935acf47a6057472a8c377">CY_HPPASS_SAR_LIMIT_DISABLED</a></div><div class="ttdeci">@ CY_HPPASS_SAR_LIMIT_DISABLED</div><div class="ttdoc">DISABLED.</div><div class="ttdef"><b>Definition:</b> cy_hppass_sar.h:812</div></div>
-<div class="ttc" id="agroup__group__hppass__sar__enums_html_ggae2f7574296597739ca43f2196bab0853a92843786edc02440f371b776a417c973"><div class="ttname"><a href="group__group__hppass__sar__enums.html#ggae2f7574296597739ca43f2196bab0853a92843786edc02440f371b776a417c973">CY_HPPASS_SAR_AVG_DISABLED</a></div><div class="ttdeci">@ CY_HPPASS_SAR_AVG_DISABLED</div><div class="ttdoc">Averaging is disabled.</div><div class="ttdef"><b>Definition:</b> cy_hppass_sar.h:847</div></div>
-<div class="ttc" id="agroup__group__hppass__sar__enums_html_ggaf90fa2a37e0fb7ef39e80b0c8c3179e9a27b52f62b23dd390c0f3317d106ade34"><div class="ttname"><a href="group__group__hppass__sar__enums.html#ggaf90fa2a37e0fb7ef39e80b0c8c3179e9a27b52f62b23dd390c0f3317d106ade34">CY_HPPASS_FIFO_DISABLED</a></div><div class="ttdeci">@ CY_HPPASS_FIFO_DISABLED</div><div class="ttdoc">DISABLED.</div><div class="ttdef"><b>Definition:</b> cy_hppass_sar.h:827</div></div>
-</div><!-- fragment -->
+<div class="fragment"></div><!-- fragment -->
 </div>
 </div>
 <a id="ga3b792b9cec8590690005a53761d113bd" name="ga3b792b9cec8590690005a53761d113bd"></a>
@@ -324,14 +310,7 @@ Since the 'block ready' status is combined SAR and CSG, this particular SAR func
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The ADC channels results.</dd></dl>
 <dl class="section user"><dt>Function Usage</dt><dd></dd></dl>
-<div class="fragment"><div class="line">            <span class="comment">/* Read channel 0 measurement result */</span></div>
-<div class="line">            printf(<span class="stringliteral">&quot;SAR0 Result: %x     &quot;</span>, <a class="code hl_function" href="group__group__hppass__sar__chan.html#gae7d7bc642f587f6ab3603e49ff8b8c33">Cy_HPPASS_SAR_Result_ChannelRead</a>(0));</div>
-<div class="line">            printf(<span class="stringliteral">&quot;SAR12 Result: %x     &quot;</span>, <a class="code hl_function" href="group__group__hppass__sar__chan.html#gae7d7bc642f587f6ab3603e49ff8b8c33">Cy_HPPASS_SAR_Result_ChannelRead</a>(12));</div>
-<div class="line">            printf(<span class="stringliteral">&quot;SAR16 Result: %x     &quot;</span>, <a class="code hl_function" href="group__group__hppass__sar__chan.html#gae7d7bc642f587f6ab3603e49ff8b8c33">Cy_HPPASS_SAR_Result_ChannelRead</a>(16));</div>
-<div class="line">            printf(<span class="stringliteral">&quot;SAR20 Result: %x     &quot;</span>, <a class="code hl_function" href="group__group__hppass__sar__chan.html#gae7d7bc642f587f6ab3603e49ff8b8c33">Cy_HPPASS_SAR_Result_ChannelRead</a>(20));</div>
-<div class="line">            printf(<span class="stringliteral">&quot;SAR24 Result: %x\r\n&quot;</span>, <a class="code hl_function" href="group__group__hppass__sar__chan.html#gae7d7bc642f587f6ab3603e49ff8b8c33">Cy_HPPASS_SAR_Result_ChannelRead</a>(24));</div>
-<div class="ttc" id="agroup__group__hppass__sar__chan_html_gae7d7bc642f587f6ab3603e49ff8b8c33"><div class="ttname"><a href="group__group__hppass__sar__chan.html#gae7d7bc642f587f6ab3603e49ff8b8c33">Cy_HPPASS_SAR_Result_ChannelRead</a></div><div class="ttdeci">__STATIC_INLINE int32_t Cy_HPPASS_SAR_Result_ChannelRead(uint8_t chanIdx)</div><div class="ttdoc">Returns the ADC channel results.</div><div class="ttdef"><b>Definition:</b> cy_hppass_sar.h:2005</div></div>
-</div><!-- fragment -->
+<div class="fragment"></div><!-- fragment -->
 </div>
 </div>
 <a id="ga990ed5ee57984e74be3fc4a8e352c2cc" name="ga990ed5ee57984e74be3fc4a8e352c2cc"></a>

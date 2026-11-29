@@ -168,6 +168,15 @@
         <Member name='ranges' value='`${getExposedMember("socmem[0].mpc[0]", "block_name") . "_srf_protection_range_s"}`' />
         <Member name='size' value='`${splitCount(getMpcRegionStarts("socmem[0].mpc[0]"))}`U' />
       </ConfigStruct>
+      <!-- SOCMEM MPCs located under protection domains (socmem[0].pd[x].mpc[0]) -->
+      <ConfigStruct name='empty' type='nested' const='true' public='true' include='`${hasBlock("socmem[0].pd[0].mpc[0]") &amp;&amp; (splitCount(getMpcRegionStarts("socmem[0].pd[0].mpc[0]")) &gt; 0)}`' >
+        <Member name='ranges' value='`${getExposedMember("socmem[0].pd[0].mpc[0]", "block_name") . "_srf_protection_range_s"}`' />
+        <Member name='size' value='`${splitCount(getMpcRegionStarts("socmem[0].pd[0].mpc[0]"))}`U' />
+      </ConfigStruct>
+      <ConfigStruct name='empty' type='nested' const='true' public='true' include='`${hasBlock("socmem[0].pd[1].mpc[0]") &amp;&amp; (splitCount(getMpcRegionStarts("socmem[0].pd[1].mpc[0]")) &gt; 0)}`' >
+        <Member name='ranges' value='`${getExposedMember("socmem[0].pd[1].mpc[0]", "block_name") . "_srf_protection_range_s"}`' />
+        <Member name='size' value='`${splitCount(getMpcRegionStarts("socmem[0].pd[1].mpc[0]"))}`U' />
+      </ConfigStruct>
       <ConfigStruct name='empty' type='nested' const='true' public='true' include='`${hasBlock("mxsramc[0].mpc[0]") &amp;&amp; (splitCount(getMpcRegionStarts("mxsramc[0].mpc[0]")) &gt; 0)}`' >
         <Member name='ranges' value='`${getExposedMember("mxsramc[0].mpc[0]", "block_name") . "_srf_protection_range_s"}`' />
         <Member name='size' value='`${splitCount(getMpcRegionStarts("mxsramc[0].mpc[0]"))}`U' />

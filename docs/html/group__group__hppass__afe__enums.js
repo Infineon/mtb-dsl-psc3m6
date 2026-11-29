@@ -1,6 +1,7 @@
 var group__group__hppass__afe__enums =
 [
     [ "cy_en_hppass_afe_gain_t", "group__group__hppass__afe__enums.html#ga21884e9eb969901e65378776f0b5c57e", [
+      [ "CY_HPPASS_AFE_GAIN_UGB", "group__group__hppass__afe__enums.html#gga21884e9eb969901e65378776f0b5c57eacbbdc9328a2675bb395816e36e4d1735", null ],
       [ "CY_HPPASS_AFE_GAIN_1", "group__group__hppass__afe__enums.html#gga21884e9eb969901e65378776f0b5c57eab45814cf95e08b941797d6567dc349b1", null ],
       [ "CY_HPPASS_AFE_GAIN_2", "group__group__hppass__afe__enums.html#gga21884e9eb969901e65378776f0b5c57eac40cfb5624122f57761c8bf7d78df993", null ],
       [ "CY_HPPASS_AFE_GAIN_4", "group__group__hppass__afe__enums.html#gga21884e9eb969901e65378776f0b5c57eaa62bfe9bd2b649b8895015127fd043dc", null ],

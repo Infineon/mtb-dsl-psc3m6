@@ -1,5 +1,7 @@
 var NAVTREEINDEX20 =
 {
+"group__group__scb__tgs__data__structures.html#aca58b3443dc86cdd7f43fc06e1ecfc06":[2,1,18,0,3,0,9],
+"group__group__scb__tgs__data__structures.html#ad67080a7f9b316a8454b48d9379fc061":[2,1,18,0,3,0,0],
 "group__group__scb__tgs__data__structures.html#af0977aa4b13621bba853575a151f2977":[2,1,18,0,3,0,2],
 "group__group__scb__tgs__data__structures.html#structcy__stc__scb__tgs__config__t":[2,1,18,0,3,0],
 "group__group__scb__tgs__enums.html":[2,1,18,0,4],
@@ -247,7 +249,5 @@ var NAVTREEINDEX20 =
 "group__group__smartio__enums.html#ga96fa546d7e13456f28abee35633cf53e":[2,1,20,1,4],
 "group__group__smartio__enums.html#gacfaf7f3f3da3ca7f410eaa10259e7906":[2,1,20,1,8],
 "group__group__smartio__enums.html#gada9635df8a567b5f23ff07ada7f11e52":[2,1,20,1,3],
-"group__group__smartio__enums.html#gga057185e00625a60b6ee8f788b55f6413a0021827c9bc2aee059c2f7eb6637076e":[2,1,20,1,5,25],
-"group__group__smartio__enums.html#gga057185e00625a60b6ee8f788b55f6413a003a4df1d168191613c8bfb37b0261f3":[2,1,20,1,5,7],
-"group__group__smartio__enums.html#gga057185e00625a60b6ee8f788b55f6413a0301e83bd3ec254360c18718a366bf2e":[2,1,20,1,5,4]
+"group__group__smartio__enums.html#gga057185e00625a60b6ee8f788b55f6413a0021827c9bc2aee059c2f7eb6637076e":[2,1,20,1,5,25]
 };

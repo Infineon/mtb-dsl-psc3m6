@@ -951,7 +951,6 @@ __STATIC_INLINE uint32_t Cy_RTC_ConvertDayOfWeek(uint32_t day, uint32_t month, u
     }
 
     /* Calculates Day of Week using Zeller's congruence algorithms */
-    CY_MISRA_DEVIATE_LINE('MISRA C-2012 Rule 10.3', 'Result of modulo 7 is always in range 0-6, safe narrowing from uint64_t to uint32_t');
     retVal = (uint32_t)
             (((uint64_t)day + ((((uint64_t)month + 1ULL) * 26ULL) / 10ULL) +
                 (uint64_t)year + ((uint64_t)year / 4ULL) +

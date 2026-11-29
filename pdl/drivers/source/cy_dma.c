@@ -31,11 +31,6 @@
 
 #include "cy_dma.h"
 
-CY_MISRA_DEVIATE_BLOCK_START('MISRA C-2012 Rule 11.3', 5, \
-'DW_Type will typecast to either DW_V1_Type or DW_V2_Type but not both on PDL initialization based on the target device at compile time.')
-CY_MISRA_DEVIATE_BLOCK_START('MISRA C-2012 Rule 10.8', 2, \
-'Value extracted from _VAL2FLD macro will not exceed enum range.')
-
 /*******************************************************************************
 * Function Name: Cy_DMA_Crc_Init
 ****************************************************************************//**
@@ -59,7 +54,6 @@ cy_en_dma_status_t Cy_DMA_Crc_Init(DW_Type * base, cy_stc_dma_crc_config_t const
 #ifdef CY_IP_MXDW
     if((NULL != base) && (NULL != crcConfig) )
 #else
-    CY_MISRA_DEVIATE_LINE('MISRA C-2012 Rule 14.3','Intentional check for the macro CY_DW_CRC.');
     if((NULL != base) && (NULL != crcConfig) && (CY_DW_CRC == 1UL))
 #endif /* CY_IP_MXDW */
     {
@@ -183,7 +177,6 @@ cy_en_dma_status_t Cy_DMA_Descriptor_Init(cy_stc_dma_descriptor_t * descriptor, 
                 break;
 
             case CY_DMA_CRC_TRANSFER:
-                CY_MISRA_DEVIATE_LINE('MISRA C-2012 Rule 14.3','CY_DW_CRC is available for all PSC devices.');
                 if (CY_DW_CRC != 0UL)
                 {
                     CY_ASSERT_L2(CY_DMA_IS_LOOP_INCR_VALID(config->srcXincrement));
@@ -336,7 +329,8 @@ void Cy_DMA_Channel_DeInit(DW_Type * base, uint32_t channel)
 void Cy_DMA_Descriptor_SetNextDescriptor(cy_stc_dma_descriptor_t * descriptor, cy_stc_dma_descriptor_t const * nextDescriptor)
 {
     CY_ASSERT_L1(NULL != descriptor);
-    cy_en_dma_descriptor_type_t transferType = (cy_en_dma_descriptor_type_t) _FLD2VAL(CY_DMA_CTL_TYPE, descriptor->ctl);
+    uint32_t transferTypeValue = _FLD2VAL(CY_DMA_CTL_TYPE, descriptor->ctl);
+    cy_en_dma_descriptor_type_t transferType = (cy_en_dma_descriptor_type_t)transferTypeValue;
 
     if (transferType == CY_DMA_SINGLE_TRANSFER)
     {
@@ -383,7 +377,8 @@ cy_stc_dma_descriptor_t * Cy_DMA_Descriptor_GetNextDescriptor(cy_stc_dma_descrip
 {
     cy_stc_dma_descriptor_t * retVal = NULL;
     CY_ASSERT_L1(NULL != descriptor);
-    cy_en_dma_descriptor_type_t transferType = (cy_en_dma_descriptor_type_t) _FLD2VAL(CY_DMA_CTL_TYPE, descriptor->ctl);
+    uint32_t transferTypeValue = _FLD2VAL(CY_DMA_CTL_TYPE, descriptor->ctl);
+    cy_en_dma_descriptor_type_t transferType = (cy_en_dma_descriptor_type_t)transferTypeValue;
 
     if (transferType == CY_DMA_SINGLE_TRANSFER)
     {
@@ -436,7 +431,6 @@ void Cy_DMA_Descriptor_SetDescriptorType(cy_stc_dma_descriptor_t * descriptor, c
 {
     CY_ASSERT_L3(CY_DMA_IS_TYPE_VALID(descriptorType));
     CY_ASSERT_L1(NULL != descriptor);
-    CY_MISRA_DEVIATE_LINE('MISRA C-2012 Rule 14.3','CY_DW_CRC is available for all PSC devices.');
     if ((CY_DMA_CRC_TRANSFER != descriptorType) || (CY_DW_CRC == 1UL))
     {
         if (descriptorType != Cy_DMA_Descriptor_GetDescriptorType(descriptor)) /* Do not perform if the type is not changed */
@@ -451,8 +445,6 @@ void Cy_DMA_Descriptor_SetDescriptorType(cy_stc_dma_descriptor_t * descriptor, c
     }
 }
 
-CY_MISRA_BLOCK_END('MISRA C-2012 Rule 11.3')
-CY_MISRA_BLOCK_END('MISRA C-2012 Rule 10.8')
 
 #endif /* CY_IP_M4CPUSS_DMA, CY_IP_MXDW */
 

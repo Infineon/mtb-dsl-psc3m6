@@ -179,7 +179,13 @@ typedef enum
 * Status of the registration request.
 *
 *******************************************************************************/
+#ifdef __cplusplus
+extern "C" {
+#endif
 cy_rslt_t cy_pdl_srf_module_register(mtb_srf_context_s_t* context);
+#ifdef __cplusplus
+}
+#endif
 /** \} group_pdl_srf_funcs */
 
 #endif /* defined(COMPONENT_SECURE_DEVICE) && (CY_PDL_ENABLE_SECURE_AWARE) */

@@ -41,6 +41,8 @@
     <ParamBool id='isSmif' default='`${getBlockType(0) eq "smif"}`' />
     <ParamBool id='isSmif0' default='`${(getBlockType(0) eq "smif")&amp;&amp;(getInstNumber(getBlockType(0)) eq 0)}`' />
     <ParamBool id='isSmif1' default='`${(getBlockType(0) eq "smif")&amp;&amp;(getInstNumber(getBlockType(0)) eq 1)}`' />
+    <!-- Only SMIF v6 has separate cache-block and core AXI MPCs -->
+    <ParamBool id='isSmifIpVer6' default='`${isSmif &amp;&amp; ("6" eq getVersion())}`' />
     <ParamBool id='isSocmem' default='`${getBlockType(0) eq "socmem"}`' />
     <ParamBool id='isSram0' default='`${(getBlockType(0) eq "mxsramc")&amp;&amp;(getInstNumber(getBlockType(0)) eq 0)}`' />
     <ParamBool id='isSram1' default='`${(getBlockType(0) eq "mxsramc")&amp;&amp;(getInstNumber(getBlockType(0)) eq 1)}`' />
@@ -62,8 +64,8 @@
     <ParamString id='RegisterDefine' default='`${
       (isFlash ? "(MPC_Type*)FLASHC_MPC0" :
       (isRram ? "(MPC_Type*)RRAMC0_MPC0" :
-      (isSmif0 ? "(MPC_Type*)SMIF0_CACHE_BLOCK_CACHEBLK_AHB_MPC0" :
-      (isSmif1 ? "(MPC_Type*)SMIF1_CACHE_BLOCK_CACHEBLK_AHB_MPC0" :
+      (isSmif0 ? (isSmifIpVer6 ? "(MPC_Type*)SMIF0_CACHE_BLOCK_CACHEBLK_AHB_MPC0" : "(MPC_Type*)SMIF0_MPC0") :
+      (isSmif1 ? (isSmifIpVer6 ? "(MPC_Type*)SMIF1_CACHE_BLOCK_CACHEBLK_AHB_MPC0" : "(MPC_Type*)SMIF1_MPC0") :
       (isSocmem ? "(MPC_Type*)SOCMEM_SRAM_MPC0" :
       (isSram0 ? "(MPC_Type*)RAMC0_MPC0" :
       (isSram1 ? "(MPC_Type*)RAMC1_MPC0" :
@@ -77,8 +79,8 @@
     <ParamString id='RegisterDefineUnified' default='`${
       (isFlash ? "NULL" :
       (isRram ? "NULL" :
-      (isSmif0 ? "(MPC_Type*)SMIF0_CORE_AXI_MPC0" :
-      (isSmif1 ? "(MPC_Type*)SMIF1_CORE_AXI_MPC0" :
+      (isSmif0 ? (isSmifIpVer6 ? "(MPC_Type*)SMIF0_CORE_AXI_MPC0" : "NULL") :
+      (isSmif1 ? (isSmifIpVer6 ? "(MPC_Type*)SMIF1_CORE_AXI_MPC0" : "NULL") :
       (isSocmem ? "NULL" :
       (isSram0 ? "NULL" :
       (isSram1 ? "NULL" :

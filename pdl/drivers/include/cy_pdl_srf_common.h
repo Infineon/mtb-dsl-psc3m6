@@ -47,6 +47,10 @@
 #include "cy_pdl_srf.h"
 #include "mtb_srf.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #if (!defined(COMPONENT_SECURE_DEVICE) && (CY_PDL_ENABLE_SECURE_AWARE)) || defined(CY_DOXYGEN)
 
 /**
@@ -103,6 +107,9 @@ cy_rslt_t _Cy_PDL_Invoke_SRF(cy_pdl_invoke_srf_args* args);
 /** \} group_pdl_srf_common_funcs */
 
 #endif /* !defined(COMPONENT_SECURE_DEVICE) && (CY_PDL_ENABLE_SECURE_AWARE) */
+#ifdef __cplusplus
+}
+#endif
 #endif /* CY_SRF_DISABLE */
 
 #endif /* CY_PDL_SRF_COMMON_H */

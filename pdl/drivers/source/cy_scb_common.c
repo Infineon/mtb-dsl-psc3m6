@@ -87,7 +87,18 @@ uint32_t Cy_SCB_GetNumInTxFifo(CySCB_Type const *base)
 uint32_t Cy_SCB_GetFifoSize(CySCB_Type const *base)
 {
 #if((defined (CY_IP_MXSCB_VERSION) && (CY_IP_MXSCB_VERSION>=2)) || defined (CY_IP_MXS22SCB))
-    {return (((uint32_t)(CY_SCB_FIFO_SIZE)) >> _FLD2VAL(SCB_CTRL_MEM_WIDTH, SCB_CTRL(base)));}
+#if defined (SCB_GET_FIFO_SIZE)
+    /* The FIFO depth of each SCB instance is device specific (cy_device.h) */
+    uint32_t fifoSize = SCB_GET_FIFO_SIZE(base);
+
+    if (0UL == fifoSize)
+    {
+        fifoSize = CY_SCB_FIFO_SIZE;
+    }
+#else
+    uint32_t fifoSize = CY_SCB_FIFO_SIZE;
+#endif /* defined (SCB_GET_FIFO_SIZE) */
+    return (fifoSize >> _FLD2VAL(SCB_CTRL_MEM_WIDTH, SCB_CTRL(base)));
 #elif(defined (CY_IP_MXSCB_VERSION) && (CY_IP_MXSCB_VERSION==1))
     {return (_FLD2BOOL(SCB_CTRL_BYTE_MODE, SCB_CTRL(base)) ? (CY_SCB_FIFO_SIZE) : (CY_SCB_FIFO_SIZE / 2UL));}
 #else

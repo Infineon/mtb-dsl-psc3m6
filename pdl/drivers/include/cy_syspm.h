@@ -1030,7 +1030,7 @@ extern "C" {
 /** The internal define of the unlock value for the PMIC functions */
 #define CY_SYSPM_PMIC_UNLOCK_KEY                    (0x3AU)
 
-#if defined (CY_IP_MXS22SRSS) && (CY_IP_MXS22SRSS_VERSION == 2UL) && (CY_IP_MXS22SRSS_VERSION_MINOR == 1UL) && defined (CY_DEVICE_PSB3)
+#if defined (CY_IP_MXS22SRSS) && (CY_IP_MXS22SRSS_VERSION == 2UL) && (CY_IP_MXS22SRSS_VERSION_MINOR == 1UL)
 
 /** The internal define of the first wakeup pin bit used in the
 * Cy_SysPm_SetHibernateWakeupSource() function
@@ -1094,11 +1094,11 @@ extern "C" {
 */
 #define CY_SYSPM_HIB_WAKEUP_LPCOMP1_POS             (8UL)
 
-#endif /* defined (CY_IP_MXS22SRSS) && (CY_IP_MXS22SRSS_VERSION == 2UL) && (CY_IP_MXS22SRSS_VERSION_MINOR == 1UL) && defined (CY_DEVICE_PSB3) */
+#endif /* defined (CY_IP_MXS22SRSS) && (CY_IP_MXS22SRSS_VERSION == 2UL) && (CY_IP_MXS22SRSS_VERSION_MINOR == 1UL) */
 
 #if defined (CY_IP_MXS40SSRSS) || defined (CY_IP_MXS22SRSS) || defined (CY_DOXYGEN)
 
-#if defined (CY_IP_MXS22SRSS) && (CY_IP_MXS22SRSS_VERSION == 2UL) && (CY_IP_MXS22SRSS_VERSION_MINOR == 1UL) && defined (CY_DEVICE_PSB3)
+#if defined (CY_IP_MXS22SRSS) && (CY_IP_MXS22SRSS_VERSION == 2UL) && (CY_IP_MXS22SRSS_VERSION_MINOR == 1UL)
 
 /**
 * The internal define of the first wake-up pin value
@@ -1281,10 +1281,10 @@ extern "C" {
 * used in the Cy_SysPm_SetHibernateWakeupSource() function
 */
 #define CY_SYSPM_HIB_WAKEUP_RTC_MASK    SRSS_PWR_HIB_WAKE_CTL_HIB_WAKE_RTC_Msk
-#endif /*(CY_IP_MXS22SRSS_VERSION == 2UL) && (CY_IP_MXS22SRSS_VERSION_MINOR == 1UL) && defined (CY_DEVICE_PSB3)*/
+#endif /*(CY_IP_MXS22SRSS_VERSION == 2UL) && (CY_IP_MXS22SRSS_VERSION_MINOR == 1UL)*/
 #endif /*(CY_IP_MXS40SSRSS) || defined (CY_IP_MXS22SRSS)*/
 
-#if defined (CY_IP_MXS22SRSS) && (CY_IP_MXS22SRSS_VERSION == 2UL) && (CY_IP_MXS22SRSS_VERSION_MINOR >= 1UL)
+#if defined (CY_IP_MXS22SRSS) && (CY_IP_MXS22SRSS_VERSION == 2UL) && (CY_IP_MXS22SRSS_VERSION_MINOR == 1UL)
 #define CY_SYSPM_HIB_WAKEUP_SOURCE_MASK    ((uint32_t)CY_SYSPM_HIBERNATE_PIN0_LOW    | (uint32_t)CY_SYSPM_HIBERNATE_PIN0_HIGH |\
                                             (uint32_t)CY_SYSPM_HIBERNATE_PIN1_LOW    | (uint32_t)CY_SYSPM_HIBERNATE_PIN1_HIGH |\
                                             (uint32_t)CY_SYSPM_HIBERNATE_PIN2_LOW    | (uint32_t)CY_SYSPM_HIBERNATE_PIN2_HIGH |\
@@ -1427,7 +1427,7 @@ typedef enum
 */
 #if defined (CY_IP_MXS40SSRSS) || defined (CY_IP_MXS22SRSS) || defined (CY_DOXYGEN)
 
-#if defined (CY_IP_MXS22SRSS) && (CY_IP_MXS22SRSS_VERSION == 2UL) && (CY_IP_MXS22SRSS_VERSION_MINOR >= 1UL)
+#if defined (CY_IP_MXS22SRSS) && (CY_IP_MXS22SRSS_VERSION == 2UL) && (CY_IP_MXS22SRSS_VERSION_MINOR == 1UL)
 typedef enum
 {
      /** Configure a low logic level for the first wakeup-pin. See device datasheet for specific pin. */
@@ -2247,6 +2247,9 @@ cy_en_syspm_status_t Cy_SysPm_SetSRAMPwrMode(cy_en_syspm_sram_index_t sramNum, c
 * \return
 * The current power mode. See \ref group_syspm_return_status.
 *
+* \note
+* CM33 status read is not supported on PSE867.
+*
 * \funcusage
 * \snippet syspm/snippet/main.c snippet_Cy_SysPm_ReadStatus
 *
@@ -2260,33 +2263,6 @@ uint32_t Cy_SysPm_ReadStatus(void);
 * \{
 */
 
-
-/*******************************************************************************
-* Function Name: Cy_SysPm_DeepSleepSetup
-****************************************************************************//**
-*
-* Sets the startup deepsleep mode of \ref cy_DeepSleepMode variable.
-*
-* \param deepSleepMode
-* CY_SYSPM_MODE_DEEPSLEEP or CY_SYSPM_MODE_DEEPSLEEP_RAM or CY_SYSPM_MODE_DEEPSLEEP_OFF
-*
-* \note This API does not take into account any run-time deepsleep mode updates.
-* Should any updates occur, \ref Cy_SysPm_DeepSleepUpdate must be called afterwards
-* on the CM33_NS and CM55.
-*
-*******************************************************************************/
-void Cy_SysPm_DeepSleepSetup(cy_en_syspm_deep_sleep_mode_t deepSleepMode);
-
-/*******************************************************************************
-* Function Name: Cy_SysPm_DeepSleepUpdate
-****************************************************************************//**
-*
-* Gets deepsleep mode and updates \ref cy_DeepSleepMode variable.
-*
-* Updates global variables used by the \ref Cy_SysPm_CpuEnterDeepSleep().
-*
-*******************************************************************************/
-void Cy_SysPm_DeepSleepUpdate (void);
 
 
 /*******************************************************************************
@@ -3357,6 +3333,20 @@ void Cy_SysPm_SetHibernateWakeupSource(uint32_t wakeupSource);
 void Cy_SysPm_ClearHibernateWakeupSource(uint32_t wakeupSource);
 
 #if defined (CY_IP_MXS40SSRSS) || defined (CY_IP_MXS22SRSS) || (defined (CY_IP_MXS40SRSS) && (CY_IP_MXS40SRSS_VERSION == 3u) && defined (CY_IP_MXS40SRSS_VERSION_MINOR) && (CY_IP_MXS40SRSS_VERSION_MINOR >= 3u)) || defined (CY_DOXYGEN)
+#if defined (CY_IP_MXS22SRSS) && (CY_IP_MXS22SRSS_VERSION == 2)
+/*******************************************************************************
+* Function Name: Cy_SysPm_GetHibernateWakeupCause
+****************************************************************************//**
+*
+* This function gets the wakeup cause for Hibernate mode.
+*
+* \return
+* Wakeup Reason \ref uint32_t bit field of \ref cy_en_syspm_hibernate_wakeup_source_t or
+* 0 if no wakeup cause is set.
+*
+*******************************************************************************/
+uint32_t Cy_SysPm_GetHibernateWakeupCause(void);
+#else
 /*******************************************************************************
 * Function Name: Cy_SysPm_GetHibernateWakeupCause
 ****************************************************************************//**
@@ -3368,6 +3358,8 @@ void Cy_SysPm_ClearHibernateWakeupSource(uint32_t wakeupSource);
 *
 *******************************************************************************/
 cy_en_syspm_hibernate_wakeup_source_t Cy_SysPm_GetHibernateWakeupCause(void);
+
+#endif
 
 /*******************************************************************************
 * Function Name: Cy_SysPm_ClearHibernateWakeupCause
@@ -4471,8 +4463,8 @@ __STATIC_INLINE cy_en_syspm_status_t Cy_SysPm_CoreBuckSetVoltage(cy_en_syspm_cor
 *******************************************************************************/
 __STATIC_INLINE cy_en_syspm_core_buck_voltage_t Cy_SysPm_CoreBuckGetVoltage(void)
 {
-    CY_MISRA_DEVIATE_LINE('MISRA C-2012 Rule 10.8','Intentional typecast to cy_en_syspm_core_buck_voltage_t enum.');
-    return (cy_en_syspm_core_buck_voltage_t)(_FLD2VAL(SRSS_PWR_CBUCK_CTL_CBUCK_VSEL, SRSS_PWR_CBUCK_CTL));
+    uint32_t regValue = _FLD2VAL(SRSS_PWR_CBUCK_CTL_CBUCK_VSEL, SRSS_PWR_CBUCK_CTL);
+    return (cy_en_syspm_core_buck_voltage_t)regValue;
 }
 
 /*******************************************************************************
@@ -4505,8 +4497,8 @@ __STATIC_INLINE void Cy_SysPm_CoreBuckSetMode(cy_en_syspm_core_buck_mode_t mode)
 *******************************************************************************/
 __STATIC_INLINE cy_en_syspm_core_buck_mode_t Cy_SysPm_CoreBuckGetMode(void)
 {
-    CY_MISRA_DEVIATE_LINE('MISRA C-2012 Rule 10.8','Intentional typecast to cy_en_syspm_core_buck_mode_t enum.');
-    return (cy_en_syspm_core_buck_mode_t)(_FLD2VAL(SRSS_PWR_CBUCK_CTL_CBUCK_MODE, SRSS_PWR_CBUCK_CTL));
+    uint32_t regValue = _FLD2VAL(SRSS_PWR_CBUCK_CTL_CBUCK_MODE, SRSS_PWR_CBUCK_CTL);
+    return (cy_en_syspm_core_buck_mode_t)regValue;
 }
 
 
@@ -4568,7 +4560,9 @@ cy_en_syspm_core_inrush_limit_t Cy_SysPm_CoreBuckGetInrushLimit(void);
 * see \ref cy_en_syspm_status_t.
 *
 *******************************************************************************/
+#if defined (CY_DOXYGEN)
 cy_en_syspm_status_t Cy_SysPm_CoreBuckConfig(cy_stc_syspm_core_buck_params_t *config);
+#endif /* defined (CY_DOXYGEN) */
 
 /*******************************************************************************
 * Function Name: Cy_SysPm_LdoExtraRequesterConfig
@@ -4630,6 +4624,31 @@ cy_en_syspm_status_t Cy_SysPm_MiscLdoStatus(void);
 *
 *******************************************************************************/
 cy_en_syspm_status_t Cy_SysPm_MiscLdoConfigure(cy_stc_syspm_miscldo_params_t *miscLdoParam);
+#if (CY_IP_MXS22SRSS_VERSION_MINOR >= 2)
+/*******************************************************************************
+* Function Name: Cy_SysPm_MiscLdoConfigureSelective
+****************************************************************************//**
+*
+* Enables or disables selected MISCLDO regulators.
+*
+* \param miscLdoParam
+* Structure containing the MISCLDO configuration,
+* \ref cy_stc_syspm_miscldo_params_t. The miscLdoEnable value is applied only
+* to the regulators selected by miscLdoMask. Unselected regulators retain their
+* current state.
+*
+* \param miscLdoMask
+* Enable-control mask selecting the MISCLDO regulators to modify. Use
+* CY_SYSPM_MISCLDO1_MASK, CY_SYSPM_MISCLDO2_MASK, CY_SYSPM_MISCLDO3_MASK,
+* or any valid combination. CY_SYSPM_MISCLDO_ALL_MASK selects all regulators.
+*
+* \return
+* see \ref cy_en_syspm_status_t.
+*
+*******************************************************************************/
+cy_en_syspm_status_t Cy_SysPm_MiscLdoConfigureSelective(cy_stc_syspm_miscldo_params_t *miscLdoParam,
+                                                         uint32_t miscLdoMask);
+#endif /* (CY_IP_MXS22SRSS_VERSION_MINOR >= 2) */
 #endif
 
 /**
@@ -4938,6 +4957,7 @@ bool Cy_SysPm_DeepSleepIoIsFrozen(void);
 *******************************************************************************/
 void Cy_SysPm_DeepSleepIoUnfreeze(void);
 
+#if defined (CY_IP_MXS22SRSS) || defined (CY_DOXYGEN)
 /*******************************************************************************
 * Function Name: Cy_SysPm_SystemTransitionInitiate
 ****************************************************************************//**
@@ -4999,6 +5019,7 @@ cy_en_syspm_status_t Cy_SysPm_SystemTransitionInitiate(void);
 *
 *******************************************************************************/
 cy_en_syspm_status_t Cy_SysPm_SystemTransitionFinalize(void);
+#endif /* defined (CY_IP_MXS22SRSS) || defined (CY_DOXYGEN) */
 
 #endif  /* defined (CY_IP_MXS40SSRSS) || defined (CY_IP_MXS22SRSS) || defined (CY_DOXYGEN) */
 

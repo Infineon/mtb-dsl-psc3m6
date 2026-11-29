@@ -236,28 +236,28 @@
       <ConfigArray name="afe_gain_config" type="cy_stc_hppass_afe_config_t" const="false" public="true" include="true">
         <!-- Config 0 -->
         <ConfigStruct type="cy_stc_hppass_afe_config_t" const="false" public="true" include="true">
-          <Member name="afe_gain" value="`${config0_gain}`" />
+          <Member name="afe_gain" value="`${(config0_outputMode eq CY_HPPASS_AFE_INT_SEIN_SEOUT_UGB) ? &quot;CY_HPPASS_AFE_GAIN_UGB&quot; : config0_gain}`" />
           <Member name="pIn" value="`${config0_posInput}`" />
           <Member name="nIn" value="`${config0_negInput}`" />
           <Member name="output_mode" value="`${config0_outputMode}`" />
         </ConfigStruct>
         <!-- Config 1 -->
         <ConfigStruct type="cy_stc_hppass_afe_config_t" const="false" public="true" include="true">
-          <Member name="afe_gain" value="`${config1_gain}`" />
+          <Member name="afe_gain" value="`${(config1_outputMode eq CY_HPPASS_AFE_INT_SEIN_SEOUT_UGB) ? &quot;CY_HPPASS_AFE_GAIN_UGB&quot; : config1_gain}`" />
           <Member name="pIn" value="`${config1_posInput}`" />
           <Member name="nIn" value="`${config1_negInput}`" />
           <Member name="output_mode" value="`${config1_outputMode}`" />
         </ConfigStruct>
         <!-- Config 2 -->
         <ConfigStruct type="cy_stc_hppass_afe_config_t" const="false" public="true" include="true">
-          <Member name="afe_gain" value="`${config2_gain}`" />
+          <Member name="afe_gain" value="`${(config2_outputMode eq CY_HPPASS_AFE_INT_SEIN_SEOUT_UGB) ? &quot;CY_HPPASS_AFE_GAIN_UGB&quot; : config2_gain}`" />
           <Member name="pIn" value="`${config2_posInput}`" />
           <Member name="nIn" value="`${config2_negInput}`" />
           <Member name="output_mode" value="`${config2_outputMode}`" />
         </ConfigStruct>
         <!-- Config 3 (v3 only) -->
         <ConfigStruct type="cy_stc_hppass_afe_config_t" const="false" public="true" include="`${!isV4}`">
-          <Member name="afe_gain" value="`${config3_gain}`" />
+          <Member name="afe_gain" value="`${(config3_outputMode eq CY_HPPASS_AFE_INT_SEIN_SEOUT_UGB) ? &quot;CY_HPPASS_AFE_GAIN_UGB&quot; : config3_gain}`" />
           <Member name="pIn" value="`${config3_posInput}`" />
           <Member name="nIn" value="`${config3_negInput}`" />
           <Member name="output_mode" value="`${config3_outputMode}`" />

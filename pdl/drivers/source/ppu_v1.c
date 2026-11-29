@@ -1,3 +1,6 @@
+/* POLARIS EXCLUSION GUARD — this driver references registers / typedefs not present on POLARIS.
+ * Compile to an empty translation unit until the driver is properly ported. */
+#if !defined(COMPONENT_POLARIS)
 /***************************************************************************//**
 * \file ppu_v1.c
 * \version 1.0
@@ -137,30 +140,32 @@ enum ppu_v1_mode ppu_v1_get_power_mode(struct ppu_v1_reg *ppu)
 {
     fwk_assert(ppu != NULL);
 
-    return (enum ppu_v1_mode)(ppu->PWSR & PPU_V1_PWSR_PWR_STATUS);
+    uint32_t powerMode = ppu->PWSR & PPU_V1_PWSR_PWR_STATUS;
+    return (enum ppu_v1_mode)powerMode;
 }
 
 enum ppu_v1_mode ppu_v1_get_programmed_power_mode(struct ppu_v1_reg *ppu)
 {
     fwk_assert(ppu != NULL);
 
-    return (enum ppu_v1_mode)(ppu->PWPR & PPU_V1_PWPR_POLICY);
+    uint32_t powerMode = ppu->PWPR & PPU_V1_PWPR_POLICY;
+    return (enum ppu_v1_mode)powerMode;
 }
 
 enum ppu_v1_opmode ppu_v1_get_operating_mode(struct ppu_v1_reg *ppu)
 {
     fwk_assert(ppu != NULL);
 
-    return (enum ppu_v1_opmode)
-        ((ppu->PWSR & PPU_V1_PWSR_OP_STATUS) >> PPU_V1_PWSR_OP_STATUS_POS);
+    uint32_t opMode = (ppu->PWSR & PPU_V1_PWSR_OP_STATUS) >> PPU_V1_PWSR_OP_STATUS_POS;
+    return (enum ppu_v1_opmode)opMode;
 }
 
 enum ppu_v1_opmode ppu_v1_get_programmed_operating_mode(struct ppu_v1_reg *ppu)
 {
     fwk_assert(ppu != NULL);
 
-    return (enum ppu_v1_opmode)
-        ((ppu->PWPR & PPU_V1_PWPR_OP_POLICY) >> PPU_V1_PWPR_OP_POLICY_POS);
+    uint32_t opMode = (ppu->PWPR & PPU_V1_PWPR_OP_POLICY) >> PPU_V1_PWPR_OP_POLICY_POS;
+    return (enum ppu_v1_opmode)opMode;
 }
 
 bool ppu_v1_is_dynamic_enabled(struct ppu_v1_reg *ppu)
@@ -299,9 +304,10 @@ enum ppu_v1_edge_sensitivity ppu_v1_get_input_edge_sensitivity(
     fwk_assert(ppu != NULL);
     fwk_assert(ppu_mode < PPU_V1_MODE_COUNT);
 
-    return (enum ppu_v1_edge_sensitivity)(
+    uint32_t edgeSensitivity =
             (ppu->IESR >> ((uint32_t)ppu_mode * (uint32_t)PPU_V1_BITS_PER_EDGE_SENSITIVITY)) &
-            (uint32_t)PPU_V1_EDGE_SENSITIVITY_MASK);
+            (uint32_t)PPU_V1_EDGE_SENSITIVITY_MASK;
+    return (enum ppu_v1_edge_sensitivity)edgeSensitivity;
 }
 
 void ppu_v1_ack_power_active_edge_interrupt(struct ppu_v1_reg *ppu,
@@ -339,9 +345,10 @@ enum ppu_v1_edge_sensitivity ppu_v1_get_op_active_edge_sensitivity(
     fwk_assert(ppu != NULL);
     fwk_assert(op_devactive < PPU_V1_OP_DEVACTIVE_COUNT);
 
-    return (enum ppu_v1_edge_sensitivity)(
+    uint32_t edgeSensitivity =
             (ppu->OPSR >> ((uint32_t)op_devactive * (uint32_t)PPU_V1_BITS_PER_EDGE_SENSITIVITY)) &
-            (uint32_t)PPU_V1_EDGE_SENSITIVITY_MASK);
+            (uint32_t)PPU_V1_EDGE_SENSITIVITY_MASK;
+    return (enum ppu_v1_edge_sensitivity)edgeSensitivity;
 }
 
 void ppu_v1_ack_op_active_edge_interrupt(struct ppu_v1_reg *ppu,
@@ -392,3 +399,6 @@ unsigned int ppu_v1_get_failure_device_id(struct ppu_v1_reg *ppu)
 }
 
 #endif /* CY_IP_MXS28SRSS */
+
+
+#endif /* !defined(COMPONENT_POLARIS) — POLARIS EXCLUSION GUARD */

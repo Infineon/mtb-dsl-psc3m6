@@ -52,10 +52,12 @@
     <ParamString id="cfgName" name="cfgName" group="Internal" default="`${INST_NAME}`_config" visible="`${debug}`" editable="false" desc="" />
     <ParamRange id="inst" name="inst" group="Internal" default="`${getInstNumber(&quot;ch&quot;)}`" min="0" max="35" resolution="1" visible="`${debug}`" editable="false" desc="" />
     <ParamString id="firChanIdx" name="firChanIdx" group="Internal" default="`${INST_NAME}`_FIR_CHAN_IDX" visible="`${debug}`" editable="false" desc="" />
-    <ParamString id="sampType" name="sampRsc" group="Internal" default="`${(inst &gt;= 12) ? &quot;Muxed&quot; : &quot;Direct&quot;}`" visible="`${debug}`" editable="false" desc="" />
-    <ParamString id="sampId" name="sampId" group="Internal" default="`${(inst &gt;= 12) ? &quot;hppass_sar_mux_samp&quot; : &quot;hppass_sar_dir_samp&quot;}`" visible="`${debug}`" editable="false" desc="" />
-    <ParamRange id="sampInst" name="sampInst" group="Internal" default="`${(inst &gt;= 12) ? (inst - 12)/6 : inst}`" min="0" max="35" resolution="1" visible="`${debug}`" editable="false" desc="" />
-    <ParamString id="sampRsc" name="sampRsc" group="Internal" default="pass[0].sar[0].`${(inst &gt;= 12) ? &quot;muxed_sampler[&quot; . sampInst . &quot;]&quot; : &quot;dir_sampler[&quot; . sampInst . &quot;]&quot;}`" visible="`${debug}`" editable="false" desc="" />
+    <ParamBool id="isV4" name="isV4" group="Internal" default="`${getVersion() &gt;= 4}`" visible="`${debug}`" editable="false" desc="True for MCPASS v4, which has no Direct Samplers - all SAR channels use Muxed Samplers." />
+    <ParamBool id="isMuxed" name="isMuxed" group="Internal" default="`${isV4 || (inst &gt;= 12)}`" visible="`${debug}`" editable="false" desc="" />
+    <ParamString id="sampType" name="sampRsc" group="Internal" default="`${isMuxed ? &quot;Muxed&quot; : &quot;Direct&quot;}`" visible="`${debug}`" editable="false" desc="" />
+    <ParamString id="sampId" name="sampId" group="Internal" default="`${isMuxed ? &quot;hppass_sar_mux_samp&quot; : &quot;hppass_sar_dir_samp&quot;}`" visible="`${debug}`" editable="false" desc="" />
+    <ParamRange id="sampInst" name="sampInst" group="Internal" default="`${isV4 ? (inst/8) : (isMuxed ? (inst - 12)/6 : inst)}`" min="0" max="35" resolution="1" visible="`${debug}`" editable="false" desc="" />
+    <ParamString id="sampRsc" name="sampRsc" group="Internal" default="pass[0].sar[0].`${isMuxed ? &quot;muxed_sampler[&quot; . sampInst . &quot;]&quot; : &quot;dir_sampler[&quot; . sampInst . &quot;]&quot;}`" visible="`${debug}`" editable="false" desc="" />
     <ParamBool id="even" name="even" group="Internal" default="`${0 == (sampInst % 2)}`" visible="`${debug}`" editable="false" desc="" />
 
     <!--General-->
@@ -102,14 +104,17 @@
     <ParamString id="sarRsc" name="sarRsc" group="Internal" default="`${&quot;pass[0].sar[0]&quot;}`" visible="`${debug}`" editable="false" desc="" />
     <ParamBool id="isSarUsed" name="isSarUsed" group="Internal" default="`${isBlockUsed(sarRsc)}`" visible="`${debug}`" editable="false" desc="" />
 
-    <!-- PSC3M6 analog pins mapping: P7.4=ch13, P7.5=ch14, P7.6=ch25, P7.7=ch26, P8.0=ch31, P8.2=ch32, P8.4=ch19, P8.5=ch20 -->
-    <ParamBool id="gpio" name="gpio" group="Internal" default="`${(inst == 13) || (inst == 14) || (inst == 25) || (inst == 26) || (inst == 31) || (inst == 32) || (inst == 19) || (inst == 20)}`" visible="`${debug}`" editable="false" desc="" />
-    <ParamRange id="gpioPort" name="gpioPort" group="Internal" default="`${((inst == 13) || (inst == 14) || (inst == 25) || (inst == 26)) ? 7 : 8}`" min="0" max="15" resolution="1" visible="`${debug}`" editable="false" desc="" />
-    <ParamRange id="gpioPin" name="gpioPin" group="Internal" default="`${((inst == 13) * 4) + ((inst == 14) * 5) + ((inst == 25) * 6) + ((inst == 26) * 7) + ((inst == 31) * 0) + ((inst == 32) * 2) + ((inst == 19) * 4) + ((inst == 20) * 5)}`" min="0" max="15" resolution="1" visible="`${debug}`" editable="false" desc="" />
-    <ParamString id="gpioRsc" name="gpioRsc" group="Internal" default="ioss[0].port[`${gpioPort}`].pin[`${gpioPin}`]" visible="`${debug}`" editable="false" desc="" />
-    <ParamString id="gpioName" name="gpioName" group="Internal" default="P`${gpioPort}`[`${gpioPin}`]" visible="`${debug}`" editable="false" desc="" />
-    <ParamBool id="isGpioUsed" name="isGpioUsed" group="Internal" default="`${gpio ? isBlockUsed(gpioRsc) : false}`" visible="`${debug}`" editable="false" desc="" />
+    <!-- Device-driven analog pin mapping: derived from the device resource DB's actual GPIO binding for
+         this SAR channel (rscNameLoc, e.g. "P8.2"), instead of a hardcoded per-instance table. This
+         correctly scopes GPIO enforcement to whichever pins are genuinely bonded on the active silicon
+         (e.g. PSC3M6, BOY1), avoiding bogus DRCs for channels that have no real GPIO pin on a given device. -->
     <ParamString id="rscNameLoc" name="rscNameLoc" group="Internal" default="`${getBlockDisplayName(&quot;pass[0].sar[0].ch[&quot; . inst . &quot;]&quot;, false)}`" visible="`${debug}`" editable="false" desc="" />
+    <ParamBool id="gpio" name="gpio" group="Internal" default="`${hasMatch(rscNameLoc, &quot;^P[0-9]+\\.[0-9]+$&quot;)}`" visible="`${debug}`" editable="false" desc="" />
+    <ParamRange id="gpioPort" name="gpioPort" group="Internal" default="`${gpio ? splitAt(splitAt(rscNameLoc, 0, &quot;.&quot;), 1, &quot;P&quot;) : 0}`" min="0" max="15" resolution="1" visible="`${debug}`" editable="false" desc="" />
+    <ParamRange id="gpioPin" name="gpioPin" group="Internal" default="`${gpio ? splitAt(rscNameLoc, 1, &quot;.&quot;) : 0}`" min="0" max="15" resolution="1" visible="`${debug}`" editable="false" desc="" />
+    <ParamString id="gpioRsc" name="gpioRsc" group="Internal" default="ioss[0].port[`${gpioPort}`].pin[`${gpioPin}`]" visible="`${debug}`" editable="false" desc="" />
+    <ParamString id="gpioName" name="gpioName" group="Internal" default="`${rscNameLoc}`" visible="`${debug}`" editable="false" desc="" />
+    <ParamBool id="isGpioUsed" name="isGpioUsed" group="Internal" default="`${gpio ? isBlockUsed(gpioRsc) : false}`" visible="`${debug}`" editable="false" desc="" />
     <ParamString id="rscName" name="rscName" group="Internal" default="`${(rscNameLoc eq &quot;P8.2&quot;) ? &quot;P8_2&quot; : ((rscNameLoc eq &quot;P8.0&quot;) ? &quot;P8_0&quot; : rscNameLoc)}`" visible="`${debug}`" editable="false" desc="" />
     <ParamBool id="rscNameOk" name="rscNameOk" group="Internal" default="`${hasMatch(rscName, &quot;(^[_]+[0-9a-zA-Z]|^[a-zA-Z])[0-9a-zA-Z_]*$&quot;)}`" visible="`${debug}`" editable="false" desc="" />
     <ParamString id="sarChanInstNameParam" name="Instance Name" group="Internal" default="`${INST_NAME}`" visible="false" editable="false" desc="" />

@@ -231,8 +231,8 @@ Functions</h2></td></tr>
 <div class="line">        (void)<a class="code hl_function" href="group__group__sysint__functions.html#ga6628d90db5d0e0e8801535e2f1519266">Cy_SysInt_SetVector</a>(intrCfg.intrSrc, &amp;Interrupt_Handler_Port0);</div>
 <div class="line">    }</div>
 <div class="line"> </div>
-<div class="ttc" id="agroup__group__sysint__functions_html_ga6628d90db5d0e0e8801535e2f1519266"><div class="ttname"><a href="group__group__sysint__functions.html#ga6628d90db5d0e0e8801535e2f1519266">Cy_SysInt_SetVector</a></div><div class="ttdeci">cy_israddress Cy_SysInt_SetVector(IRQn_Type IRQn, cy_israddress userIsr)</div><div class="ttdoc">Changes the ISR vector for the interrupt.</div><div class="ttdef"><b>Definition:</b> cy_sysint_v2.c:110</div></div>
-<div class="ttc" id="agroup__group__sysint__functions_html_gac3feeb7969667eebe109ecab98dbfbb2"><div class="ttname"><a href="group__group__sysint__functions.html#gac3feeb7969667eebe109ecab98dbfbb2">Cy_SysInt_GetVector</a></div><div class="ttdeci">cy_israddress Cy_SysInt_GetVector(IRQn_Type IRQn)</div><div class="ttdoc">Gets the address of the current ISR vector for the interrupt.</div><div class="ttdef"><b>Definition:</b> cy_sysint_v2.c:136</div></div>
+<div class="ttc" id="agroup__group__sysint__functions_html_ga6628d90db5d0e0e8801535e2f1519266"><div class="ttname"><a href="group__group__sysint__functions.html#ga6628d90db5d0e0e8801535e2f1519266">Cy_SysInt_SetVector</a></div><div class="ttdeci">cy_israddress Cy_SysInt_SetVector(IRQn_Type IRQn, cy_israddress userIsr)</div><div class="ttdoc">Changes the ISR vector for the interrupt.</div><div class="ttdef"><b>Definition:</b> cy_sysint_v2.c:108</div></div>
+<div class="ttc" id="agroup__group__sysint__functions_html_gac3feeb7969667eebe109ecab98dbfbb2"><div class="ttname"><a href="group__group__sysint__functions.html#gac3feeb7969667eebe109ecab98dbfbb2">Cy_SysInt_GetVector</a></div><div class="ttdeci">cy_israddress Cy_SysInt_GetVector(IRQn_Type IRQn)</div><div class="ttdoc">Gets the address of the current ISR vector for the interrupt.</div><div class="ttdef"><b>Definition:</b> cy_sysint_v2.c:132</div></div>
 </div><!-- fragment --> </dd></dl>
 
 </div>
@@ -412,7 +412,7 @@ Functions</h2></td></tr>
 <div class="line">    <span class="comment">/* Enter processor user mode */</span></div>
 <div class="line">    __set_CONTROL(1);</div>
 <div class="line"> </div>
-<div class="ttc" id="agroup__group__sysint__functions_html_gab2c1e70c5151e021f2e7283408617acd"><div class="ttname"><a href="group__group__sysint__functions.html#gab2c1e70c5151e021f2e7283408617acd">Cy_SysInt_SoftwareTrig</a></div><div class="ttdeci">void Cy_SysInt_SoftwareTrig(IRQn_Type IRQn)</div><div class="ttdoc">Triggers an interrupt using software (Not applicable for CM0+).</div><div class="ttdef"><b>Definition:</b> cy_sysint_v2.c:159</div></div>
+<div class="ttc" id="agroup__group__sysint__functions_html_gab2c1e70c5151e021f2e7283408617acd"><div class="ttname"><a href="group__group__sysint__functions.html#gab2c1e70c5151e021f2e7283408617acd">Cy_SysInt_SoftwareTrig</a></div><div class="ttdeci">void Cy_SysInt_SoftwareTrig(IRQn_Type IRQn)</div><div class="ttdoc">Triggers an interrupt using software (Not applicable for CM0+).</div><div class="ttdef"><b>Definition:</b> cy_sysint_v2.c:155</div></div>
 </div><!-- fragment --></dd></dl>
 <dl class="section note"><dt>Note</dt><dd>Only privileged software can enable unprivileged access to the Software Trigger Interrupt Register (STIR). This function is not available for devices with an M7 CPU. </dd></dl>
 

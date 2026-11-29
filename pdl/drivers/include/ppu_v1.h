@@ -280,6 +280,9 @@ enum ppu_v1_edge_sensitivity {
  * Initializes the PPU by masking all interrupts and acknowledging any
  * previously pending interrupt.
  */
+#ifdef __cplusplus
+extern "C" {
+#endif
 void ppu_v1_init(struct ppu_v1_reg *ppu);
 
 /*
@@ -491,6 +494,10 @@ unsigned int ppu_v1_get_arch_id(struct ppu_v1_reg *ppu);
  * Get the ID(s) of device that denied Deepsleep
  */
 unsigned int ppu_v1_get_failure_device_id(struct ppu_v1_reg *ppu);
+
+#ifdef __cplusplus
+}
+#endif
 
 /*
  * \endcond

@@ -30,7 +30,8 @@
 <PersonalityTemplate id="hppass_sar_seq_grp" name="SAR Sequencer Group" version="2.0" xmlns="http://cypress.com/xsd/cyhwpersonality_v12">
   <FittingRules>
     <MappingRules>
-      <IpBlock name="mxs40mcpass" />
+      <IpBlock name="mxs40mcpass" version="3" />
+      <IpBlock name="mxs40mcpass" version="4" />
       <Resource name="pass\.sar\.seq\.grp"/>
     </MappingRules>
   </FittingRules>
@@ -99,40 +100,48 @@
       <ParamRange id="prevIdx$idx" name="prevIdx$idx" group="Muxed Samplers/Sampler $idx" default="`${0 == $idx ? 0 : $idx - 1}`" min="0" max="2" resolution="1" visible="`${debug}`" editable="false" desc="" />
       <ParamBool id="prevValid$idx" name="prevValid$idx" group="Muxed Samplers/Sampler $idx" default="`${!even$idx &amp;&amp; getParamValue(&quot;muxValid&quot; . prevIdx$idx)}`" visible="`${debug}`" editable="false" desc="" />
       <ParamString id="prevMuxSampSel$idx" name="prevMuxSampSel$idx" group="Muxed Samplers/Sampler $idx" default="`${even$idx ? &quot;&quot; : &quot;muxSampSel&quot; . prevIdx$idx}`" visible="`${debug}`" editable="false" desc="" />
-      <ParamRange id="prevChanIdx$idx" name="prevChanIdx$idx" group="Muxed Samplers/Sampler $idx" default="`${even$idx || !prevValid$idx ? 0 : getParamValue(prevMuxSampSel$idx) + 12 + ($idx - 1) * 6}`" min="0" max="34" resolution="1" visible="`${debug}`" editable="false" desc="" />
+      <ParamRange id="prevChanIdx$idx" name="prevChanIdx$idx" group="Muxed Samplers/Sampler $idx" default="`${even$idx || !prevValid$idx ? 0 : isV4 ? (getParamValue(prevMuxSampSel$idx) + prevIdx$idx * 8) : (getParamValue(prevMuxSampSel$idx) + 12 + ($idx - 1) * 6)}`" min="0" max="34" resolution="1" visible="`${debug}`" editable="false" desc="" />
       <ParamString id="prevChanRsc$idx" name="prevChanRsc$idx" group="Muxed Samplers/Sampler $idx" default="`${even$idx ? &quot;&quot; : &quot;pass[0].sar[0].ch[&quot; . prevChanIdx$idx . &quot;]&quot;}`" visible="`${debug}`" editable="false" desc="" />
       <ParamBool id="isPrevChanDiff$idx" name="isPrevChanDiff$idx" group="Muxed Samplers/Sampler $idx" default="`${even$idx || !prevValid$idx ? false : isBlockUsed(prevChanRsc$idx) ? getExposedMember(prevChanRsc$idx, &quot;diff&quot;) : false}`" visible="`${debug}`" editable="false" desc="" />
       <ParamString id="prevMuxSampEn$idx" name="prevChanRsc$idx" group="Muxed Samplers/Sampler $idx" default="`${even$idx ? &quot;&quot; : &quot;muxSampEn&quot; . ($idx - 1)}`" visible="`${debug}`" editable="false" desc="" />
       <ParamBool id="pdMuxSamp$idx" name="pdMuxSamp$idx" group="Muxed Samplers/Sampler $idx" default="`${isPrevChanDiff$idx &amp;&amp; prevMuxSampEn$idx}`" visible="`${debug}`" editable="false" desc="" />
       <ParamBool id="muxSampEn$idx" name="Enable" group="Muxed Samplers/Sampler $idx" default="false" visible="`${!pdMuxSamp$idx}`" editable="`${!pdMuxSamp$idx}`" desc="Enable the Muxed Sampler $idx for this Group" />
       <ParamString id="muxSampEn$idxn" name="Enable" group="Muxed Samplers/Sampler $idx" default="used as negative pseudo-differential" visible="`${pdMuxSamp$idx}`" editable="false" desc="This Sampler in this Group is used as a negative pseudo-differential pair for the previous Muxed Sampler" />
-      <ParamString id="mux$idxChanRsc0" name="mux$idxChanRsc0" group="Muxed Samplers/Sampler $idx" default="pass[0].sar[0].ch[`${$idx * 6 + 12}`]" visible="`${debug}`" editable="false" desc="" />
-      <ParamString id="mux$idxChanRsc1" name="mux$idxChanRsc1" group="Muxed Samplers/Sampler $idx" default="pass[0].sar[0].ch[`${$idx * 6 + 13}`]" visible="`${debug}`" editable="false" desc="" />
-      <ParamString id="mux$idxChanRsc2" name="mux$idxChanRsc2" group="Muxed Samplers/Sampler $idx" default="pass[0].sar[0].ch[`${$idx * 6 + 14}`]" visible="`${debug}`" editable="false" desc="" />
-      <ParamString id="mux$idxChanRsc3" name="mux$idxChanRsc3" group="Muxed Samplers/Sampler $idx" default="pass[0].sar[0].ch[`${$idx * 6 + 15}`]" visible="`${debug}`" editable="false" desc="" />
-      <ParamString id="mux$idxChanRsc4" name="mux$idxChanRsc4" group="Muxed Samplers/Sampler $idx" default="pass[0].sar[0].ch[`${$idx * 6 + 16}`]" visible="`${debug}`" editable="false" desc="" />
-      <ParamString id="mux$idxChanRsc5" name="mux$idxChanRsc5" group="Muxed Samplers/Sampler $idx" default="pass[0].sar[0].ch[`${$idx * 6 + 17}`]" visible="`${debug}`" editable="false" desc="" />
+      <ParamString id="mux$idxChanRsc0" name="mux$idxChanRsc0" group="Muxed Samplers/Sampler $idx" default="pass[0].sar[0].ch[`${isV4 ? ($idx * 8 + 0) : ($idx * 6 + 12)}`]" visible="`${debug}`" editable="false" desc="" />
+      <ParamString id="mux$idxChanRsc1" name="mux$idxChanRsc1" group="Muxed Samplers/Sampler $idx" default="pass[0].sar[0].ch[`${isV4 ? ($idx * 8 + 1) : ($idx * 6 + 13)}`]" visible="`${debug}`" editable="false" desc="" />
+      <ParamString id="mux$idxChanRsc2" name="mux$idxChanRsc2" group="Muxed Samplers/Sampler $idx" default="pass[0].sar[0].ch[`${isV4 ? ($idx * 8 + 2) : ($idx * 6 + 14)}`]" visible="`${debug}`" editable="false" desc="" />
+      <ParamString id="mux$idxChanRsc3" name="mux$idxChanRsc3" group="Muxed Samplers/Sampler $idx" default="pass[0].sar[0].ch[`${isV4 ? ($idx * 8 + 3) : ($idx * 6 + 15)}`]" visible="`${debug}`" editable="false" desc="" />
+      <ParamString id="mux$idxChanRsc4" name="mux$idxChanRsc4" group="Muxed Samplers/Sampler $idx" default="pass[0].sar[0].ch[`${isV4 ? ($idx * 8 + 4) : ($idx * 6 + 16)}`]" visible="`${debug}`" editable="false" desc="" />
+      <ParamString id="mux$idxChanRsc5" name="mux$idxChanRsc5" group="Muxed Samplers/Sampler $idx" default="pass[0].sar[0].ch[`${isV4 ? ($idx * 8 + 5) : ($idx * 6 + 17)}`]" visible="`${debug}`" editable="false" desc="" />
+      <ParamString id="mux$idxChanRsc6" name="mux$idxChanRsc6" group="Muxed Samplers/Sampler $idx" default="`${isV4 ? (&quot;pass[0].sar[0].ch[&quot; . ($idx * 8 + 6) . &quot;]&quot;) : &quot;&quot;}`" visible="`${debug}`" editable="false" desc="MCPASS v4 only: 7th channel of this muxed sampler (v4 has 8 channels/sampler, v3 has 6)." />
+      <ParamString id="mux$idxChanRsc7" name="mux$idxChanRsc7" group="Muxed Samplers/Sampler $idx" default="`${isV4 ? (&quot;pass[0].sar[0].ch[&quot; . ($idx * 8 + 7) . &quot;]&quot;) : &quot;&quot;}`" visible="`${debug}`" editable="false" desc="MCPASS v4 only: 8th channel of this muxed sampler (v4 has 8 channels/sampler, v3 has 6)." />
       <ParamBool id="muxChan0Valid$idx" name="muxChan0Valid$idx" group="Muxed Samplers/Sampler $idx" default="`${hasBlock(mux$idxChanRsc0)}`" visible="`${debug}`" editable="false" desc="" />
       <ParamBool id="muxChan1Valid$idx" name="muxChan1Valid$idx" group="Muxed Samplers/Sampler $idx" default="`${hasBlock(mux$idxChanRsc1)}`" visible="`${debug}`" editable="false" desc="" />
       <ParamBool id="muxChan2Valid$idx" name="muxChan2Valid$idx" group="Muxed Samplers/Sampler $idx" default="`${hasBlock(mux$idxChanRsc2)}`" visible="`${debug}`" editable="false" desc="" />
       <ParamBool id="muxChan3Valid$idx" name="muxChan3Valid$idx" group="Muxed Samplers/Sampler $idx" default="`${hasBlock(mux$idxChanRsc3)}`" visible="`${debug}`" editable="false" desc="" />
       <ParamBool id="muxChan4Valid$idx" name="muxChan4Valid$idx" group="Muxed Samplers/Sampler $idx" default="`${hasBlock(mux$idxChanRsc4)}`" visible="`${debug}`" editable="false" desc="" />
       <ParamBool id="muxChan5Valid$idx" name="muxChan5Valid$idx" group="Muxed Samplers/Sampler $idx" default="`${hasBlock(mux$idxChanRsc5)}`" visible="`${debug}`" editable="false" desc="" />
-      <ParamBool id="muxValid$idx" name="muxValid$idx" group="Muxed Samplers/Sampler $idx" default="`${muxChan0Valid$idx || muxChan1Valid$idx || muxChan2Valid$idx || muxChan3Valid$idx || muxChan4Valid$idx || muxChan5Valid$idx}`" visible="`${debug}`" editable="false" desc="" />
+      <ParamBool id="muxChan6Valid$idx" name="muxChan6Valid$idx" group="Muxed Samplers/Sampler $idx" default="`${isV4 &amp;&amp; hasBlock(mux$idxChanRsc6)}`" visible="`${debug}`" editable="false" desc="MCPASS v4 only." />
+      <ParamBool id="muxChan7Valid$idx" name="muxChan7Valid$idx" group="Muxed Samplers/Sampler $idx" default="`${isV4 &amp;&amp; hasBlock(mux$idxChanRsc7)}`" visible="`${debug}`" editable="false" desc="MCPASS v4 only." />
+      <ParamBool id="muxValid$idx" name="muxValid$idx" group="Muxed Samplers/Sampler $idx" default="`${muxChan0Valid$idx || muxChan1Valid$idx || muxChan2Valid$idx || muxChan3Valid$idx || muxChan4Valid$idx || muxChan5Valid$idx || muxChan6Valid$idx || muxChan7Valid$idx}`" visible="`${debug}`" editable="false" desc="" />
       <ParamString id="mux$idxChan0" name="mux$idxChan0" group="Muxed Samplers/Sampler $idx" default="`${muxChan0Valid$idx ? getBlockDisplayName(mux$idxChanRsc0, false) : &quot;&quot;}`" visible="`${debug}`" editable="false" desc="" />
       <ParamString id="mux$idxChan1" name="mux$idxChan1" group="Muxed Samplers/Sampler $idx" default="`${muxChan1Valid$idx ? getBlockDisplayName(mux$idxChanRsc1, false) : &quot;&quot;}`" visible="`${debug}`" editable="false" desc="" />
       <ParamString id="mux$idxChan2" name="mux$idxChan2" group="Muxed Samplers/Sampler $idx" default="`${muxChan2Valid$idx ? getBlockDisplayName(mux$idxChanRsc2, false) : &quot;&quot;}`" visible="`${debug}`" editable="false" desc="" />
       <ParamString id="mux$idxChan3" name="mux$idxChan3" group="Muxed Samplers/Sampler $idx" default="`${muxChan3Valid$idx ? getBlockDisplayName(mux$idxChanRsc3, false) : &quot;&quot;}`" visible="`${debug}`" editable="false" desc="" />
       <ParamString id="mux$idxChan4" name="mux$idxChan4" group="Muxed Samplers/Sampler $idx" default="`${muxChan4Valid$idx ? getBlockDisplayName(mux$idxChanRsc4, false) : &quot;&quot;}`" visible="`${debug}`" editable="false" desc="" />
       <ParamString id="mux$idxChan5" name="mux$idxChan5" group="Muxed Samplers/Sampler $idx" default="`${muxChan5Valid$idx ? getBlockDisplayName(mux$idxChanRsc5, false) : &quot;&quot;}`" visible="`${debug}`" editable="false" desc="" />
+      <ParamString id="mux$idxChan6" name="mux$idxChan6" group="Muxed Samplers/Sampler $idx" default="`${muxChan6Valid$idx ? getBlockDisplayName(mux$idxChanRsc6, false) : &quot;&quot;}`" visible="`${debug}`" editable="false" desc="" />
+      <ParamString id="mux$idxChan7" name="mux$idxChan7" group="Muxed Samplers/Sampler $idx" default="`${muxChan7Valid$idx ? getBlockDisplayName(mux$idxChanRsc7, false) : &quot;&quot;}`" visible="`${debug}`" editable="false" desc="" />
       <ParamBool id="muxSamp$idx" name="pdMuxSamp$idx" group="Muxed Samplers/Sampler $idx" default="`${isPrevChanDiff$idx &amp;&amp; prevMuxSampEn$idx}`" visible="`${debug}`" editable="false" desc="" />
-      <ParamChoice id="muxSampSel$idx" name="Channel" group="Muxed Samplers/Sampler $idx" default="`${muxChan0Valid$idx ? 0 : muxChan1Valid$idx ? 1 : muxChan2Valid$idx ? 2 : muxChan3Valid$idx ? 3 : muxChan4Valid$idx ? 4 : 5}`" visible="`${muxSampEn$idx || pdMuxSamp$idx}`" editable="`${muxSampEn$idx || pdMuxSamp$idx}`" desc="Select the Muxed Sampler $idx channel">
+      <ParamChoice id="muxSampSel$idx" name="Channel" group="Muxed Samplers/Sampler $idx" default="`${muxChan0Valid$idx ? 0 : muxChan1Valid$idx ? 1 : muxChan2Valid$idx ? 2 : muxChan3Valid$idx ? 3 : muxChan4Valid$idx ? 4 : muxChan5Valid$idx ? 5 : muxChan6Valid$idx ? 6 : 7}`" visible="`${muxSampEn$idx || pdMuxSamp$idx}`" editable="`${muxSampEn$idx || pdMuxSamp$idx}`" desc="Select the Muxed Sampler $idx channel">
         <Entry name="`${mux$idxChan0}`" value="0" visible="`${mux$idxChan0 ne &quot;&quot;}`"/>
         <Entry name="`${mux$idxChan1}`" value="1" visible="`${mux$idxChan1 ne &quot;&quot;}`"/>
         <Entry name="`${mux$idxChan2}`" value="2" visible="`${mux$idxChan2 ne &quot;&quot;}`"/>
         <Entry name="`${mux$idxChan3}`" value="3" visible="`${mux$idxChan3 ne &quot;&quot;}`"/>
         <Entry name="`${mux$idxChan4}`" value="4" visible="`${mux$idxChan4 ne &quot;&quot;}`"/>
         <Entry name="`${mux$idxChan5}`" value="5" visible="`${mux$idxChan5 ne &quot;&quot;}`"/>
+        <Entry name="`${mux$idxChan6}`" value="6" visible="`${mux$idxChan6 ne &quot;&quot;}`"/>
+        <Entry name="`${mux$idxChan7}`" value="7" visible="`${mux$idxChan7 ne &quot;&quot;}`"/>
       </ParamChoice>
     </Repeat>
 
@@ -247,8 +256,12 @@
     </DRC>
     <DRC type="ERROR" text="The Group should be triggered by at least one AC state" condition="`${(trig eq CY_HPPASS_SAR_TRIG_AC) &amp;&amp; !IsSarTrig}`" />
     <DRC type="ERROR" text="The SAR channel `${$idx + 12}` should be enabled and configured"
-         condition="`${getParamValue(&quot;muxSampEn&quot; . $idx/6) &amp;&amp; (getParamValue(&quot;muxSampSel&quot; . $idx/6) eq $idx%6) &amp;&amp; !isBlockUsed(&quot;pass[0].sar[0].ch[&quot; . ($idx + 12) . &quot;]&quot;)}`" repeatCount="24" >
+         condition="`${!isV4 &amp;&amp; getParamValue(&quot;muxSampEn&quot; . $idx/6) &amp;&amp; (getParamValue(&quot;muxSampSel&quot; . $idx/6) eq $idx%6) &amp;&amp; !isBlockUsed(&quot;pass[0].sar[0].ch[&quot; . ($idx + 12) . &quot;]&quot;)}`" repeatCount="24" >
       <FixIt action="ENABLE_BLOCK" target="`${&quot;pass[0].sar[0].ch[&quot; . ($idx + 12) . &quot;]&quot;}`" value="hppass_sar_chan-1.0" valid="true" />
+    </DRC>
+    <DRC type="ERROR" text="The SAR channel `${$idx}` should be enabled and configured"
+         condition="`${isV4 &amp;&amp; getParamValue(&quot;muxSampEn&quot; . $idx/8) &amp;&amp; (getParamValue(&quot;muxSampSel&quot; . $idx/8) eq $idx%8) &amp;&amp; !isBlockUsed(&quot;pass[0].sar[0].ch[&quot; . $idx . &quot;]&quot;)}`" repeatCount="32" >
+      <FixIt action="ENABLE_BLOCK" target="`${&quot;pass[0].sar[0].ch[&quot; . $idx . &quot;]&quot;}`" value="hppass_sar_chan-1.0" valid="true" />
     </DRC>
     <DRC type="ERROR" text="The Sampling Timer should be used in the Continuous mode" condition="`${(sampTimer eq CY_HPPASS_SAR_SAMP_TIME_DISABLED) &amp;&amp; continuous}`" />
     <DRC type="ERROR" text="The Input Trigger should not be enabled in the Continuous mode" condition="`${(trig ne CY_HPPASS_SAR_TRIG_DISABLED) &amp;&amp; continuous}`" >

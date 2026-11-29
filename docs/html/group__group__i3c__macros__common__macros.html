@@ -146,7 +146,7 @@ Macros</h2></td></tr>
 <tr class="memdesc:ga289689b4b43510b42b7fea146910a55b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Direct CCC Mask. <br /></td></tr>
 <tr class="separator:ga289689b4b43510b42b7fea146910a55b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga28d8266268756dca22cbf6bebd6c8f66"><td class="memItemLeft" align="right" valign="top"><a id="ga28d8266268756dca22cbf6bebd6c8f66" name="ga28d8266268756dca22cbf6bebd6c8f66"></a>
-#define&#160;</td><td class="memItemRight" valign="bottom"><b>CY_I3C_CCC_ID</b>(id,  broadcast)&#160;&#160;&#160;((id) | ((broadcast) ? 0U : <a class="el" href="group__group__i3c__macros__common__macros.html#ga289689b4b43510b42b7fea146910a55b">CY_I3C_CCC_DIRECT</a>))</td></tr>
+#define&#160;</td><td class="memItemRight" valign="bottom"><b>CY_I3C_CCC_ID</b>(id,  broadcast)&#160;&#160;&#160;((id) | ((broadcast) ? (uint32_t)0U : (uint32_t)<a class="el" href="group__group__i3c__macros__common__macros.html#ga289689b4b43510b42b7fea146910a55b">CY_I3C_CCC_DIRECT</a>))</td></tr>
 <tr class="memdesc:ga28d8266268756dca22cbf6bebd6c8f66"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create Broadcast/Direct CCC Id. <br /></td></tr>
 <tr class="separator:ga28d8266268756dca22cbf6bebd6c8f66"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:gae2e625d614427abb7517038c83fbf888"><td class="memItemLeft" align="right" valign="top"><a id="gae2e625d614427abb7517038c83fbf888" name="gae2e625d614427abb7517038c83fbf888"></a>
@@ -158,7 +158,7 @@ Macros</h2></td></tr>
 <tr class="memdesc:ga50a40f2cd57103697d7bd48b0cbab105"><td class="mdescLeft">&#160;</td><td class="mdescRight">Disable Target Events Command: valid in both broadcast and unicast modes. <br /></td></tr>
 <tr class="separator:ga50a40f2cd57103697d7bd48b0cbab105"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:gab90827045808e8870e447ca45a93fc25"><td class="memItemLeft" align="right" valign="top"><a id="gab90827045808e8870e447ca45a93fc25" name="gab90827045808e8870e447ca45a93fc25"></a>
-#define&#160;</td><td class="memItemRight" valign="bottom"><b>CY_I3C_CCC_ENTAS</b>(as,  broadcast)&#160;&#160;&#160;<a class="el" href="group__group__i3c__macros__common__macros.html#ga28d8266268756dca22cbf6bebd6c8f66">CY_I3C_CCC_ID</a>(0x2U + (as), broadcast)</td></tr>
+#define&#160;</td><td class="memItemRight" valign="bottom"><b>CY_I3C_CCC_ENTAS</b>(as,  broadcast)&#160;&#160;&#160;<a class="el" href="group__group__i3c__macros__common__macros.html#ga28d8266268756dca22cbf6bebd6c8f66">CY_I3C_CCC_ID</a>((uint32_t)0x2U + (uint32_t)(as), broadcast)</td></tr>
 <tr class="memdesc:gab90827045808e8870e447ca45a93fc25"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enter Activity State 0-3 Command: valid in both broadcast and unicast modes. <br /></td></tr>
 <tr class="separator:gab90827045808e8870e447ca45a93fc25"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga43f1fb12015a9354ab27e6003edc5035"><td class="memItemLeft" align="right" valign="top"><a id="ga43f1fb12015a9354ab27e6003edc5035" name="ga43f1fb12015a9354ab27e6003edc5035"></a>
@@ -186,7 +186,7 @@ Macros</h2></td></tr>
 <tr class="memdesc:ga8a97c05599d0bbd1e241c7b07bb6a5ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Define List of Targets Command: Broadcast-only command. <br /></td></tr>
 <tr class="separator:ga8a97c05599d0bbd1e241c7b07bb6a5ab"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga9cf598e7a84c773cfa01b1fc0c17048d"><td class="memItemLeft" align="right" valign="top"><a id="ga9cf598e7a84c773cfa01b1fc0c17048d" name="ga9cf598e7a84c773cfa01b1fc0c17048d"></a>
-#define&#160;</td><td class="memItemRight" valign="bottom"><b>CY_I3C_CCC_ENTHDR</b>(x)&#160;&#160;&#160;<a class="el" href="group__group__i3c__macros__common__macros.html#ga28d8266268756dca22cbf6bebd6c8f66">CY_I3C_CCC_ID</a>(0x20U + (x), true)</td></tr>
+#define&#160;</td><td class="memItemRight" valign="bottom"><b>CY_I3C_CCC_ENTHDR</b>(x)&#160;&#160;&#160;<a class="el" href="group__group__i3c__macros__common__macros.html#ga28d8266268756dca22cbf6bebd6c8f66">CY_I3C_CCC_ID</a>((uint32_t)0x20U + (uint32_t)(x), true)</td></tr>
 <tr class="memdesc:ga9cf598e7a84c773cfa01b1fc0c17048d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enter HDR Mode Command: Broadcast-only command. <br /></td></tr>
 <tr class="separator:ga9cf598e7a84c773cfa01b1fc0c17048d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga7424dbbc4e0d3cdc2f6074ef05b8cddf"><td class="memItemLeft" align="right" valign="top"><a id="ga7424dbbc4e0d3cdc2f6074ef05b8cddf" name="ga7424dbbc4e0d3cdc2f6074ef05b8cddf"></a>

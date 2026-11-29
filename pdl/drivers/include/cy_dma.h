@@ -133,9 +133,6 @@
 extern "C" {
 #endif
 
-CY_MISRA_DEVIATE_BLOCK_START('MISRA C-2012 Rule 10.8', 15, \
-'Value extracted from _VAL2FLD macro will not exceed enum range.')
-
 /******************************************************************************
  * Macro definitions                                                          *
  ******************************************************************************/
@@ -611,7 +608,6 @@ __STATIC_INLINE uint32_t Cy_DMA_GetActiveChannel(DW_Type const * base)
             uint32_t max_channels = CY_DMA_CH_NR_AVAILABLE(base);
 
             /* Get Channel Pending status from individual channel status information */
-            CY_MISRA_DEVIATE_LINE('MISRA C-2012 Rule 14.3','channel_nr may be higher or lower than 32 depending on target device.');
             for(uint8_t channel_nr = 0U; (channel_nr < 32U && channel_nr < max_channels); channel_nr++)
             {
                 channels_pending |= (_FLD2VAL(DW_CH_STRUCT_CH_STATUS_PENDING, DW_CH_STATUS(base, channel_nr)) << channel_nr);
@@ -831,7 +827,8 @@ __STATIC_INLINE void Cy_DMA_Descriptor_SetInterruptType(cy_stc_dma_descriptor_t 
 *******************************************************************************/
 __STATIC_INLINE cy_en_dma_trigger_type_t Cy_DMA_Descriptor_GetInterruptType(cy_stc_dma_descriptor_t const * descriptor)
 {
-    return((cy_en_dma_trigger_type_t) _FLD2VAL(CY_DMA_CTL_INTR_TYPE, descriptor->ctl));
+    uint32_t regValue = _FLD2VAL(CY_DMA_CTL_INTR_TYPE, descriptor->ctl);
+    return (cy_en_dma_trigger_type_t)regValue;
 }
 
 
@@ -877,7 +874,8 @@ __STATIC_INLINE void Cy_DMA_Descriptor_SetTriggerInType(cy_stc_dma_descriptor_t 
 *******************************************************************************/
 __STATIC_INLINE cy_en_dma_trigger_type_t Cy_DMA_Descriptor_GetTriggerInType(cy_stc_dma_descriptor_t const * descriptor)
 {
-    return((cy_en_dma_trigger_type_t) _FLD2VAL(CY_DMA_CTL_TR_IN_TYPE, descriptor->ctl));
+    uint32_t regValue = _FLD2VAL(CY_DMA_CTL_TR_IN_TYPE, descriptor->ctl);
+    return (cy_en_dma_trigger_type_t)regValue;
 }
 
 
@@ -923,7 +921,8 @@ __STATIC_INLINE void Cy_DMA_Descriptor_SetTriggerOutType(cy_stc_dma_descriptor_t
 *******************************************************************************/
 __STATIC_INLINE cy_en_dma_trigger_type_t Cy_DMA_Descriptor_GetTriggerOutType(cy_stc_dma_descriptor_t const * descriptor)
 {
-    return((cy_en_dma_trigger_type_t) _FLD2VAL(CY_DMA_CTL_TR_OUT_TYPE, descriptor->ctl));
+    uint32_t regValue = _FLD2VAL(CY_DMA_CTL_TR_OUT_TYPE, descriptor->ctl);
+    return (cy_en_dma_trigger_type_t)regValue;
 }
 
 
@@ -969,7 +968,8 @@ __STATIC_INLINE void Cy_DMA_Descriptor_SetDataSize(cy_stc_dma_descriptor_t * des
 *******************************************************************************/
 __STATIC_INLINE cy_en_dma_data_size_t Cy_DMA_Descriptor_GetDataSize(cy_stc_dma_descriptor_t const * descriptor)
 {
-    return((cy_en_dma_data_size_t) _FLD2VAL(CY_DMA_CTL_DATA_SIZE, descriptor->ctl));
+    uint32_t regValue = _FLD2VAL(CY_DMA_CTL_DATA_SIZE, descriptor->ctl);
+    return (cy_en_dma_data_size_t)regValue;
 }
 
 
@@ -1015,7 +1015,8 @@ __STATIC_INLINE void Cy_DMA_Descriptor_SetSrcTransferSize(cy_stc_dma_descriptor_
 *******************************************************************************/
 __STATIC_INLINE cy_en_dma_transfer_size_t Cy_DMA_Descriptor_GetSrcTransferSize(cy_stc_dma_descriptor_t const * descriptor)
 {
-    return((cy_en_dma_transfer_size_t) _FLD2VAL(CY_DMA_CTL_SRC_SIZE, descriptor->ctl));
+    uint32_t regValue = _FLD2VAL(CY_DMA_CTL_SRC_SIZE, descriptor->ctl);
+    return (cy_en_dma_transfer_size_t)regValue;
 }
 
 
@@ -1061,7 +1062,8 @@ __STATIC_INLINE void Cy_DMA_Descriptor_SetDstTransferSize(cy_stc_dma_descriptor_
 *******************************************************************************/
 __STATIC_INLINE cy_en_dma_transfer_size_t Cy_DMA_Descriptor_GetDstTransferSize(cy_stc_dma_descriptor_t const * descriptor)
 {
-    return((cy_en_dma_transfer_size_t) _FLD2VAL(CY_DMA_CTL_DST_SIZE, descriptor->ctl));
+    uint32_t regValue = _FLD2VAL(CY_DMA_CTL_DST_SIZE, descriptor->ctl);
+    return (cy_en_dma_transfer_size_t)regValue;
 }
 
 
@@ -1110,7 +1112,8 @@ __STATIC_INLINE void Cy_DMA_Descriptor_SetRetrigger(cy_stc_dma_descriptor_t * de
 *******************************************************************************/
 __STATIC_INLINE cy_en_dma_retrigger_t Cy_DMA_Descriptor_GetRetrigger(cy_stc_dma_descriptor_t const * descriptor)
 {
-    return((cy_en_dma_retrigger_t) _FLD2VAL(CY_DMA_CTL_RETRIG, descriptor->ctl));
+    uint32_t regValue = _FLD2VAL(CY_DMA_CTL_RETRIG, descriptor->ctl);
+    return (cy_en_dma_retrigger_t)regValue;
 }
 
 
@@ -1132,7 +1135,8 @@ __STATIC_INLINE cy_en_dma_retrigger_t Cy_DMA_Descriptor_GetRetrigger(cy_stc_dma_
 *******************************************************************************/
 __STATIC_INLINE cy_en_dma_descriptor_type_t Cy_DMA_Descriptor_GetDescriptorType(cy_stc_dma_descriptor_t const * descriptor)
 {
-    return((cy_en_dma_descriptor_type_t) _FLD2VAL(CY_DMA_CTL_TYPE, descriptor->ctl));
+    uint32_t regValue = _FLD2VAL(CY_DMA_CTL_TYPE, descriptor->ctl);
+    return (cy_en_dma_descriptor_type_t)regValue;
 }
 
 
@@ -1178,7 +1182,8 @@ __STATIC_INLINE void Cy_DMA_Descriptor_SetChannelState(cy_stc_dma_descriptor_t *
 *******************************************************************************/
 __STATIC_INLINE cy_en_dma_channel_state_t Cy_DMA_Descriptor_GetChannelState(cy_stc_dma_descriptor_t const * descriptor)
 {
-    return((cy_en_dma_channel_state_t) _FLD2VAL(CY_DMA_CTL_CH_DISABLE, descriptor->ctl));
+    uint32_t regValue = _FLD2VAL(CY_DMA_CTL_CH_DISABLE, descriptor->ctl);
+    return (cy_en_dma_channel_state_t)regValue;
 }
 
 
@@ -1280,7 +1285,8 @@ __STATIC_INLINE int32_t Cy_DMA_Descriptor_GetXloopSrcIncrement(cy_stc_dma_descri
 {
     CY_ASSERT_L1(CY_DMA_SINGLE_TRANSFER != Cy_DMA_Descriptor_GetDescriptorType(descriptor));
 
-    return ((int32_t) _FLD2VAL(CY_DMA_CTL_SRC_INCR, descriptor->xCtl));
+    uint32_t regValue = _FLD2VAL(CY_DMA_CTL_SRC_INCR, descriptor->xCtl);
+    return (int32_t)regValue;
 }
 
 
@@ -1331,7 +1337,8 @@ __STATIC_INLINE int32_t Cy_DMA_Descriptor_GetXloopDstIncrement(cy_stc_dma_descri
 {
     CY_ASSERT_L1(CY_DMA_SINGLE_TRANSFER != Cy_DMA_Descriptor_GetDescriptorType(descriptor));
 
-    return ((int32_t) _FLD2VAL(CY_DMA_CTL_DST_INCR, descriptor->xCtl));
+    uint32_t regValue = _FLD2VAL(CY_DMA_CTL_DST_INCR, descriptor->xCtl);
+    return (int32_t)regValue;
 }
 
 
@@ -1433,7 +1440,8 @@ __STATIC_INLINE int32_t Cy_DMA_Descriptor_GetYloopSrcIncrement(cy_stc_dma_descri
 {
     CY_ASSERT_L1(CY_DMA_2D_TRANSFER == Cy_DMA_Descriptor_GetDescriptorType(descriptor));
 
-    return ((int32_t) _FLD2VAL(CY_DMA_CTL_SRC_INCR, descriptor->yCtl));
+    uint32_t regValue = _FLD2VAL(CY_DMA_CTL_SRC_INCR, descriptor->yCtl);
+    return (int32_t)regValue;
 }
 
 
@@ -1484,7 +1492,8 @@ __STATIC_INLINE int32_t Cy_DMA_Descriptor_GetYloopDstIncrement(cy_stc_dma_descri
 {
     CY_ASSERT_L1(CY_DMA_2D_TRANSFER == Cy_DMA_Descriptor_GetDescriptorType(descriptor));
 
-    return ((int32_t) _FLD2VAL(CY_DMA_CTL_DST_INCR, descriptor->yCtl));
+    uint32_t regValue = _FLD2VAL(CY_DMA_CTL_DST_INCR, descriptor->yCtl);
+    return (int32_t)regValue;
 }
 
 
@@ -1755,7 +1764,8 @@ __STATIC_INLINE cy_en_dma_intr_cause_t Cy_DMA_Channel_GetStatus(DW_Type const * 
 {
     CY_ASSERT_L1(CY_DMA_IS_CH_NR_VALID(base, channel));
 
-    return ((cy_en_dma_intr_cause_t) _FLD2VAL(DW_CH_STRUCT_CH_STATUS_INTR_CAUSE, DW_CH_STATUS(base, channel)));
+    uint32_t regValue = _FLD2VAL(DW_CH_STRUCT_CH_STATUS_INTR_CAUSE, DW_CH_STATUS(base, channel));
+    return (cy_en_dma_intr_cause_t)regValue;
 }
 
 
@@ -2070,8 +2080,6 @@ __STATIC_FORCEINLINE  void Cy_DMA_Channel_SetSWTrigger(DW_Type const * base, uin
 #endif /* CY_DMA_BWC */
 
 /** \endcond */
-
-CY_MISRA_BLOCK_END('MISRA C-2012 Rule 10.8')
 
 #if defined(__cplusplus)
 }

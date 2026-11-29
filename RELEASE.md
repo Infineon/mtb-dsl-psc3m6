@@ -1,9 +1,14 @@
-# ModusToolbox™ PSC3M6 Device Support Library 1.1.0
+# ModusToolbox™ PSC3M6 Device Support Library 1.2.0
 ## What's Included?
 
 Refer to the [README.md](./README.md) for a complete description of the ModusToolbox™ PSC3M6 Device Support Library.
 
 ## Change log
+### v1.2.0
+* Fixed an issue where MTB generated the incorrect code when HPPASS OpAmp configured to UGB mode
+* Fixed an invalid ADC_LOOPBACK_CTRL setting in Cy_HPPASS_DAC_Init when the DAC is configured for ADC loopback mode
+* Corrected the HPPASS AREF configuration to ensure  HPPASS_INFRA_AREFV2_AREF_CTRL_VREF_SEL  is set to 1, as required
+* TCPWM Group0 CC0 Parallel path visibility is fixed which is based on GRP_DATA_IN_CC0_PRESENT supported by v4.42.0 db
 ### v1.1.0
 * Added support for quadrature decoder
 * DRC error for invalid clock configuration for usb
@@ -12,7 +17,7 @@ Refer to the [README.md](./README.md) for a complete description of the ModusToo
 
 ## Supported Software and Tools
 
-This version of the ModusToolbox™ PSC3M6 Device Support Library 1.1.0 was validated for the compatibility with the following Software and Tools:
+This version of the ModusToolbox™ PSC3M6 Device Support Library 1.2.0 was validated for the compatibility with the following Software and Tools:
 
 | Software and Tools                                                            | Version      |
 | :---                                                                          | :----        |

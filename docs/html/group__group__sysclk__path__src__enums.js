@@ -5,6 +5,8 @@ var group__group__sysclk__path__src__enums =
       [ "CY_SYSCLK_CLKPATH_IN_EXT", "group__group__sysclk__path__src__enums.html#gga8ddaf9023a02dee0d1f9a5629d6ccfe6aca51f919d42d3b386f0c631768916c16", null ],
       [ "CY_SYSCLK_CLKPATH_IN_ECO", "group__group__sysclk__path__src__enums.html#gga8ddaf9023a02dee0d1f9a5629d6ccfe6a28f5ad80fd20d8459d40aa8b86d3a77e", null ],
       [ "CY_SYSCLK_CLKPATH_IN_IMO", "group__group__sysclk__path__src__enums.html#gga8ddaf9023a02dee0d1f9a5629d6ccfe6a01c7cbab413a99daa41d2fb7a0340955", null ],
+      [ "CY_SYSCLK_CLKPATH_IN_PLL8", "group__group__sysclk__path__src__enums.html#gga8ddaf9023a02dee0d1f9a5629d6ccfe6a5c9bf7898dc50fb9d7ab0fa2651bdf9f", null ],
+      [ "CY_SYSCLK_CLKPATH_IN_IFO", "group__group__sysclk__path__src__enums.html#gga8ddaf9023a02dee0d1f9a5629d6ccfe6ae04d9f37425bdc4f9353c52038fa431b", null ],
       [ "CY_SYSCLK_CLKPATH_IN_ALTHF0", "group__group__sysclk__path__src__enums.html#gga8ddaf9023a02dee0d1f9a5629d6ccfe6a9fcb613d259d51803b9831445d798544", null ],
       [ "CY_SYSCLK_CLKPATH_IN_ALTHF1", "group__group__sysclk__path__src__enums.html#gga8ddaf9023a02dee0d1f9a5629d6ccfe6a06244fd3fc7e93e0442c901784516267", null ],
       [ "CY_SYSCLK_CLKPATH_IN_LPECO", "group__group__sysclk__path__src__enums.html#gga8ddaf9023a02dee0d1f9a5629d6ccfe6aeaf8bc8139b8b6650c7556c2cac23e9c", null ],

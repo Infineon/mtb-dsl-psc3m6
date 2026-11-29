@@ -417,6 +417,17 @@ typedef enum
 } cy_en_scb_i2c_command_t;
 /** \} group_scb_i2c_enums */
 
+/**
+* Enables \ref cy_stc_scb_i2c_master_xfer_config_t::continueXfer and the append
+* path in \ref Cy_SCB_I2C_MasterWrite and \ref Cy_SCB_I2C_MasterRead.
+* Disabled by default so the transfer structure keeps its original layout.
+* To enable, define it to 1 for both the application and the PDL build,
+* for example DEFINES += CY_SCB_I2C_CONTINUE_XFER_ENABLE=1.
+*/
+#if !defined (CY_SCB_I2C_CONTINUE_XFER_ENABLE)
+#define CY_SCB_I2C_CONTINUE_XFER_ENABLE    (0U)
+#endif /* !defined (CY_SCB_I2C_CONTINUE_XFER_ENABLE) */
+
 
 /*******************************************************************************
 *                              Type Definitions
@@ -690,6 +701,7 @@ typedef struct cy_stc_scb_i2c_master_xfer_config
     */
     bool     xferPending;
 
+#if ((CY_SCB_I2C_CONTINUE_XFER_ENABLE) || defined (CY_DOXYGEN))
     /**
     * When true, append this buffer to the transaction already in progress
     * without emitting a repeated START or re-sending the slave address.
@@ -714,8 +726,11 @@ typedef struct cy_stc_scb_i2c_master_xfer_config
     *
     * The same pattern works for \ref Cy_SCB_I2C_MasterRead when every
     * buffer in the run is a read.
+    *
+    * Available only when \ref CY_SCB_I2C_CONTINUE_XFER_ENABLE is 1.
     */
     bool     continueXfer;
+#endif /* ((CY_SCB_I2C_CONTINUE_XFER_ENABLE) || defined (CY_DOXYGEN)) */
 } cy_stc_scb_i2c_master_xfer_config_t;
 /** \} group_scb_i2c_data_structures */
 

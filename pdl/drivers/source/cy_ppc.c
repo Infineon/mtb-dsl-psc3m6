@@ -1,3 +1,6 @@
+/* POLARIS EXCLUSION GUARD — this driver references registers / typedefs not present on POLARIS.
+ * Compile to an empty translation unit until the driver is properly ported. */
+#if !defined(COMPONENT_POLARIS)
 /***************************************************************************//**
 * \file  cy_ppc.c
 * \version 1.10
@@ -180,3 +183,6 @@ cy_en_ppc_status_t Cy_Ppc_SetPcMask(PPC_Type* base, const cy_en_prot_region_t re
 
 #endif
 /* [] END OF FILE */
+
+
+#endif /* !defined(COMPONENT_POLARIS) — POLARIS EXCLUSION GUARD */

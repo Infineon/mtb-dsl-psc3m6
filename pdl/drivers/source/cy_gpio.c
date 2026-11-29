@@ -131,7 +131,7 @@ __STATIC_INLINE void Cy_GPIO_IOCL_SetDriveMode(CY_GPIO_IOCL_PRT_Type *base, uint
         }
         else
         {
-            GPIO_PRT_CFG(base) = prtCfg | ((value & GPIO_PRT_CFG_IN_EN0_Msk) << pinLoc);
+            GPIO_PRT_CFG(base) = prtCfg | ((value & CY_GPIO_CFG_DM_MASK) << pinLoc);
             GPIO_PRT_CFG_OUT3(base) = prtCfgOut3 | ((value & GPIO_PRT_CFG_DRIVE_MODE0_Msk) << pinLoc);
         }
     }
@@ -1010,7 +1010,7 @@ void Cy_GPIO_Pin_FastInit(GPIO_PRT_Type* base, uint32_t pinNum, uint32_t driveMo
         }
         else
         {
-            GPIO_PRT_CFG(base) = tempReg | ((driveMode & GPIO_PRT_CFG_IN_EN0_Msk) << (pinNum << CY_GPIO_DRIVE_MODE_OFFSET));
+            GPIO_PRT_CFG(base) = tempReg | ((driveMode & CY_GPIO_CFG_DM_MASK) << (pinNum << CY_GPIO_DRIVE_MODE_OFFSET));
             GPIO_PRT_CFG_OUT3(base) = tempRegCfg3 | ((driveMode & GPIO_PRT_CFG_DRIVE_MODE0_Msk) << (pinNum << CY_GPIO_DRIVE_MODE_OFFSET));
         }
     }
@@ -1111,7 +1111,7 @@ void Cy_GPIO_Pin_SecFastInit(GPIO_PRT_Type* base, uint32_t pinNum, uint32_t driv
         }
         else
         {
-            GPIO_PRT_CFG(base) = tempReg | ((driveMode & GPIO_PRT_CFG_IN_EN0_Msk) << (pinNum << CY_GPIO_DRIVE_MODE_OFFSET));
+            GPIO_PRT_CFG(base) = tempReg | ((driveMode & CY_GPIO_CFG_DM_MASK) << (pinNum << CY_GPIO_DRIVE_MODE_OFFSET));
             GPIO_PRT_CFG_OUT3(base) = tempRegCfg3 | ((driveMode & GPIO_PRT_CFG_DRIVE_MODE0_Msk) << (pinNum << CY_GPIO_DRIVE_MODE_OFFSET));
         }
     }

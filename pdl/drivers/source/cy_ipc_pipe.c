@@ -1,3 +1,6 @@
+/* POLARIS EXCLUSION GUARD — this driver references registers / typedefs not present on POLARIS.
+ * Compile to an empty translation unit until the driver is properly ported. */
+#if !defined(COMPONENT_POLARIS)
 /***************************************************************************//**
 * \file cy_ipc_pipe.c
 * \version 1.140
@@ -33,8 +36,6 @@
 /* Define a pointer to array of endPoints.
 *  ( This comprises of all channels present in all IPC IP instances. ) */
 static cy_stc_ipc_pipe_ep_t * cy_ipc_pipe_epArray = NULL;
-CY_MISRA_DEVIATE_BLOCK_START('MISRA C-2012 Rule 10.8', 12, \
-'Intentional typecast to IRQn_Type enum.')
 
 /*******************************************************************************
 * Function Name: Cy_IPC_Pipe_Config
@@ -89,7 +90,6 @@ void Cy_IPC_Pipe_Config(cy_stc_ipc_pipe_ep_t * theEpArray)
 void Cy_IPC_Pipe_Init(cy_stc_ipc_pipe_config_t const *config)
 {
     /* Create the interrupt structures and arrays needed */
-    CY_MISRA_DEVIATE_LINE('MISRA C-2012 Rule 10.3','Intentional typecast to IRQn_Type.');
     cy_stc_sysint_t                 ipc_intr_cypipeConfig={.intrSrc=(IRQn_Type)0U,.intrPriority=0U};
 
     cy_stc_ipc_pipe_ep_config_t        epConfigDataA;
@@ -116,15 +116,16 @@ void Cy_IPC_Pipe_Init(cy_stc_ipc_pipe_config_t const *config)
     /* Configure CM33 interrupts */
     if(epConfigDataA.ipcNotifierNumber < CY_IPC_IP0_INT)
     {
-        ipc_intr_cypipeConfig.intrSrc          = (IRQn_Type) ((int32_t)cpuss_interrupts_ipc_0_IRQn +
-                                                 (int32_t)epConfigDataA.ipcNotifierNumber);
+        int32_t ipcIntrSrc = (int32_t)cpuss_interrupts_ipc_0_IRQn + (int32_t)epConfigDataA.ipcNotifierNumber;
+        ipc_intr_cypipeConfig.intrSrc          = (IRQn_Type)ipcIntrSrc;
         ipc_intr_cypipeConfig.intrPriority     = epConfigDataA.ipcNotifierPriority;
     }
 #if !(CY_CPU_CORTEX_M0P)
     else if(epConfigDataA.ipcNotifierNumber >= CY_IPC_IP0_INT)
     {
-         ipc_intr_cypipeConfig.intrSrc          = (IRQn_Type) ((int32_t)cpuss_interrupts_ipc_1_IRQn +
-                                                  (int32_t)(epConfigDataA.ipcNotifierNumber - CY_IPC_IP0_INT));
+            uint32_t notifierOffset = epConfigDataA.ipcNotifierNumber - CY_IPC_IP0_INT;
+            int32_t ipcIntrSrc = (int32_t)cpuss_interrupts_ipc_1_IRQn + (int32_t)notifierOffset;
+            ipc_intr_cypipeConfig.intrSrc          = (IRQn_Type)ipcIntrSrc;
          ipc_intr_cypipeConfig.intrPriority     = epConfigDataA.ipcNotifierPriority;
     }
 #endif /* !(CY_CPU_CORTEX_M0P) */
@@ -134,15 +135,18 @@ void Cy_IPC_Pipe_Init(cy_stc_ipc_pipe_config_t const *config)
     }
 #elif defined(CY_IP_M4CPUSS) && (CY_CPU_CORTEX_M0P)
     /* Configure CM0 interrupts */
+    int32_t ipcIntrSrc = (int32_t)cpuss_interrupts_ipc_0_IRQn + (int32_t)epConfigDataA.ipcNotifierNumber;
     ipc_intr_cypipeConfig.intrSrc          = (IRQn_Type)epConfigDataA.ipcNotifierMuxNumber;
-    ipc_intr_cypipeConfig.cm0pSrc          = (cy_en_intr_t)((int32_t)cpuss_interrupts_ipc_0_IRQn + (int32_t)epConfigDataA.ipcNotifierNumber);
+    ipc_intr_cypipeConfig.cm0pSrc          = (cy_en_intr_t)ipcIntrSrc;
     ipc_intr_cypipeConfig.intrPriority     = epConfigDataA.ipcNotifierPriority;
 #elif defined (CY_IP_M7CPUSS) /* CM7 */
     /* Configure CM0 interrupts */
-    ipc_intr_cypipeConfig.intrSrc          = ((epConfigDataA.ipcNotifierMuxNumber << CY_SYSINT_INTRSRC_MUXIRQ_SHIFT) | (uint32_t)((int32_t)cpuss_interrupts_ipc_0_IRQn + (int32_t)epConfigDataA.ipcNotifierNumber));
+    int32_t ipcIntrNumber = (int32_t)cpuss_interrupts_ipc_0_IRQn + (int32_t)epConfigDataA.ipcNotifierNumber;
+    ipc_intr_cypipeConfig.intrSrc          = ((epConfigDataA.ipcNotifierMuxNumber << CY_SYSINT_INTRSRC_MUXIRQ_SHIFT) | (uint32_t)ipcIntrNumber);
     ipc_intr_cypipeConfig.intrPriority     = epConfigDataA.ipcNotifierPriority;
 #elif defined (CY_IP_MXS40PPSS) && defined (COMPONENT_PPCA_DEVICE)
-    ipc_intr_cypipeConfig.intrSrc          = (IRQn_Type)((int32_t)ppca_ipc_0_IRQn + (int32_t)epConfigDataA.ipcNotifierNumber);
+    int32_t ipcIntrSrc = (int32_t)ppca_ipc_0_IRQn + (int32_t)epConfigDataA.ipcNotifierNumber;
+    ipc_intr_cypipeConfig.intrSrc          = (IRQn_Type)ipcIntrSrc;
     ipc_intr_cypipeConfig.intrPriority     = epConfigDataA.ipcNotifierPriority;
 #else
     /* Configure interrupts */
@@ -181,8 +185,9 @@ void Cy_IPC_Pipe_Init(cy_stc_ipc_pipe_config_t const *config)
     /* Enable the interrupts */
 #if defined (CY_IP_M7CPUSS) || (defined (CY_IP_M4CPUSS) && (CY_IP_M4CPUSS_VERSION == 2) && (CPUSS_SYSTEM_IRQ_PRESENT))
 {
-    IRQn_Type IRQn = (IRQn_Type)(((uint32_t)ipc_intr_cypipeConfig.intrSrc >> CY_SYSINT_INTRSRC_MUXIRQ_SHIFT)
-                                      & CY_SYSINT_INTRSRC_MASK); /* Fetch bit 12-31 to get CPU IRQ value */
+    uint32_t cpuIntrSrc = ((uint32_t)ipc_intr_cypipeConfig.intrSrc >> CY_SYSINT_INTRSRC_MUXIRQ_SHIFT)
+                                      & CY_SYSINT_INTRSRC_MASK; /* Fetch bit 12-31 to get CPU IRQ value */
+    IRQn_Type IRQn = (IRQn_Type)cpuIntrSrc;
     NVIC_EnableIRQ(IRQn);
     NVIC_SetPriority(IRQn, ipc_intr_cypipeConfig.intrPriority);
 }
@@ -266,7 +271,8 @@ void Cy_IPC_Pipe_EndpointInit(uint32_t epAddr, cy_ipc_pipe_callback_array_ptr_t 
     if (NULL != epInterrupt)
     {
         #if defined (CY_IP_M7CPUSS) || (defined (CY_IP_M4CPUSS) && (CY_IP_M4CPUSS_VERSION == 2) && (CPUSS_SYSTEM_IRQ_PRESENT))
-            endpoint->pipeIntrSrc     = (IRQn_Type)(((uint32_t)epInterrupt->intrSrc >> CY_SYSINT_INTRSRC_MUXIRQ_SHIFT) & CY_SYSINT_INTRSRC_MASK);
+            uint32_t cpuIntrSrc = ((uint32_t)epInterrupt->intrSrc >> CY_SYSINT_INTRSRC_MUXIRQ_SHIFT) & CY_SYSINT_INTRSRC_MASK;
+            endpoint->pipeIntrSrc     = (IRQn_Type)cpuIntrSrc;
         #else
             endpoint->pipeIntrSrc     = epInterrupt->intrSrc;
         #endif
@@ -675,6 +681,8 @@ cy_en_ipc_pipe_status_t Cy_IPC_Pipe_EndpointResume(uint32_t epAddr)
 
     return (CY_IPC_PIPE_SUCCESS);
 }
-CY_MISRA_BLOCK_END('MISRA C-2012 Rule 10.8')
 #endif
 /* [] END OF FILE */
+
+
+#endif /* !defined(COMPONENT_POLARIS) — POLARIS EXCLUSION GUARD */

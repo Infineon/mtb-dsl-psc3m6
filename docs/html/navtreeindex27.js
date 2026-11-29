@@ -1,5 +1,10 @@
 var NAVTREEINDEX27 =
 {
+"group__group__tcpwm__data__structures__motif.html#a3d6c38d91ba51bd4ae141f2c63cfe20b":[2,1,28,1,0,2,3],
+"group__group__tcpwm__data__structures__motif.html#a3de8eacbad1c8433e0951fc8c1d7959a":[2,1,28,1,0,4,14],
+"group__group__tcpwm__data__structures__motif.html#a3f5586625f361e4069108a9c33fdd545":[2,1,28,1,0,4,15],
+"group__group__tcpwm__data__structures__motif.html#a4812215505f46bd7a183443a364b81d5":[2,1,28,1,0,2,6],
+"group__group__tcpwm__data__structures__motif.html#a4f373283aae3281f47cc6b7a23062dbd":[2,1,28,1,0,7,1],
 "group__group__tcpwm__data__structures__motif.html#a50ae3a552c3e9c67a5246b99a2ec3b70":[2,1,28,1,0,6,4],
 "group__group__tcpwm__data__structures__motif.html#a50cee1f7c825cd5695494c8aa6152c56":[2,1,28,1,0,7,2],
 "group__group__tcpwm__data__structures__motif.html#a539caa0ef997d5d8af82563d32d5edec":[2,1,28,1,0,2,0],
@@ -244,10 +249,5 @@ var NAVTREEINDEX27 =
 "group__group__tcpwm__data__structures__pwm.html#ggab0adb8ee7ffc443e3ce016aec3d447c8a91dc81f784c9b74718d12e12902e6fe7":[2,1,28,2,0,9,3],
 "group__group__tcpwm__data__structures__pwm.html#ggab0adb8ee7ffc443e3ce016aec3d447c8ab10a622c4c07bff26bd57271912f71e9":[2,1,28,2,0,9,2],
 "group__group__tcpwm__data__structures__pwm.html#ggab0adb8ee7ffc443e3ce016aec3d447c8ad1959ad6cbd6b1978e6037cf0b4ed67e":[2,1,28,2,0,9,5],
-"group__group__tcpwm__data__structures__pwm.html#structCy__TCPWM__DeadTime_8____unnamed22____":[2,1,28,2,0,4],
-"group__group__tcpwm__data__structures__pwm.html#structcy__stc__tcpwm__pwm__config__t":[2,1,28,2,0,2],
-"group__group__tcpwm__data__structures__pwm.html#unionCy__TCPWM__DeadTime":[2,1,28,2,0,3],
-"group__group__tcpwm__data__structures__quaddec.html":[2,1,28,3,0],
-"group__group__tcpwm__data__structures__quaddec.html#a0b3a5a3ea3e4171e2c5756fe45750910":[2,1,28,3,0,0,13],
-"group__group__tcpwm__data__structures__quaddec.html#a0c2ce68b7b0d743ca97c3795195e869d":[2,1,28,3,0,0,22]
+"group__group__tcpwm__data__structures__pwm.html#structCy__TCPWM__DeadTime_8____unnamed22____":[2,1,28,2,0,4]
 };

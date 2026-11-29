@@ -35,9 +35,6 @@
 extern "C" {
 #endif
 
-CY_MISRA_DEVIATE_BLOCK_START('MISRA C-2012 Rule 10.8', 12, \
-'Value extracted from _FLD2VAL macro will not exceed enum range.')
-
 /*******************************************************************************
 * Function Name: Cy_SmartIO_Init
 ****************************************************************************//**
@@ -491,22 +488,26 @@ cy_en_smartio_status_t Cy_SmartIO_HoldOverride(SMARTIO_PRT_Type* base, bool hldO
 cy_en_smartio_luttr_t Cy_SmartIO_GetLutTr(SMARTIO_PRT_Type* base, cy_en_smartio_lutnum_t lutNum, cy_en_smartio_trnum_t trNum)
 {
     cy_en_smartio_luttr_t trSrc;
+    uint32_t trSrcValue;
 
     switch(trNum)
     {
         case(CY_SMARTIO_TR0):
         {
-            trSrc = (cy_en_smartio_luttr_t)_FLD2VAL(SMARTIO_PRT_LUT_SEL_LUT_TR0_SEL, SMARTIO_PRT_LUT_SEL(base, lutNum));
+            trSrcValue = _FLD2VAL(SMARTIO_PRT_LUT_SEL_LUT_TR0_SEL, SMARTIO_PRT_LUT_SEL(base, lutNum));
+            trSrc = (cy_en_smartio_luttr_t)trSrcValue;
             break;
         }
         case(CY_SMARTIO_TR1):
         {
-            trSrc = (cy_en_smartio_luttr_t)_FLD2VAL(SMARTIO_PRT_LUT_SEL_LUT_TR1_SEL, SMARTIO_PRT_LUT_SEL(base, lutNum));
+            trSrcValue = _FLD2VAL(SMARTIO_PRT_LUT_SEL_LUT_TR1_SEL, SMARTIO_PRT_LUT_SEL(base, lutNum));
+            trSrc = (cy_en_smartio_luttr_t)trSrcValue;
             break;
         }
         case(CY_SMARTIO_TR2):
         {
-            trSrc = (cy_en_smartio_luttr_t)_FLD2VAL(SMARTIO_PRT_LUT_SEL_LUT_TR2_SEL, SMARTIO_PRT_LUT_SEL(base, lutNum));
+            trSrcValue = _FLD2VAL(SMARTIO_PRT_LUT_SEL_LUT_TR2_SEL, SMARTIO_PRT_LUT_SEL(base, lutNum));
+            trSrc = (cy_en_smartio_luttr_t)trSrcValue;
             break;
         }
         default:
@@ -747,22 +748,26 @@ cy_en_smartio_status_t Cy_SmartIO_SetLutMap(SMARTIO_PRT_Type* base, cy_en_smarti
 cy_en_smartio_dutr_t Cy_SmartIO_GetDuTr(SMARTIO_PRT_Type* base, cy_en_smartio_trnum_t trNum)
 {
     cy_en_smartio_dutr_t trSrc;
+    uint32_t trSrcValue;
 
     switch(trNum)
     {
         case(CY_SMARTIO_TR0):
         {
-            trSrc = (cy_en_smartio_dutr_t)_FLD2VAL(SMARTIO_PRT_DU_SEL_DU_TR0_SEL, SMARTIO_PRT_DU_SEL(base));
+            trSrcValue = _FLD2VAL(SMARTIO_PRT_DU_SEL_DU_TR0_SEL, SMARTIO_PRT_DU_SEL(base));
+            trSrc = (cy_en_smartio_dutr_t)trSrcValue;
             break;
         }
         case(CY_SMARTIO_TR1):
         {
-            trSrc = (cy_en_smartio_dutr_t)_FLD2VAL(SMARTIO_PRT_DU_SEL_DU_TR1_SEL, SMARTIO_PRT_DU_SEL(base));
+            trSrcValue = _FLD2VAL(SMARTIO_PRT_DU_SEL_DU_TR1_SEL, SMARTIO_PRT_DU_SEL(base));
+            trSrc = (cy_en_smartio_dutr_t)trSrcValue;
             break;
         }
         case(CY_SMARTIO_TR2):
         {
-            trSrc = (cy_en_smartio_dutr_t)_FLD2VAL(SMARTIO_PRT_DU_SEL_DU_TR2_SEL, SMARTIO_PRT_DU_SEL(base));
+            trSrcValue = _FLD2VAL(SMARTIO_PRT_DU_SEL_DU_TR2_SEL, SMARTIO_PRT_DU_SEL(base));
+            trSrc = (cy_en_smartio_dutr_t)trSrcValue;
             break;
         }
         default:
@@ -1003,8 +1008,6 @@ cy_en_smartio_status_t Cy_SmartIO_SetDataReg(SMARTIO_PRT_Type* base, uint8_t dat
 
     return status;
 }
-
-CY_MISRA_BLOCK_END('MISRA C-2012 Rule 10.8')
 
 #if defined(__cplusplus)
 }

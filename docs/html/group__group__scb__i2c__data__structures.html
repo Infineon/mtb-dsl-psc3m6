@@ -307,7 +307,8 @@ When true, append this buffer to the transaction already in progress without emi
 <li>Middle buffers (0 or more): xferPending = true, continueXfer = true (append and keep holding the bus).</li>
 <li>Last buffer: xferPending = false, continueXfer = true (append and STOP).</li>
 </ol>
-<p>The same pattern works for <a class="el" href="group__group__scb__i2c__master__high__level__functions.html#ga83185adeefa83640ac09852c9d6cf426">Cy_SCB_I2C_MasterRead</a> when every buffer in the run is a read. </p>
+<p>The same pattern works for <a class="el" href="group__group__scb__i2c__master__high__level__functions.html#ga83185adeefa83640ac09852c9d6cf426">Cy_SCB_I2C_MasterRead</a> when every buffer in the run is a read.</p>
+<p>Available only when <a class="el" href="group__group__scb__i2c.html#ga7b357bb5175562cd738bd1e5212ca023">CY_SCB_I2C_CONTINUE_XFER_ENABLE</a> is 1. </p>
 </td></tr>
 </table>
 

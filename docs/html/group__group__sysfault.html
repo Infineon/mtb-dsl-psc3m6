@@ -124,7 +124,7 @@ Configuration Considerations</h1>
 <div class="line">    <span class="comment">/* Configure Interrupt for Fault structure */</span></div>
 <div class="line">    <a class="code hl_struct" href="group__group__sysint__data__structures.html#structcy__stc__sysint__t">cy_stc_sysint_t</a> IRQ_cfg =</div>
 <div class="line">    {</div>
-<div class="line">        .<a class="code hl_variable" href="group__group__sysint__data__structures.html#a6da08d81da65a7f93d3e4c46a4b8d950">intrSrc</a> = ((NvicMux3_IRQn &lt;&lt; <a class="code hl_define" href="group__group__sysint__macros.html#ga3b9f1b9de4f122495a8b6580ce500d9a">CY_SYSINT_INTRSRC_MUXIRQ_SHIFT</a>) | cpuss_interrupts_fault_0_IRQn), <span class="comment">/* Bit 0-15 of intrSrc is used to store system interrupt value and bit 16-31 to store CPU IRQ value */</span></div>
+<div class="line">        .<a class="code hl_variable" href="group__group__sysint__data__structures.html#a6da08d81da65a7f93d3e4c46a4b8d950">intrSrc</a> = (IRQn_Type)((NvicMux3_IRQn &lt;&lt; <a class="code hl_define" href="group__group__sysint__macros.html#ga3b9f1b9de4f122495a8b6580ce500d9a">CY_SYSINT_INTRSRC_MUXIRQ_SHIFT</a>) | cpuss_interrupts_fault_0_IRQn), <span class="comment">/* Bit 0-15 of intrSrc is used to store system interrupt value and bit 16-31 to store CPU IRQ value */</span></div>
 <div class="line">        .intrPriority = 2UL</div>
 <div class="line">   };</div>
 <div class="line"> </div>

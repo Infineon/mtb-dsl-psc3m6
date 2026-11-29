@@ -126,6 +126,8 @@
           <Variable id='regionViewMapSuffix$idx{view}Id_$idx{core}_$idx{reg}' value='`${$idx{reg} &lt; numRegionsDefined &amp;&amp; regionCoreIsAccessible$idx{core}_$idx{reg} &amp;&amp; $idx{view} &lt; numRegionViewMapsForCore$idx{core}_$idx{reg} ? memoryViewMapSuffix(regionViewMap$idx{view}Id_$idx{core}_$idx{reg}) : ""}`'/>
           <Variable id='regionViewMapIsICache$idx{view}Id_$idx{core}_$idx{reg}' value='`${$idx{reg} &lt; numRegionsDefined &amp;&amp; regionCoreIsAccessible$idx{core}_$idx{reg} &amp;&amp; $idx{view} &lt; numRegionViewMapsForCore$idx{core}_$idx{reg} ? memoryViewMapHasCapability(regionViewMap$idx{view}Id_$idx{core}_$idx{reg}, "ICache") : ""}`'/>
           <Variable id='regionViewMapIsSecure$idx{view}Id_$idx{core}_$idx{reg}' value='`${$idx{reg} &lt; numRegionsDefined &amp;&amp; regionCoreIsAccessible$idx{core}_$idx{reg} &amp;&amp; $idx{view} &lt; numRegionViewMapsForCore$idx{core}_$idx{reg} ? memoryViewMapHasCapability(regionViewMap$idx{view}Id_$idx{core}_$idx{reg}, "Secure") : ""}`'/>
+          <!-- Whole region (first and last byte) must be addressable through this view, e.g. XIP C-bus windows are smaller than the SMIF port -->
+          <Variable id='regionViewMapIsInRange$idx{view}Id_$idx{core}_$idx{reg}' value='`${$idx{reg} &lt; numRegionsDefined &amp;&amp; regionCoreIsAccessible$idx{core}_$idx{reg} &amp;&amp; $idx{view} &lt; numRegionViewMapsForCore$idx{core}_$idx{reg} ? (getOrDefault(memoryOffsetToAddress(coreId$idx{core}, regionViewMap$idx{view}Id_$idx{core}_$idx{reg}, regionPhysMemId_$idx{reg}, regionOffset_$idx{reg}), -1) != -1 &amp;&amp; getOrDefault(memoryOffsetToAddress(coreId$idx{core}, regionViewMap$idx{view}Id_$idx{core}_$idx{reg}, regionPhysMemId_$idx{reg}, regionOffset_$idx{reg} + (regionSize_$idx{reg} &gt; 0 ? regionSize_$idx{reg} - 1 : 0)), -1) != -1) : ""}`'/>
         </Repeat>
       </Repeat>
     </Repeat>
@@ -1306,6 +1308,8 @@
     <DRC condition='`${($idx+1) &lt; numRegionsDefined &amp;&amp; regionPhysMemId_$idx eq lookupExpression("regionPhysMemId_" . ($idx+1)) &amp;&amp; regionEndOffset_$idx &lt;= lookupExpression("regionOffset_" . ($idx+1)) &amp;&amp; (regionEndOffset_$idx-1)/memoryAlignment(regionPhysMemId_$idx) == lookupExpression("regionOffset_" . ($idx+1))/memoryAlignment(regionPhysMemId_$idx) &amp;&amp; regionDomain_$idx ne lookupExpression("regionDomain_" . ($idx+1)) }`'
          type='INFO' repeatCount='255'
          text='Memory regions "`${regionId_$idx}`" and "`${lookupExpression("regionId_" . ($idx+1))}`" share the same erase block (size `${toHex(memoryAlignment(regionPhysMemId_$idx))}`) but are assigned to different domains. Reprogramming one domain will erase the data used by the other domain.' paramId='$idx' />
+    <!-- A0 Si errata: SoCMEM multi-master access issue -->
+    <DRC type='INFO' text='Simultaneous access to System SRAM (SoCMEM) by multiple bus masters can cause bus stalls, data corruption, or system hangs. This is a known issue in A0 silicon. Ensure that SoCMEM is not accessed by more than one bus master at the same time. For details, see Section 2.2, "System SRAM (SoCMEM) AXI read-response corruption can cause AXI manager stalls, data corruption, and system hangs", in the PSOC™ Edge E8x7 errata sheet.' condition='`${(hasBlock("socmem[0].pd[0].mpc[0]") &amp;&amp; (splitCount(getMpcRegionStarts("socmem[0].pd[0].mpc[0]")) &gt; 0)) || (hasBlock("socmem[0].pd[1].mpc[0]") &amp;&amp; (splitCount(getMpcRegionStarts("socmem[0].pd[1].mpc[0]")) &gt; 0))}`' />
   </DRCs>
 
   <ConfigFirmware>

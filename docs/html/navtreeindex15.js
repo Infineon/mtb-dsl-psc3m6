@@ -1,5 +1,6 @@
 var NAVTREEINDEX15 =
 {
+"group__group__lpcomp__data__structures.html#ac848d0f5547bbde07d90f799653c8eed":[2,1,10,0,1,2],
 "group__group__lpcomp__data__structures.html#ad43e4f40af6d78d02b8c0a277cb10f96":[2,1,10,0,0,1],
 "group__group__lpcomp__data__structures.html#structcy__en__lpcomp__trim__t":[2,1,10,0,1],
 "group__group__lpcomp__data__structures.html#structcy__stc__lpcomp__config__t":[2,1,10,0,0],
@@ -248,6 +249,5 @@ var NAVTREEINDEX15 =
 "group__group__mpc__enums.html#gaefae350581f9fbe1491150b78cbeef24":[2,1,13,1,1],
 "group__group__mpc__enums.html#gga50109668ec96d0cc4c1e3c76221769eaa38b584f7a94ff635d0044ddc900520d5":[2,1,13,1,4,7],
 "group__group__mpc__enums.html#gga50109668ec96d0cc4c1e3c76221769eaab1c8501672dfc7470f4ef7675baffdd9":[2,1,13,1,4,3],
-"group__group__mpc__enums.html#gga50109668ec96d0cc4c1e3c76221769eaab526307aaba652b49e52e4045a694f82":[2,1,13,1,4,6],
-"group__group__mpc__enums.html#gga50109668ec96d0cc4c1e3c76221769eaad6692ae8f62e68a2e6c584e03307d269":[2,1,13,1,4,2]
+"group__group__mpc__enums.html#gga50109668ec96d0cc4c1e3c76221769eaab526307aaba652b49e52e4045a694f82":[2,1,13,1,4,6]
 };

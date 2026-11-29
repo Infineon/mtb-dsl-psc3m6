@@ -29,8 +29,6 @@
 
 #include "cy_trigmux.h"
 
-CY_MISRA_DEVIATE_BLOCK_START('MISRA C-2012 Rule 14.3', 4, \
-'CY_PERI_V1 is not available for PSC devices.')
 
 
 /*******************************************************************************
@@ -265,7 +263,6 @@ cy_en_trigmux_status_t Cy_TrigMux_SetDebugFreeze(uint32_t outTrig, bool enable)
 }
 
 
-CY_MISRA_BLOCK_END('MISRA C-2012 Rule 14.3')
 
 #endif /* CY_IP_MXSPERI, CY_IP_MXPERI */
 

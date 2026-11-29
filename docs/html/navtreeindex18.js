@@ -1,5 +1,6 @@
 var NAVTREEINDEX18 =
 {
+"group__group__scb__common__general__functions.html":[2,1,18,0,1,0],
 "group__group__scb__common__general__functions.html#ga00df1df5597c1e370acd9c2e9d82455b":[2,1,18,0,1,0,9],
 "group__group__scb__common__general__functions.html#ga0c2569d2d15d292c1a36ed2159defb46":[2,1,18,0,1,0,10],
 "group__group__scb__common__general__functions.html#ga29625f5e80763aeb9d8008f58d7ac342":[2,1,18,0,1,0,8],
@@ -167,6 +168,7 @@ var NAVTREEINDEX18 =
 "group__group__scb__ezi2c__slave__functions.html#ga77bdf70c7df688fdc3dc388f3b3dbf2a":[2,1,18,1,2,2,4],
 "group__group__scb__ezi2c__slave__functions.html#ga8cd24e8c6c0bb996f6266443e1353f39":[2,1,18,1,2,2,2],
 "group__group__scb__i2c.html":[2,1,18,3],
+"group__group__scb__i2c.html#ga7b357bb5175562cd738bd1e5212ca023":[2,1,18,3,4],
 "group__group__scb__i2c__data__structures.html":[2,1,18,3,0],
 "group__group__scb__i2c__data__structures.html#a1414232f520fb70d07f67218c627a586":[2,1,18,3,0,0,10],
 "group__group__scb__i2c__data__structures.html#a17fa9b9a817e002381f07c4982abaffa":[2,1,18,3,0,2,1],
@@ -247,7 +249,5 @@ var NAVTREEINDEX18 =
 "group__group__scb__i2c__macros.html":[2,1,18,3,3],
 "group__group__scb__i2c__macros.html#gad56a26de596ed39516b91adc50db4bf9":[2,1,18,3,3,4],
 "group__group__scb__i2c__macros__addr__callback__events.html":[2,1,18,3,3,0],
-"group__group__scb__i2c__macros__addr__callback__events.html#ga7687a41256a759c474539e8da9ec3b28":[2,1,18,3,3,0,0],
-"group__group__scb__i2c__macros__addr__callback__events.html#ga8591742ee720ac8b3dfe73fc45c6d7fd":[2,1,18,3,3,0,1],
-"group__group__scb__i2c__macros__callback__events.html":[2,1,18,3,3,1]
+"group__group__scb__i2c__macros__addr__callback__events.html#ga7687a41256a759c474539e8da9ec3b28":[2,1,18,3,3,0,0]
 };

@@ -64,6 +64,9 @@
 #include "ppu_v1.h"
 #include "cy_syspm.h"
 
+#if defined(__cplusplus)
+extern "C" {
+#endif
 
 /**
 * \addtogroup group_syspm_ppu_macros
@@ -114,6 +117,10 @@ cy_pd_ppu_device_status_t cy_pd_ppu_get_ds_fail_device(struct ppu_v1_reg *ppu);
 void cy_pd_ppu_enable_dynamic_mode(struct ppu_v1_reg *ppu, bool enable);
 
 /** \} group_syspm_ppu_functions */
+
+#if defined(__cplusplus)
+}
+#endif
 
 #endif /* CY_IP_MXS28SRSS, CY_IP_MXS40SSRSS, CY_IP_MXS22SRSS */
 

@@ -1,7 +1,5 @@
 var group__group__syspm__functions__power =
 [
-    [ "Cy_SysPm_DeepSleepSetup", "group__group__syspm__functions__power.html#ga428817031263d081c83267a92e6192da", null ],
-    [ "Cy_SysPm_DeepSleepUpdate", "group__group__syspm__functions__power.html#gaa7ad69f540d8e14edee0008c4361e253", null ],
     [ "Cy_SysPm_CpuEnterSleep", "group__group__syspm__functions__power.html#gab09936e85606de476a0c379f9548603f", null ],
     [ "Cy_SysPm_Init", "group__group__syspm__functions__power.html#ga5b9413044f40ae96064c575c61d3aa1f", null ],
     [ "Cy_SysPm_IsLpmReady", "group__group__syspm__functions__power.html#ga457b565bd799fb951a2808d7bb2479e0", null ],

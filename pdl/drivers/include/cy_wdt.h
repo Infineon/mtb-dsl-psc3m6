@@ -571,8 +571,8 @@ __STATIC_INLINE cy_en_wdt_status_t Cy_WDTx_SetClkSource_Common(WDT_STRUCT_Type *
 
 __STATIC_INLINE cy_en_wdt_clk_sources_t Cy_WDTx_GetClkSource_Common(WDT_STRUCT_Type *base)
 {
-    CY_MISRA_DEVIATE_LINE('MISRA C-2012 Rule 10.8','Intentional typecast to cy_en_wdt_clk_sources_t enum.');
-    return ((cy_en_wdt_clk_sources_t) _FLD2VAL(WDT_MAIN_WDT_CTL_WDT_CLK_SEL, SRSS_WDT_CTL(base)));
+    uint32_t regValue = _FLD2VAL(WDT_MAIN_WDT_CTL_WDT_CLK_SEL, SRSS_WDT_CTL(base));
+    return (cy_en_wdt_clk_sources_t)regValue;
 }
 
 __STATIC_INLINE uint32_t Cy_WDTx_GetMatchBits_Common(WDT_STRUCT_Type *base)
@@ -1070,8 +1070,8 @@ __STATIC_INLINE cy_en_wdt_clk_sources_t Cy_WDT_GetClkSource(void)
 #if defined (CY_IP_MXS22SRSS) && (CY_IP_MXS22SRSS_VERSION == 2) && defined(SRSS_NUM_WDT_A) && (SRSS_NUM_WDT_A == 1)
     return Cy_WDTx_GetClkSource_Common(WDT_DEFAULT);
 #else
-    CY_MISRA_DEVIATE_LINE('MISRA C-2012 Rule 10.8','Intentional typecast to cy_en_wdt_clk_sources_t enum.');
-    return ((cy_en_wdt_clk_sources_t) _FLD2VAL(SRSS_WDT_CTL_WDT_CLK_SEL, SRSS_WDT_CTL));
+    uint32_t regValue = _FLD2VAL(SRSS_WDT_CTL_WDT_CLK_SEL, SRSS_WDT_CTL);
+    return (cy_en_wdt_clk_sources_t)regValue;
 #endif
 }
 

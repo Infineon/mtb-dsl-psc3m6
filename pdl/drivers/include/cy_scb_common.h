@@ -407,12 +407,14 @@ extern "C" {
                                      _VAL2FLD(SCB_I2C_CTRL_S_NOT_READY_ADDR_NACK, 1UL) | \
                                      _VAL2FLD(SCB_I2C_CTRL_S_NOT_READY_DATA_NACK, 1UL))
 
+#if (defined (CY_IP_MXS22SCB) || (defined (CY_IP_MXSCB_VERSION) && (CY_IP_MXSCB_VERSION < 6)))
 #define CY_SCB_I2C_CFG_DEF_VAL      (_VAL2FLD(SCB_I2C_CFG_SDA_IN_FILT_TRIM, 3UL)   | \
                                      _VAL2FLD(SCB_I2C_CFG_SDA_IN_FILT_SEL, 1UL)    | \
                                      _VAL2FLD(SCB_I2C_CFG_SCL_IN_FILT_SEL, 1UL)    | \
                                      _VAL2FLD(SCB_I2C_CFG_SDA_OUT_FILT0_TRIM, 2UL) | \
                                      _VAL2FLD(SCB_I2C_CFG_SDA_OUT_FILT1_TRIM, 2UL) | \
                                      _VAL2FLD(SCB_I2C_CFG_SDA_OUT_FILT2_TRIM, 2UL))
+#endif
 
 #define CY_SCB_SPI_CTRL_DEF_VAL     _VAL2FLD(SCB_SPI_CTRL_MODE, 3UL)
 #define CY_SCB_UART_CTRL_DEF_VAL    _VAL2FLD(SCB_UART_CTRL_MODE, 3UL)
@@ -441,7 +443,9 @@ extern "C" {
 /* Cypress ID #282226:
 * SCB_I2C_CFG_SDA_IN_FILT_TRIM[1]: SCB clock enable (1), clock disable (0).
 */
+#if (defined (CY_IP_MXS22SCB) || (defined (CY_IP_MXSCB_VERSION) && (CY_IP_MXSCB_VERSION < 6)))
 #define CY_SCB_I2C_CFG_CLK_ENABLE_Msk  (_VAL2FLD(SCB_I2C_CFG_SDA_IN_FILT_TRIM, 2UL))
+#endif
 
 /* I2C has fixed data width */
 #define CY_SCB_I2C_DATA_WIDTH   (7UL)
@@ -462,6 +466,17 @@ extern "C" {
 #define CY_SCB_I2C_ADDRESS_Msk  (0xFEUL)
 
 /* SPI slave select polarity */
+#if defined(CY_DEVICE_POLARIS)
+/* POLARIS SCB v6.1 stores SSEL polarity in a separate register. Provide zero
+ * stubs so the OR-combined CY_SCB_SPI_CTRL_SSEL_POLARITY_Msk
+ * still compiles. SPI is not used on POLARIS (cy_scb_spi.c is excluded — see
+ * test_apps/libs/TARGET_TSL200DEV001_A/polaris_stubs.c). */
+#define SCB_SPI_CTRL_SSEL_POLARITY0_Pos   0UL
+#define SCB_SPI_CTRL_SSEL_POLARITY0_Msk   0UL
+#define SCB_SPI_CTRL_SSEL_POLARITY1_Msk   0UL
+#define SCB_SPI_CTRL_SSEL_POLARITY2_Msk   0UL
+#define SCB_SPI_CTRL_SSEL_POLARITY3_Msk   0UL
+#endif
 #define CY_SCB_SPI_CTRL_SSEL_POLARITY_Pos   SCB_SPI_CTRL_SSEL_POLARITY0_Pos
 #define CY_SCB_SPI_CTRL_SSEL_POLARITY_Msk   (SCB_SPI_CTRL_SSEL_POLARITY0_Msk | \
                                              SCB_SPI_CTRL_SSEL_POLARITY1_Msk | \
@@ -2456,7 +2471,18 @@ __STATIC_INLINE uint32_t Cy_SCB_TGSx_GetReload(CySCB_Type const *base, uint8_t c
 __STATIC_INLINE uint32_t Cy_SCB_GetFifoSize(CySCB_Type const *base)
 {
 #if((defined (CY_IP_MXSCB_VERSION) && (CY_IP_MXSCB_VERSION>=2)) || defined (CY_IP_MXS22SCB))
-    {return (((uint32_t)(CY_SCB_FIFO_SIZE)) >> _FLD2VAL(SCB_CTRL_MEM_WIDTH, SCB_CTRL(base)));}
+#if defined (SCB_GET_FIFO_SIZE)
+    /* The FIFO depth of each SCB instance is device specific (cy_device.h) */
+    uint32_t fifoSize = SCB_GET_FIFO_SIZE(base);
+
+    if (0UL == fifoSize)
+    {
+        fifoSize = CY_SCB_FIFO_SIZE;
+    }
+#else
+    uint32_t fifoSize = CY_SCB_FIFO_SIZE;
+#endif /* defined (SCB_GET_FIFO_SIZE) */
+    return (fifoSize >> _FLD2VAL(SCB_CTRL_MEM_WIDTH, SCB_CTRL(base)));
 #elif(defined (CY_IP_MXSCB_VERSION) && (CY_IP_MXSCB_VERSION==1))
     {return (_FLD2BOOL(SCB_CTRL_BYTE_MODE, SCB_CTRL(base)) ? (CY_SCB_FIFO_SIZE) : (CY_SCB_FIFO_SIZE / 2UL));}
 #else

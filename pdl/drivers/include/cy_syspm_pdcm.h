@@ -59,6 +59,10 @@
 #include "cy_syslib.h"
 #include "cy_syspm.h"
 
+#if defined(__cplusplus)
+extern "C" {
+#endif
+
 /*******************************************************************************
 *       Enumerated Types
 *******************************************************************************/
@@ -72,7 +76,7 @@
 #if defined (CY_IP_MXS22SRSS)
 
 
-#if (CY_IP_MXS22SRSS_VERSION == 2) && (CY_IP_MXS22SRSS_VERSION_MINOR == 1) && defined(CY_DEVICE_PSB3)
+#if (CY_IP_MXS22SRSS_VERSION == 2) && (CY_IP_MXS22SRSS_VERSION_MINOR == 1)
 typedef enum
 {
     CY_PD_PDCM_MAIN             = 0x00UL, /**< For MAIN/SRSS Power domain */
@@ -227,7 +231,7 @@ typedef enum
 
 /** Macro to validate the PDCM PPU ID in API's : /ref cy_pd_pdcm_get_dependency, /ref cy_pd_pdcm_set_dependency() and /ref cy_pd_pdcm_clear_dependency */
 #if defined (CY_IP_MXS22SRSS)
-#if (CY_IP_MXS22SRSS_VERSION == 2) && (CY_IP_MXS22SRSS_VERSION_MINOR == 1) && defined(CY_DEVICE_PSB3)
+#if (CY_IP_MXS22SRSS_VERSION == 2) && (CY_IP_MXS22SRSS_VERSION_MINOR == 1)
 #define CY_SYSPM_IS_PDCM_ID_VALID(id)     (((id) == CY_PD_PDCM_MAIN)          || \
                                            ((id) == CY_PD_PDCM_SYSCPUSS)      || \
                                            ((id) == CY_PD_PDCM_RRAM)          || \
@@ -429,5 +433,8 @@ uint32_t Cy_SysPm_PDResourceMapGet(cy_pd_pdcm_id_t pd);
 
 /** \} group_syspm_pd_resource_map_functions */
 #endif /* defined (CY_IP_MXS22SRSS) && (CY_IP_MXS22SRSS_VERSION >= 2)*/
+#if defined(__cplusplus)
+}
+#endif
 #endif /* defined (CY_IP_MXS40SSRSS) || defined (CY_IP_MXS22SRSS) */
 #endif /* CY_PD_PDCM_H */

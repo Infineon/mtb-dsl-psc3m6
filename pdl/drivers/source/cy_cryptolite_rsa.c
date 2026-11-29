@@ -185,7 +185,6 @@ static uint32_t Cy_Cryptolite_Vu_Get_Msb_Bit(cy_stc_cryptolite_context_rsa_t *cf
    {
       exp_ptr--;
 
-     CY_MISRA_DEVIATE_LINE('MISRA C-2012 Rule 10.3','signed 32-bit int" to different or narrower essential type "unsigned 32-bit int');
       if((bit_offset = __CLZ(*exp_ptr)) != 32u)
       {
           total_bit_processed += bit_offset;

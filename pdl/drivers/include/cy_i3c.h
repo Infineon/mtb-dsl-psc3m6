@@ -717,7 +717,8 @@ extern "C" {
 #define I3C_CORE_TGT_INTR_REQ_IBI_STS_IBI_NOT_ATTEMPTED       (0x3U)
 
 /* Interrupt Mask */
-#if defined(CY_IP_MXI3C_VERSION_MINOR) && (CY_IP_MXI3C_VERSION_MINOR == 0u)
+#if defined(CY_IP_MXI3C_VERSION) && (CY_IP_MXI3C_VERSION == 1u) && \
+    defined(CY_IP_MXI3C_VERSION_MINOR) && (CY_IP_MXI3C_VERSION_MINOR == 0u)
 #define CY_I3C_INTR_MASK ( I3C_CORE_INTR_STATUS_EN_TX_THLD_STS_EN_Msk  | \
                            I3C_CORE_INTR_STATUS_EN_RX_THLD_STS_EN_Msk  | \
                            I3C_CORE_INTR_STATUS_EN_IBI_THLD_STS_EN_Msk    | \
@@ -1851,7 +1852,8 @@ __STATIC_INLINE bool Cy_I3C_Target_isCREnabled(I3C_CORE_Type *base)
 *******************************************************************************/
 __STATIC_INLINE cy_en_i3c_activity_states_t Cy_I3C_Target_getActivityState(I3C_CORE_Type *base)
 {
-    return (cy_en_i3c_activity_states_t)_FLD2VAL(I3C_CORE_TGT_EVENT_STATUS_ACTIVITY_STATE, I3C_CORE_TGT_EVENT_STATUS(base));
+    uint32_t regValue = _FLD2VAL(I3C_CORE_TGT_EVENT_STATUS_ACTIVITY_STATE, I3C_CORE_TGT_EVENT_STATUS(base));
+    return (cy_en_i3c_activity_states_t)regValue;
 }
 
 /*******************************************************************************
@@ -2024,7 +2026,6 @@ __STATIC_INLINE void Cy_I3C_SetInterruptStatusMask (I3C_CORE_Type *base, uint32_
     I3C_CORE_INTR_STATUS_EN(base) = interruptMask;
 }
 
-CY_MISRA_DEVIATE_BLOCK_START('MISRA C-2012 Rule 18.1', 3, 'Use of pointer as array.')
 
 /*******************************************************************************
 *  Function Name: Cy_I3C_WriteIntoDeviceAddressTable
@@ -2127,7 +2128,6 @@ __STATIC_INLINE uint32_t Cy_I3C_ReadStaticAddrFromDAT(I3C_CORE_Type *base, uint8
 
     return ((*ptr) & I3C_CORE_DEV_ADDR_TABLE_LOC1_DEV_STATIC_ADDR_Msk);
 }
-CY_MISRA_BLOCK_END('MISRA C-2012 Rule 18.1')
 
 /*******************************************************************************
 * Function Name: Cy_I3C_ReadFromDevCharTable

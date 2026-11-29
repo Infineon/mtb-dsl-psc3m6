@@ -70,6 +70,9 @@
         default='`${getOrDefault(getCustomData("/MpcLocation[@key=\"SOCMEM_RAM_MPC\"]/@rot_configurable"), "true") ne "false"}`' visible='false' editable='false' />
     <ParamBool id='rotConfigurableSRAM0' name="rotConfigurableSRAM0"
         default='`${getOrDefault(getCustomData("/MpcLocation[@key=\"SRAM0_MPC\"]/@rot_configurable"), "true") ne "false"}`' visible='false' editable='false' />
+    <!-- On devices with RRAM, the SRAM0 MPC is configured through the SE, as RRAM is, when PC2 has no access to it -->
+    <ParamBool id='seConfiguredSRAM0' name="seConfiguredSRAM0"
+        default='`${hasRRAM &amp;&amp; ((getOrDefault(getCustomData("/PPC_REGISTER[@key=\"RAMC0_MPC0_PPC_MPC_MAIN\"]/@pcMask"), "0x04") &amp; 0x04) == 0)}`' visible='false' editable='false' />
     <ParamBool id='rotConfigurableSRAM1' name="rotConfigurableSRAM1"
         default='`${getOrDefault(getCustomData("/MpcLocation[@key=\"SRAM1_MPC\"]/@rot_configurable"), "true") ne "false"}`' visible='false' editable='false' />
     <ParamBool id='rotConfigurablePROMC' name="rotConfigurablePROMC"
@@ -114,6 +117,9 @@
     <ParamString id='ppcasram4Name' name="ppcasram4Name" default='`${hasPPCASRAM4 ? "PPCA " . getBlockDisplayName("ppca[0].cpuss_cnfg[0].mxsramc[4].mpc[0]",true) : ""}`' visible='false' />
 
     <ParamString id='mpcCount' name="Number of MPCs" default='`${hasFlash + hasRRAM + hasSMIF0 + hasSMIF1 + hasSOCMEM + hasSRAM0 + hasSRAM1 + hasPROMC + hasPPCASRAM0 + hasPPCASRAM1 + hasPPCASRAM2 + hasPPCASRAM3 + hasPPCASRAM4}`' desc='Number of available MPCs' visible='false'/>
+
+    <!-- Number of entries in cy_response_mpcs -->
+    <ParamString id='responseMpcCount' name="responseMpcCount" desc='Number of entries emitted into cy_response_mpcs' visible='false' default='`${(hasSMIF0 &amp;&amp; (regionCountSMIF0 &gt; 0) ? 1 : 0) + (hasSMIF1 &amp;&amp; (regionCountSMIF1 &gt; 0) ? 1 : 0) + (hasSOCMEM &amp;&amp; (regionCountSOCMEM &gt; 0) ? 1 : 0) + (hasSRAM0 &amp;&amp; (regionCountSRAM0 &gt; 0) &amp;&amp; !seConfiguredSRAM0 ? 1 : 0) + (hasSRAM1 &amp;&amp; (regionCountSRAM1 &gt; 0) ? 1 : 0) + (hasPROMC &amp;&amp; (regionCountPROMC &gt; 0) ? 1 : 0) + (hasPPCASRAM0 &amp;&amp; (regionCountPPCASRAM0 &gt; 0) ? 1 : 0) + (hasPPCASRAM1 &amp;&amp; (regionCountPPCASRAM1 &gt; 0) ? 1 : 0) + (hasPPCASRAM2 &amp;&amp; (regionCountPPCASRAM2 &gt; 0) ? 1 : 0) + (hasPPCASRAM3 &amp;&amp; (regionCountPPCASRAM3 &gt; 0) ? 1 : 0) + (hasPPCASRAM4 &amp;&amp; (regionCountPPCASRAM4 &gt; 0) ? 1 : 0) + (hasSMIF0 &amp;&amp; (regionCountSMIF0 &gt; 0) ? 1 : 0) + (hasSMIF1 &amp;&amp; (regionCountSMIF1 &gt; 0) ? 1 : 0)}`'/>
 
     <ParamChoice id='responseFlash' name='`${flashName}`' group='Invalid Access Response' default='CY_MPC_BUS_ERR' visible='`${hasFlash}`'
       editable='false' desc='The access response for the Flash memory is configured at boot and is not configurable by the user.'>
@@ -629,7 +635,7 @@
         <Member name='base' value='`${getExposedMember("socmem[0].mpc[0]", "RegisterDefine")}`' />
         <Member name='response' value='`${responseSOCMEM}`' />
       </ConfigStruct>
-      <ConfigStruct name='empty' type='nested' const='true' public='true' include='`${hasSRAM0 &amp;&amp; (regionCountSRAM0 &gt; 0)}`'>
+      <ConfigStruct name='empty' type='nested' const='true' public='true' include='`${hasSRAM0 &amp;&amp; (regionCountSRAM0 &gt; 0) &amp;&amp; !seConfiguredSRAM0}`'>
         <Member name='base' value='`${getExposedMember("mxsramc[0].mpc[0]", "RegisterDefine")}`' />
         <Member name='response' value='`${responseSRAM0}`' />
       </ConfigStruct>
@@ -671,7 +677,7 @@
       </ConfigStruct>
     </ConfigArray>
 
-    <ConfigVariable name='cy_response_mpcs_count' type='size_t' const='true' value='sizeof(cy_response_mpcs) / sizeof(cy_stc_mpc_resp_cfg_t)' public='true' include='`${isBlockUsed("vres[0].memory[0]")}`' guard='defined (CY_PDL_TZ_ENABLED)' />
+    <ConfigVariable name='cy_response_mpcs_count' type='size_t' const='true' value='`${seConfiguredSRAM0 ? responseMpcCount . "U" : "sizeof(cy_response_mpcs) / sizeof(cy_stc_mpc_resp_cfg_t)"}`' public='true' include='`${isBlockUsed("vres[0].memory[0]")}`' guard='defined (CY_PDL_TZ_ENABLED)' />
 
     <!-- Unified MPC domains: locked_rot members conditionally included for CY_DEVICE_FEATURE_SOME_MPC_ROT_LOCKED -->
     <ConfigArray name='unified_mpc_domains' type='cy_stc_mpc_unified_t' const='true' public='true' include='true' guard='defined(CY_PDL_TZ_ENABLED)'>
@@ -711,6 +717,41 @@
       <Line value='            IFX_CRC32_CALC((uint8_t*)(&amp;rotConfigCrcRram), sizeof(rotConfigCrcRram) - sizeof(uint32_t));'/>
       <Line value='        // Call the configuration function for each region and config'/>
       <Line value='        ifx_se_status_t cfg_rslt = ifx_se_mpc_config_rot_mpc_struct(&amp;rotConfigCrcRram,'/>
+      <Line value='                                                                     IFX_SE_NULL_CTX);'/>
+      <Line value=''/>
+      <Line value='        if (!IFX_SE_IS_STATUS_SUCCESS(cfg_rslt))'/>
+      <Line value='        {'/>
+      <Line value='            result = CY_MPC_FAILURE;'/>
+      <Line value='        }'/>
+      <Line value='    }'/>
+      <Line value=''/>
+      <Line value='    return result;'/>
+    </ConfigFunction>
+
+    <!-- Configures SRAM0 regions through the SE, using absolute addresses -->
+    <ConfigFunction public='in_source_file_only' signature='cy_rslt_t _cycfg_mpc_init_regions_sram_se(const cy_stc_mpc_regions_t* region, const cy_stc_mpc_rot_cfg_t* cfg, uint8_t cfg_count)' guard='defined(CY_PDL_TZ_ENABLED)' include='`${hasSRAM0 &amp;&amp; seConfiguredSRAM0 &amp;&amp; isBlockUsed("vres[0].memory[0]")}`' >
+      <Line value='    cy_rslt_t result = CY_RSLT_SUCCESS;'/>
+      <Line value='    ifx_se_mpc_rot_cfg_t rotConfigSram;'/>
+      <Line value='    ifx_se_mpc_rot_cfg_crc_t rotConfigCrcSram;'/>
+      <Line value=''/>
+      <Line value='    memset((void *)&amp;rotConfigSram, 0, sizeof(ifx_se_mpc_rot_cfg_t));'/>
+      <Line value='    memset((void *)&amp;rotConfigCrcSram, 0, sizeof(ifx_se_mpc_rot_cfg_crc_t));'/>
+      <Line value=''/>
+      <Line value='    // Set up rotConfig based on region'/>
+      <Line value='    rotConfigSram.addr_offset = CY_SRAM_BASE + region-&gt;offset;'/>
+      <Line value='    rotConfigSram.size = region-&gt;size;'/>
+      <Line value='    rotConfigSram.region_size = IFX_SE_MPC_SIZE_4KB;'/>
+      <Line value=''/>
+      <Line value='    for (uint32_t cfg_idx = 0; cfg_idx &lt; cfg_count; ++cfg_idx)'/>
+      <Line value='    {'/>
+      <Line value='        rotConfigSram.pc = (ifx_se_mpc_prot_context_t)cfg[cfg_idx].pc;'/>
+      <Line value='        rotConfigSram.secure = (ifx_se_mpc_sec_attr_t)cfg[cfg_idx].secure;'/>
+      <Line value='        rotConfigSram.access = (ifx_se_mpc_access_attr_t)cfg[cfg_idx].access;'/>
+      <Line value='        rotConfigCrcSram.mpc_config = rotConfigSram;'/>
+      <Line value='        rotConfigCrcSram.crc ='/>
+      <Line value='            IFX_CRC32_CALC((uint8_t*)(&amp;rotConfigCrcSram), sizeof(rotConfigCrcSram) - sizeof(uint32_t));'/>
+      <Line value='        // Call the configuration function for each region and config'/>
+      <Line value='        ifx_se_status_t cfg_rslt = ifx_se_mpc_config_rot_mpc_struct(&amp;rotConfigCrcSram,'/>
       <Line value='                                                                     IFX_SE_NULL_CTX);'/>
       <Line value=''/>
       <Line value='        if (!IFX_SE_IS_STATUS_SUCCESS(cfg_rslt))'/>
@@ -846,6 +887,11 @@
       <Line value='                currentResult = _cycfg_mpc_init_regions_rram(region, &amp;(domain-&gt;cfg[0]), domain->cfg_count);' include='`${hasRRAM}`'/>
       <Line value='            }' include='`${hasRRAM}`'/>
       <Line value='            else' include='`${hasRRAM}`'/>
+      <Line value='            if (region-&gt;base == (MPC_Type*)`${getExposedMember("mxsramc[0].mpc[0]", "RegisterDefine")}`)' include='`${hasSRAM0 &amp;&amp; seConfiguredSRAM0}`'/>
+      <Line value='            {' include='`${hasSRAM0 &amp;&amp; seConfiguredSRAM0}`'/>
+      <Line value='                currentResult = _cycfg_mpc_init_regions_sram_se(region, &amp;(domain-&gt;cfg[0]), domain->cfg_count);' include='`${hasSRAM0 &amp;&amp; seConfiguredSRAM0}`'/>
+      <Line value='            }' include='`${hasSRAM0 &amp;&amp; seConfiguredSRAM0}`'/>
+      <Line value='            else' include='`${hasSRAM0 &amp;&amp; seConfiguredSRAM0}`'/>
       <Line value='            if (region-&gt;base != (MPC_Type*)FLASHC_MPC0)' include='`${hasFlash}`'/>
       <Line value='            {'/>
       <Line value='                // Check for an empty regions struct'/>

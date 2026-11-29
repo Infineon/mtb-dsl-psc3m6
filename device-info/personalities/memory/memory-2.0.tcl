@@ -212,6 +212,13 @@ proc process_memory_data {} {
           set regionViewMapIsICache [dict get $::param_dict $key_regionViewMapIsICache]
           set key_regionViewMapIsSecure [format "regionViewMapIsSecure%dId_%d_%d" $viewIdx $coreIdx $regIdx]
           set regionViewMapIsSecure [dict get $::param_dict $key_regionViewMapIsSecure]
+          set key_regionViewMapIsInRange [format "regionViewMapIsInRange%dId_%d_%d" $viewIdx $coreIdx $regIdx]
+          set regionViewMapIsInRange [dict get $::param_dict $key_regionViewMapIsInRange]
+
+          # Never select a view that cannot address the whole region
+          if {!$regionViewMapIsInRange} {
+            continue
+          }
 
           #<!--The curent map in the memory view has no cache capability and no secure capability-->
           if {!$regionViewMapIsICache && !$regionViewMapIsSecure} {

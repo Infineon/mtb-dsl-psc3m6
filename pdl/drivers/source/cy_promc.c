@@ -1,3 +1,6 @@
+/* POLARIS EXCLUSION GUARD — this driver references registers / typedefs not present on POLARIS.
+ * Compile to an empty translation unit until the driver is properly ported. */
+#if !defined(COMPONENT_POLARIS)
 /***************************************************************************//**
 * \file cy_promc.c
 * \version 1.0
@@ -305,3 +308,6 @@ cy_en_promc_status_t Cy_PROMC_SetPatch(PROMC_Type *base, cy_stc_promc_patch_t *p
 #endif /* (CY_IP_MXPROMC) && (CPUSS_PROMC_PATCH_PRESENT > 0UL) */
 
 /* [] END OF FILE */
+
+
+#endif /* !defined(COMPONENT_POLARIS) — POLARIS EXCLUSION GUARD */

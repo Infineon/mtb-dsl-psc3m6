@@ -1,5 +1,6 @@
 var NAVTREEINDEX13 =
 {
+"group__group__i3c__data__structures.html#abea8e9d25ce7ccf223eb5d850abb14ef":[2,1,8,0,3,15],
 "group__group__i3c__data__structures.html#abfdb059bf5d40692bb16678643baa3e9":[2,1,8,0,7,6],
 "group__group__i3c__data__structures.html#ac48f07e498212835e65386d86d60c775":[2,1,8,0,10,5],
 "group__group__i3c__data__structures.html#ac52731513b915e7349494e3ca7db107d":[2,1,8,0,7,18],
@@ -248,6 +249,5 @@ var NAVTREEINDEX13 =
 "group__group__i3c__macros__callback__events.html#gaec293c924b9faec33081e21166e93a14":[2,1,8,3,1,28],
 "group__group__i3c__macros__callback__events.html#gaef8672c46afccef4251c502daed4a01c":[2,1,8,3,1,22],
 "group__group__i3c__macros__common__macros.html":[2,1,8,3,0],
-"group__group__i3c__macros__common__macros.html#ga04a10fec08d7dab1cce7df9a034a539b":[2,1,8,3,0,8],
-"group__group__i3c__macros__common__macros.html#ga1b0c2b2170aa68a235067079bc77dcbb":[2,1,8,3,0,4]
+"group__group__i3c__macros__common__macros.html#ga04a10fec08d7dab1cce7df9a034a539b":[2,1,8,3,0,8]
 };

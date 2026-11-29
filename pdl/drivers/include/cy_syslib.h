@@ -161,8 +161,10 @@ extern "C" {
     #pragma diag_suppress=Pa082
 #endif  /* defined( __ICCARM__ ) */
 
-CY_MISRA_DEVIATE_BLOCK_START('MISRA C-2012 Rule 8.6', 3, \
-'Coverity does not check the .S assembly files, the definition is a part of syslib assembly source file.')
+#if defined (CY_COVERITY_2023_CHECK)
+CY_MISRA_DEVIATE_BLOCK_START('MISRA C-2023 Rule 8.6', 3, \
+'The three functions are each defined once in toolchain-specific assembly, which Coverity does not analyze.')
+#endif
 
 /**
 * \addtogroup group_syslib_macros
@@ -328,7 +330,8 @@ typedef enum
     CY_PDL_RSLT_MODULE_PPC                = 0x61U,
     CY_PDL_RSLT_MODULE_MS_CTL             = 0x62U,
     CY_PDL_RSLT_MODULE_CORDIC             = 0x63U,
-    /* 0x64-0x65 -- FREE */
+    CY_PDL_RSLT_MODULE_SPASS              = 0x64U,
+    /* 0x65 -- FREE */
     CY_PDL_RSLT_MODULE_PDL_SRF            = 0x66U,
     CY_PDL_RSLT_MODULE_COMP               = 0x67U,
     CY_PDL_RSLT_MODULE_ACTRL              = 0x68U,
@@ -671,6 +674,19 @@ typedef enum
 #ifndef CY_SECTION_NON_CACHE
 #define CY_SECTION_NON_CACHE CY_SECTION(".cy_non_cache")
 #endif
+
+#if defined (CY_IP_MXS22DCDRAMIF)
+/** Define variable to be placed to the DCDRAM area by the linker. The area is not initialized at startup,
+ *  so only variables without an initializer must be placed here. The Arm Compiler emits a variable as
+ *  zero-initialized (not stored in the image) only if its section name starts with ".bss". */
+#ifndef CY_SECTION_DCDRAM
+#if defined (__ARMCC_VERSION)
+#define CY_SECTION_DCDRAM CY_SECTION(".bss.dcdram_data")
+#else
+#define CY_SECTION_DCDRAM CY_SECTION(".dcdram_data")
+#endif
+#endif
+#endif /* CY_IP_MXS22DCDRAMIF */
 
 /** Define start of code to be placed to the SOCMEMSRAM area by the linker */
 #ifndef CY_SECTION_SOCMEMSRAMCODE_BEGIN
@@ -1754,7 +1770,9 @@ typedef void (* cyisraddress)(void);
 /** \endcond */
 
 /** \} group_syslib_functions */
-CY_MISRA_BLOCK_END('MISRA C-2012 Rule 8.6')
+#if defined (CY_COVERITY_2023_CHECK)
+CY_MISRA_BLOCK_END('MISRA C-2023 Rule 8.6')
+#endif
 
 #if defined(__cplusplus)
 }

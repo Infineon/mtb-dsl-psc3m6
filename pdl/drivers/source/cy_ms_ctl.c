@@ -1,3 +1,6 @@
+/* POLARIS EXCLUSION GUARD — this driver references registers / typedefs not present on POLARIS.
+ * Compile to an empty translation unit until the driver is properly ported. */
+#if !defined(COMPONENT_POLARIS)
 /***************************************************************************//**
 * \file  cy_ms_ctl.c
 * \version 1.2
@@ -329,7 +332,7 @@ cy_israddress Cy_Ms_Ctl_GetPcHandler(uint32_t pc)
     return handler;
 }
 
-#if defined (CY_IP_M55APPCPUSS)
+#if defined(CY_IP_M55APPCPUSS) && defined(MS_CTL_PC_VAL_V1) && defined(MS_CTL_PC_READ_MIRROR_V1)
 
 /*******************************************************************************
 * Function Name: Cy_Ms_Ctl_ConfigBusMasterV1
@@ -547,8 +550,11 @@ cy_en_ms_ctl_status_t Cy_Ms_Ctl_ConfigMscAcgRespV1(en_ms_ctl_master_sc_acg_v1_t 
     return status;
 }
 
-#endif /* #if defined (CY_IP_M55APPCPUSS) */
+#endif /* CY_IP_M55APPCPUSS && MS_CTL V1 register interface */
 
 #endif /* #if defined (CY_IP_M33SYSCPUSS) */
 
 /* [] END OF FILE */
+
+
+#endif /* !defined(COMPONENT_POLARIS) — POLARIS EXCLUSION GUARD */
