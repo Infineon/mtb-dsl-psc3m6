@@ -372,8 +372,8 @@
       <Member name="i2cMode" value="`${ModeUser}`" />
       <Member name="useRxFifo" value="`${IsEnableRxFifoVisible ? (EnableRxFifo ? &quot;true&quot; : &quot;false&quot;) : &quot;false&quot;}`" />
       <Member name="useTxFifo" value="`${EnableTxFifo ? &quot;true&quot; : &quot;false&quot;}`" />
-      <Member name="slaveAddress" value="`${Master ? &quot;0U&quot; : SlaveAddress}`" />
-      <Member name="slaveAddressMask" value="`${Master ? &quot;0U&quot; : SlaveAddressMask}`" />
+      <Member name="slaveAddress" value="`${(ModeUser eq CY_SCB_I2C_MASTER) ? &quot;0U&quot; : SlaveAddress}`" />
+      <Member name="slaveAddressMask" value="`${(ModeUser eq CY_SCB_I2C_MASTER) ? &quot;0U&quot; : SlaveAddressMask}`" />
       <Member name="multipleSlaveAddress" value="{`${enableMsa ? SlaveAddress1 : &quot;0UL&quot;}`, `${enableMsa ? SlaveAddress2 : &quot;0UL&quot;}`, `${enableMsa ? SlaveAddress3 : &quot;0UL&quot;}`, `${enableMsa ? SlaveAddress4 : &quot;0UL&quot;}`, `${enableMsa ? SlaveAddress5 : &quot;0UL&quot;}`}" guard="((CY_IP_MXSCB_VERSION>=4) &amp;&amp; (CY_IP_MXSCB_VERSION_MINOR>=4))" />
       <Member name="multipleSlaveAddressMask" value="{`${enableMsa ? SlaveAddressMask1 : &quot;0UL&quot;}`, `${enableMsa ? SlaveAddressMask2 : &quot;0UL&quot;}`, `${enableMsa ? SlaveAddressMask3 : &quot;0UL&quot;}`, `${enableMsa ? SlaveAddressMask4 : &quot;0UL&quot;}`, `${enableMsa ? SlaveAddressMask5 : &quot;0UL&quot;}`}" guard="((CY_IP_MXSCB_VERSION>=4) &amp;&amp; (CY_IP_MXSCB_VERSION_MINOR>=4))" />
       <Member name="acceptAddrInFifo" value="`${Slave ? (AcceptAddress ? &quot;true&quot; : &quot;false&quot;) : &quot;false&quot;}`" />
